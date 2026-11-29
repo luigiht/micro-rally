@@ -2,6 +2,7 @@ import type { PerspectiveCamera } from 'three';
 import { airBonus, stagePrize } from '@/game/economy/prize';
 import { FixedStepper } from '@/game/loop/FixedStepper';
 import { type ReplayMarks, ReplayTrack } from '@/game/replay/ReplayTrack';
+import type { Crowd } from '@/game/stage/CrowdSpans';
 import { StageRun } from '@/game/stage/StageRun';
 import type { StageDef } from '@/game/stage/StageGenerator';
 import type { CarSpec } from '@/game/vehicle/CarSpec';
@@ -55,6 +56,8 @@ export interface DriveWorld {
   stage?: StageDef;
   /** Development spawn: metres along the stage the car starts at, so the checkpoints behind it count as passed. */
   startAlong?: number;
+  /** Where the spectators stand along the road, for the crowd's murmur and cheers. */
+  crowds?: readonly Crowd[];
   /** Development aid: the autopilot drives, at up to this many m/s (recordings and demos). */
   autopilot?: number;
 }
@@ -97,6 +100,10 @@ export class DrivingSession {
   time = 0;
   /** The brake input of the last physics step, 0..1, for the brake lamps. */
   braking = 0;
+  /** The throttle input of the last physics step, 0..1, for the engine's sound. */
+  throttle = 0;
+  /** The hardest collision (m/s) since `takeImpact` last read it, for the crash sound. */
+  private impactPeak = 0;
   private readonly tramHits: BoxObstacle[] = [];
 
   /** The clock the world's moving parts (the trams) follow: the replay's while one plays, else the run's. */
@@ -118,6 +125,7 @@ export class DrivingSession {
           ? this.autopilot.drive(s, this.env, this.pilotInput)
           : mergeControlInput(this.keyboard.input, TOUCH_INPUT, this.merged);
     this.braking = input.brake;
+    this.throttle = input.throttle;
     const px = s.x;
     const pz = s.z;
     this.sim.step(dt, input, this.world.terrain, this.env);
@@ -127,7 +135,10 @@ export class DrivingSession {
       const boxes = trafficBoxes(this.world.trams, this.time, this.tramHits);
       impact = Math.max(impact, resolveBoxCollisions(s, boxes));
     }
-    if (impact > 0) run?.onImpact(impact);
+    if (impact > 0) {
+      run?.onImpact(impact);
+      this.impactPeak = Math.max(this.impactPeak, impact);
+    }
     run?.onAir(s.grounded, dt);
     run?.onMove(px, pz, s.x, s.z);
     this.recordStep(run, dt);
@@ -253,6 +264,13 @@ export class DrivingSession {
   /** The active view; DriveRig hides the car's cabin while it's the interior. */
   get cameraMode(): CameraMode {
     return this.rig.mode;
+  }
+
+  /** The hardest collision since the last call, m/s (0 for none); reading it clears it. */
+  takeImpact(): number {
+    const v = this.impactPeak;
+    this.impactPeak = 0;
+    return v;
   }
 
   /** True while the finished run plays back: the sim stands still and the car follows the recording. */

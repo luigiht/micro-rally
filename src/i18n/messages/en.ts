@@ -415,6 +415,22 @@ export const en = {
     cameraHint: 'Press C while driving to switch.',
     cameras: { chase: 'Chase', interior: 'Interior', iso: 'Isometric', cinematic: 'Cinematic' },
     languages: { en: 'English', es: 'Español', it: 'Italiano' },
+    sound: 'Sound',
+    levels: {
+      master: 'General volume',
+      ambient: 'Ambient volume',
+      driving: 'Driving volume',
+      music: 'Music volume',
+    },
+    levelHints: {
+      master: 'everything, menus included',
+      ambient: 'wind, wildlife, weather, crowds',
+      driving: 'engine, tyres, brakes, impacts',
+      music: 'menus and stages',
+    },
+    channelOn: '{name} on',
+    musicWhileDriving: 'Music while driving',
+    whileDriving: 'While driving',
     close: 'Close',
   },
   game: {
@@ -471,6 +487,7 @@ export const en = {
     { keys: 'Mouse wheel', action: 'Zoom the camera' },
     { keys: 'Two-finger pinch', action: 'Zoom the camera on a touch screen' },
     { keys: '`', action: 'Debug overlay' },
+    { keys: 'M', action: 'Sound on or off' },
     { keys: 'Esc', action: 'Close any panel, or open the Game panel' },
   ],
   controlsTouch: [

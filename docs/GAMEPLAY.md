@@ -350,9 +350,44 @@ them off.
 
 ## Settings
 
-Language (English, Spanish, Italian), camera and the full controls table
-for keyboard and touch. Sound, graphics quality tiers and steering options
-from the brief are not built yet.
+Language (English, Spanish, Italian), camera, sound and the full controls
+table for keyboard and touch. Graphics quality tiers and steering options
+from the brief are not built yet. Settings are remembered on the device.
+
+## Sound
+
+Sound starts with the first click, tap or key (a modifier key alone doesn't
+count in browsers). The car is synthesised in the browser: each has its own
+engine note (cylinder count and firing character, turbo whistle and
+blow-off), with a gear-change clunk; there are no overrun pops. The tyres sound like the surface
+under them and squeal when they slide on tarmac; wind rises with speed;
+landings, hits and fords have their own sounds. The interior view muffles
+the exhaust and wind, far cameras hear the car quieter, and the car pans
+with where it sits on screen. Each stage type has its ambience: a CC0 field
+recording where one fits (fetched for that stage only, about 200 KB each)
+over synthesised wind, water and calls, which also cover if a file can't
+load. Rain brings rain and thunder, and dusk brings crickets and owls.
+Crowds murmur as the car nears them and cheer at checkpoints, jumps and the
+finish. Gear shifts, the blow-off, the handbrake, crashes, landings and fords
+are recordings; a slide or a locked wheel on tarmac screeches like a real
+tyre (grainy bands near 1.2–1.7 kHz that fall as the car slows), and on
+loose ground the slide has the surface's own sound: gravel sprays, snow
+creaks, sand pours, mud squelches; the start lights beep like a timing clock
+(a long tone on go), a split double-beeps, a hit makes only its crash (no
+penalty sound), and the finish
+sounds an air horn (twice for a new best). The music is the game's two
+tracks in shuffled rotation, one after the other (never the same twice in a
+row), in the menus and on the stages; it pauses while its level is zero.
+The ambience and crowds sit well under the car, so the engine, tyres and
+brakes lead. Opening a panel pauses the car's sound and lowers the ambience.
+
+Settings › Sound: general volume (everything, menus included), ambient
+volume (wind, wildlife, weather and crowds, kept under the car even at full)
+driving volume (engine, tyres, brakes and impacts) and music volume, each a
+slider with an on/off toggle beside it, and a "While driving" switch on the music row (off
+keeps the music to the menus); M toggles all sound. There is one level of
+sound detail on every device. The sound settings are kept on the device and
+in the game's save, so continuing a Game ID elsewhere brings them along.
 
 ## Accessibility
 

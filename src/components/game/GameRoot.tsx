@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { AutopilotLauncher, AutopilotWindow } from '@/components/autopilot/AutopilotWindow';
 import { useAutopilotLoop, useAutopilotWindowKey } from '@/components/autopilot/useAutopilotLoop';
+import { useAudioDirector } from '@/components/audio/useAudioDirector';
 import { useMessages } from '@/i18n/useMessages';
 import { DebugOverlay } from '@/components/hud/DebugOverlay';
 import { HudToolbar } from '@/components/hud/HudToolbar';
@@ -94,6 +95,7 @@ function AutopilotShell() {
 
 export function GameRoot() {
   useFocusRingGate();
+  useAudioDirector();
   const demo = useAutopilotStore((s) => s.running);
   const solo = useGameStore((s) => s.gameId !== null);
   const sessionScreen = useSessionStore((s) => (s.session ? s.screen : null));

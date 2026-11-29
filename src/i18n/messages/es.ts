@@ -431,6 +431,22 @@ export const es: Messages = {
       cinematic: 'Cinemática',
     },
     languages: { en: 'English', es: 'Español', it: 'Italiano' },
+    sound: 'Sonido',
+    levels: {
+      master: 'Volumen general',
+      ambient: 'Volumen del ambiente',
+      driving: 'Volumen de conducción',
+      music: 'Volumen de la música',
+    },
+    levelHints: {
+      master: 'todo, menús incluidos',
+      ambient: 'viento, fauna, tiempo, público',
+      driving: 'motor, neumáticos, frenos, golpes',
+      music: 'menús y tramos',
+    },
+    channelOn: '{name} activado',
+    musicWhileDriving: 'Música al conducir',
+    whileDriving: 'Al conducir',
     close: 'Cerrar',
   },
   game: {
@@ -487,6 +503,7 @@ export const es: Messages = {
     { keys: 'Rueda del ratón', action: 'Zoom de cámara' },
     { keys: 'Pellizco con dos dedos', action: 'Zoom de cámara en pantalla táctil' },
     { keys: '`', action: 'Panel de depuración' },
+    { keys: 'M', action: 'Activar o silenciar el sonido' },
     { keys: 'Esc', action: 'Cerrar cualquier panel, o abrir el panel Juego' },
   ],
   controlsTouch: [

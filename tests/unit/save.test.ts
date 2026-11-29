@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_AUDIO } from '@/game/audio/AudioSettings';
 import { createGameId, formatGameId, isValidGameId, normalizeGameId } from '@/game/save/GameId';
 import {
   newestSave,
@@ -141,5 +142,44 @@ describe('gameStore persistence', () => {
     expect(s.money).toBe(450);
     expect(s.driverName).toBe('Grace');
     expect(s.gameSeed).toBe(snap.gameSeed);
+  });
+});
+
+describe('sound settings in the save', () => {
+  const base = {
+    gameId: 'ABCD2345',
+    driverName: 'Ada',
+    gameSeed: 1,
+    money: 0,
+    stageIndex: 0,
+    records: {},
+    carId: 'hatchback' as const,
+    ownedCars: ['hatchback' as const],
+    upgrades: {},
+  };
+
+  it('keeps the player’s sound settings with the Game ID through a round trip', () => {
+    const audio = {
+      ...DEFAULT_AUDIO,
+      ambient: 0.3,
+      on: { ...DEFAULT_AUDIO.on, music: false },
+      musicWhileDriving: false,
+    };
+    const snap = snapshotSave(base, 5, audio)!;
+    expect(snap.audio).toEqual(audio);
+    expect(parseSaveFile(JSON.parse(JSON.stringify(snap)))?.audio).toEqual(audio);
+  });
+
+  it('loads saves made before sound settings were kept, without inventing any', () => {
+    const snap = snapshotSave(base, 5)!;
+    expect('audio' in snap).toBe(false);
+    expect(parseSaveFile(JSON.parse(JSON.stringify(snap)))).not.toHaveProperty('audio');
+  });
+
+  it('cleans up bad sound settings rather than rejecting the save', () => {
+    const raw = { ...snapshotSave(base, 5)!, audio: { master: 9, on: 'x' } };
+    const parsed = parseSaveFile(JSON.parse(JSON.stringify(raw)));
+    expect(parsed?.audio?.master).toBe(1);
+    expect(parsed?.audio?.on.music).toBe(true);
   });
 });

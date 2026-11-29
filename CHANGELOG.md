@@ -5,6 +5,44 @@ tags yet: `main` is deployed continuously, so entries are grouped by the day
 they landed. The numbered entries in [docs/DECISIONS.md](docs/DECISIONS.md)
 hold the reasoning behind each change; the numbers in brackets point there.
 
+## 2026-11-29
+
+### Added
+
+- **Sound.** Every car has its own engine: a buzzy hatchback, turbo rally
+  cars that whistle and blow off, a five-cylinder Group B warble, a V8 pickup's burble, the flat-twelve Le Mans car, the Formula
+  car's shriek. Tyres crunch on gravel, squeak on snow, slosh through fords
+  and squeal on tarmac; wind rises with speed; landings thump and hits
+  crunch [305, 306, 311].
+- **Ambience and crowds.** Each stage type has its own soundscape, from
+  real field recordings (free, public-domain CC0 recordings from Freesound):
+  birdsong in the woods, cowbells and a creek in the Alps, surf and gulls on
+  the coast, sheep on the moor, lapping water at the lakes, a tram street in
+  the city, wind in the Arctic and the desert, and crickets and owls (or a
+  Masai Mara night) after dark, with rain and thunder on wet stages.
+  Spectators murmur as you near them and cheer at checkpoints, jumps and the
+  finish, all kept well under the engine, tyres and brakes [308, 310, 315].
+- **Real sound effects.** Recorded gear shifts, turbo blow-off, handbrake,
+  crashes, landings and watersplashes, and a tyre screech modelled on a
+  real recording when the tyres slide or lock under braking on tarmac,
+  its pitch falling as the car slows, and off tarmac each surface slides
+  with its own sound: gravel sprays, snow creaks, sand pours, mud
+  squelches; an air horn at the
+  finish, a till in the garage, real clicks in the menus, and the start
+  lights and splits beep like a stage's timing clock. Nothing 8-bit left,
+  and no synthesised birds or animals: those come from the field
+  recordings [313, 314, 318, 319].
+- **Music.** The game's own two tracks play in shuffled rotation, one after
+  the other, in the menus and on the stages (or only in the menus, if you
+  disable music while driving), dipping under the start lights and the
+  finish [317].
+- **Sound settings.** General volume, ambient volume (wind, wildlife,
+  weather and crowds), driving volume (engine, tyres, brakes and impacts)
+  and music volume, each with an on/off toggle and a pixel-art slider,
+  and a "While driving" switch for the music; M mutes everything. Settings are remembered on the
+  device and saved with your Game ID, so they follow your game to another
+  device [309, 316, 317, 318].
+
 ## 2026-11-23
 
 ### Added

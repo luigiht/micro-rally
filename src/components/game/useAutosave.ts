@@ -3,20 +3,24 @@
 import { useEffect } from 'react';
 import type { SaveFile } from '@/game/save/SaveFile';
 import { snapshotSave, useGameStore } from '@/state/gameStore';
+import { useSettingsStore } from '@/state/settingsStore';
 import { getSaveManager } from '@/state/saveStore';
 
 const DEBOUNCE_MS = 2500;
 const INTERVAL_MS = 60_000;
 
 /**
- * Persists progress: right away on mount, a moment after it changes, every
- * minute (which also retries a failed upload), when the tab is hidden and on
- * unmount. Reads the store imperatively; nothing here re-renders.
+ * Persists progress, and the sound settings with it so they follow the Game
+ * ID: right away on mount, a moment after either changes, every minute
+ * (which also retries a failed upload), when the tab is hidden and on
+ * unmount. Reads the stores imperatively; nothing here re-renders.
  */
 export function useAutosave(): void {
   useEffect(() => {
     const manager = getSaveManager();
-    let last: SaveFile | null = snapshotSave(useGameStore.getState());
+    const snapshot = () =>
+      snapshotSave(useGameStore.getState(), Date.now(), useSettingsStore.getState().audio);
+    let last: SaveFile | null = snapshot();
     let dirty = last !== null;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -43,7 +47,13 @@ export function useAutosave(): void {
         s.stageIndex === prev.stageIndex &&
         s.records === prev.records;
       if (same) return;
-      last = snapshotSave(s);
+      last = snapshot();
+      dirty = true;
+      schedule();
+    });
+    const unsubscribeSettings = useSettingsStore.subscribe((s, prev) => {
+      if (s.audio === prev.audio || !useGameStore.getState().gameId) return;
+      last = snapshot();
       dirty = true;
       schedule();
     });
@@ -58,6 +68,7 @@ export function useAutosave(): void {
 
     return () => {
       unsubscribe();
+      unsubscribeSettings();
       clearInterval(interval);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', onPageHide);

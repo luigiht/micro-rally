@@ -6,6 +6,7 @@ import {
   type UpgradeId,
   type UpgradeLevels,
 } from '@/game/economy/upgrades';
+import type { AudioSettings } from '@/game/audio/AudioSettings';
 import { SAVE_VERSION, type SaveFile, type StageRecord } from '@/game/save/SaveFile';
 import type { StageTypeId } from '@/game/stage/regions';
 import { frontierStage } from '@/game/stage/StageHistory';
@@ -152,6 +153,8 @@ export function snapshotSave(
     | 'upgrades'
   >,
   now = Date.now(),
+  /** The sound settings to keep with the game (Settings › Sound). */
+  audio?: AudioSettings,
 ): SaveFile | null {
   if (!s.gameId) return null;
   return {
@@ -165,6 +168,7 @@ export function snapshotSave(
     carId: s.carId,
     ownedCars: s.ownedCars,
     upgrades: s.upgrades,
+    ...(audio ? { audio } : {}),
     updatedAt: now,
   };
 }

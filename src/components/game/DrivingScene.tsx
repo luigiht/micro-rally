@@ -5,7 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from 'r
 import { useThree } from '@react-three/fiber';
 import type { Group } from 'three';
 import type { CatalogCarId } from '@/game/economy/cars';
-import { STAGE_TYPES, type StageTypeId } from '@/game/stage/regions';
+import { crowdSpans } from '@/game/stage/CrowdSpans';
+import { STAGE_TYPES, stageScenery, type StageTypeId } from '@/game/stage/regions';
 import { calendarSlot, cycleSlot, type StageSlot } from '@/game/stage/StageGenerator';
 import { createStageWorld } from '@/game/stage/StageWorld';
 import { TEST_TRACK, testTrackTerrain } from '@/game/stage/TestTrack';
@@ -88,9 +89,19 @@ function StageDrive({
       world.stage.path.sample(at, s);
       spawn = { x: s.x, z: s.z, yaw: s.heading };
     }
+    const scenery = stageScenery(world.stage.stageType);
     return {
       terrain: world.field,
       spawn,
+      ...(scenery.spectators
+        ? {
+            crowds: crowdSpans(
+              world.stage,
+              world.field.crestsAt,
+              scenery.spectatorEventsOnly === true,
+            ),
+          }
+        : {}),
       obstacles: world.obstacles,
       ...(world.trams ? { trams: world.trams } : {}),
       stage: world.stage,

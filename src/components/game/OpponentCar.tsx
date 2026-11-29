@@ -6,6 +6,8 @@ import type { Group } from 'three';
 import type { CatalogCarId } from '@/game/economy/cars';
 import { CAR_SPECS } from '@/game/vehicle/CarSpec';
 import { createVehiclePose, type VehiclePose } from '@/game/vehicle/interpolatePose';
+import { getHub } from '@/audio/AudioHub';
+import { OpponentAudio } from '@/audio/OpponentAudio';
 import { OpponentDecor, TAG_FONT } from '@/render/car/OpponentDecor';
 import { getLiveRelay } from '@/state/opponentStore';
 import { useUiStore } from '@/state/uiStore';
@@ -40,6 +42,16 @@ export function OpponentCar({ carId, name, self }: OpponentCarProps) {
   const car = useRef<CarModelHandle>(null);
   const decor = useRef<OpponentDecor | null>(null);
   const pose = useMemo(() => createVehiclePose(), []);
+  const sound = useRef<OpponentAudio | null>(null);
+
+  // The other car's engine, built once audio has started.
+  useEffect(
+    () => () => {
+      sound.current?.dispose();
+      sound.current = null;
+    },
+    [spec],
+  );
 
   useEffect(() => {
     const d = new OpponentDecor();
@@ -83,11 +95,22 @@ export function OpponentCar({ carId, name, self }: OpponentCarProps) {
       relay.ghost.sample(pose, dt, spec.wheelRadius);
     group.visible = shown;
     d.place(shown, pose.x, pose.y + TAG_LIFT, pose.z);
+    const hub = getHub();
+    if (hub && !sound.current) sound.current = new OpponentAudio(hub.engine, spec);
+    const cam = state.camera.position;
+    const away = Math.hypot(cam.x - pose.x, cam.y - pose.y, cam.z - pose.z);
+    if (sound.current) {
+      const e = state.camera.matrixWorld.elements;
+      const side =
+        away > 0.5
+          ? ((pose.x - cam.x) * e[0]! + (pose.y - cam.y) * e[1]! + (pose.z - cam.z) * e[2]!) / away
+          : 0;
+      sound.current.update(shown, pose.speed, away, side * 0.8, dt);
+    }
     if (!shown) return;
 
     car.current?.apply(pose);
-    const cam = state.camera.position;
-    let near = Math.hypot(cam.x - pose.x, cam.y - pose.y, cam.z - pose.z);
+    let near = away;
     const me = self.current;
     if (me) near = Math.min(near, Math.hypot(me.x - pose.x, me.z - pose.z));
     const k = Math.min(1, Math.max(0, (near - FADE_NEAR) / (FADE_FAR - FADE_NEAR)));

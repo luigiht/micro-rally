@@ -41,7 +41,22 @@ flowchart TD
   the car's race distance (`StageRun.along`) at 10 Hz, and
   `hud/PaceNoteCallout` picks the next one (`nextPaceNote`) and draws it
   with `PaceNoteIcon` from the pixel grids in `hud/paceNotePixels.ts`.
-- **`src/state`** — Zustand stores (game/meta state, settings).
+- **Sound** — `src/game/audio/` (pure, unit-tested): `EngineProfiles` and
+  `engineHarmonics` (each car's engine wave), `CarSoundMix` (state → sound
+  targets and one-shot events), `SurfaceSounds` (tyre textures),
+  `AmbienceProfiles` (beds, calls and which CC0 recordings in
+  `public/audio/ambience/`), `CrowdCues`, `MusicRotation` (shuffled track
+  order), `SoundCues` (which recording or beep each cue plays), `AudioSettings`. `src/audio/` (Web Audio): `AudioEngine`
+  (context, buses, gesture unlock), `AudioHub` (started on the first
+  gesture; `getHub()` is null before), `CarAudio` over `voices/`
+  (`EngineVoice`, `TyreVoice`, `OneShots`), `AmbienceBed` +
+  `AmbienceCalls`, `RecordingLoader` (fetch + decode, cached, null on
+  failure), `CrowdVoice`, `MusicPlayer` (the tracks streamed through an `<audio>` element), `CueSounds` (one-shot recordings and beeps),
+  `OpponentAudio`. `DriveRig` runs `useCarAudio` each frame after the car
+  is posed; `GameRoot` mounts `useAudioDirector` (settings → buses, pause,
+  music track, clicks, purchases, M). See decisions 305–317.
+- **`src/state`** — Zustand stores (game/meta state, settings; settings
+  are saved on the device).
 - **`src/i18n`** — typed dictionaries; `en` is the source of truth for keys.
 
 ## Frame loop (from milestone 2)

@@ -104,7 +104,7 @@ test('the page ships a favicon, Apple icon, Open Graph image and Twitter card', 
   page,
 }) => {
   await page.goto('/game');
-  await expect(page).toHaveTitle('Micro Rally');
+  await expect(page).toHaveTitle('Micro Rally — Tiny cars. Huge rush.');
   expect(await page.locator('link[rel="icon"]').count()).toBeGreaterThan(0);
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(

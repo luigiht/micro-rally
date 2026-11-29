@@ -7096,3 +7096,220 @@ bed)`. The road, its profile and every record stay as they were, so
      icns drawn to the same grid: an 824 px rounded square (radius 185)
      centred on 1024, artwork filling it, no baked shadow. A full-bleed icns
      would be framed in grey by macOS 26 as non-conforming.
+305. **2026-11-29 — Sound: a pure mixer and a thin Web Audio layer.** At the
+     user's request: engines, tyres, ambience, crowds, interface cues and
+     music. Following rule 1, `src/game/audio/` is pure and unit-tested:
+     `CarSoundTracker` turns the car's state (live sim or replay) into
+     targets (revs, load, turbo spool, tyre roll, loose-surface scrub,
+     tarmac squeal, wind, wading) and one-shot events (gear change,
+     blow-off, anti-lag pops, landing, hit, splash, handbrake), writing into
+     a reused object. `src/audio/` holds the Web Audio voices that glide to
+     those targets with `setTargetAtTime`, so nothing is allocated per frame
+     but the occasional one-shot node. One `AudioContext` (`AudioEngine`)
+     feeds master → compressor, with buses for engine, effects, ambience and
+     music, plus a `drive` gain under the first three that a HUD panel's
+     pause closes (ambience to 0.4). Browsers need a gesture before audio
+     plays, so `AudioHub.startAudio` runs from the first key, click or
+     touch; the tab being hidden suspends the context. The car is heard
+     from the camera: distance sets its level, the camera's right vector
+     its pan, and the interior view muffles the exhaust and wind. The stage
+     cues (start lights, checkpoints, penalties, finish) are read from
+     `StageRun` in the frame loop rather than the 10 Hz HUD store, so the
+     countdown beeps land on the second. The other driver's engine in
+     multiplayer has its revs worked out from the ghost's speed through the
+     car's gearbox (`autoShift`, `wheelLockedRpm`). `window.__microRallyAudio()`
+     reports the context state, gains and output level for e2e tests.
+306. **2026-11-29 — Engines as one periodic wave per car, not an AudioWorklet.**
+     The plan proposed a worklet synthesising firing pulses. A
+     `PeriodicWave` whose fundamental is the four-stroke cycle (`rpm / 120`
+     Hz) does the same additive job natively: harmonics at multiples of the
+     cylinder count are the firing pulses, energy between them is the
+     character (`EngineProfiles`: a boxer's and a V8's lope at half the
+     firing order, a five's warble, a flat-twelve's and a ten's brightness,
+     a diesel truck's roughness). It needs no extra module URL, no
+     cross-thread messaging, and costs one oscillator, a waveshaper (rasp)
+     and a load- and rev-tracking low-pass, with a pink-noise combustion
+     layer pulsed at the firing rate, an intake roar and a turbo whistle on
+     top. (A first pass had a light tier without those layers behind a
+     Sound detail setting; at the user's request there is one level of sound
+     detail, the full one, everywhere.)
+307. **2026-11-29 — ZzFX for one-shots; no Tone.js or Howler.** ZzFX (MIT,
+     about 1 KB) renders the interface and stage cues and the gearbox,
+     blow-off and anti-lag sounds from parameter lists (`UiCues`) into
+     buffers once. Its module opens an `AudioContext` of its own when it
+     runs, so it is imported on demand after the first gesture, that
+     context is closed at once, and only its sample builder is used. Tone.js
+     and Howler would duplicate the thin layer the game already needs.
+308. **2026-11-29 — CC0 recordings allowed for ambience; none shipped yet.**
+     The user allowed CC0 recordings (credited in `CREDITS.md`) for the
+     ambience beds, amending the brief's "zero audio assets". Picking them
+     needs the user's ear, so this first pass synthesises every bed and call
+     (`AmbienceProfiles` per stage type, weather and dusk: wind, gusts,
+     leaves, surf, lapping water, rain, city hum, insects; songbirds,
+     woodpeckers, cowbells, gulls, sheep, curlews, loons, crickets, owls,
+     ravens, hornbills, tram bells, horns, thunder, a distant PA). Crowds
+     murmur by road distance to the spectator spans (`crowdSpans`) and
+     cheer at checkpoints, jumps in front of them and the finish. A CC0 bed
+     can later replace a synthesised one per stage type.
+309. **2026-11-29 — Music: two chip-style loops with a level each for menus
+     and stages; settings saved on the device.** At the user's request the
+     music plays in menus and on stages, with a separate "music while
+     driving" level that can go to 0. `MusicScore` holds a relaxed D-major
+     menu loop and a pushing E-minor stage loop as step data;
+     `MusicPlayer` schedules them a quarter-second ahead on a timer (not
+     the render loop), crossfades between them, and ducks under the start
+     lights and the finish. The pixel UI suggested chip voices; CC0 tracks
+     could replace them later. Settings (language, camera and sound) are
+     now saved in `localStorage` under `micro-rally:settings`, loaded after
+     hydration so the server-rendered defaults never mismatch; M mutes.
+310. **2026-11-29 — CC0 field recordings for the ambience.** At the user's
+     request, thirteen Freesound recordings, each confirmed CC0 1.0 on its
+     page at download (listed in `CREDITS.md`): forest birdsong, Tyrolean
+     cowbells, arctic wind, Baltic surf and gulls, Chilean mountain wind for
+     the desert, a Masai Mara night (Savanna at dusk), sheep, lake waves, a
+     Leipzig tram street, rain, crickets with a tawny owl, an outdoor crowd
+     and a cheer. Their HQ previews were cut with ffmpeg to a 26–40 s window,
+     made seamless by crossfading the window's last 2 s into its head,
+     mixed to mono, loudness-normalised (−23 LUFS; the forest lifted 4 dB,
+     its birdsong reads loud to the meter but sat low by ear) and encoded as
+     48 kbps AAC in `.m4a` (64 kbps for the one-shot cheer): about 2.4 MB
+     for all, 160–250 KB each, decoding in every target browser, iOS
+     included; decoded in Chromium they show no encoder padding at the loop
+     point. `ambienceFor` names a stage's recordings (day, night, rain), each
+     with the synthesised bed it replaces and the calls it already holds;
+     `AmbienceBed` starts the synth at once and crossfades to a recording
+     when `RecordingLoader` has it, so a failed fetch leaves the synth
+     playing. Only a stage's own files are fetched, and a looping buffer costs
+     less than the synth it replaces.
+311. **2026-11-29 — No overrun or anti-lag pops.** At the user's request
+     (they fired on every lift, so every braking zone crackled), the
+     overrun and upshift bangs are gone, with `EngineProfile.antiLag` and
+     the `pop` cue; turbo cars keep their whistle and blow-off, all cars the
+     gear clunk. This replaces that part of 306.
+312. **2026-11-29 — Drum & bass music; three volume channels.** At the
+     user's request the music is drum & bass in the spirit of late-90s
+     rally games, written for this game (nothing sampled or copied):
+     `MusicScore` is a section arranger (intro, drops, breakdown; bars as
+     16-step strings) with a two-step 174 BPM stage loop in F minor (reese
+     bass, stabs, a fill into each section) and a half-time liquid 172 BPM
+     menu loop in D minor (sub bass, pads, bells). `MusicVoices` synthesises
+     the kit (a pitch-swept kick that ducks the bass, a tuned snare with
+     ghost notes, hats, a ride), the reese (two detuned saws through a
+     rolling low-pass over a sine sub), pads, stabs and a bell, with a
+     generated-impulse reverb and a dotted-eighth delay per track so tails
+     fade with crossfades. The user then asked for Settings › Sound to be
+     general, driving and music volume, each with a toggle, and a "Disable
+     music while driving" switch: `AudioSettings` holds those three levels
+     and toggles (the first release's `muted` carries over), driving drives
+     the engine, effects and ambience buses together, and interface cues go
+     straight to the master so they play with driving sound off.
+313. **2026-11-29 — Realistic sound effects; ZzFX removed.** At the user's
+     request ("realistic, not 8-bit"), every chip-style sound is gone. The
+     car's and interface's one-shots are twelve more CC0 Freesound
+     recordings (`public/audio/sfx/`, about 240 KB in all, fetched once when
+     audio starts): a Honda shifter's clunk for gear changes, a compressed-air
+     valve release for the blow-off (no CC0 recording of a real blow-off
+     valve turned up), a handbrake pull, a knock for glancing hits and a
+     crash with glass for hard ones, a pitched-down thud under a sine thump
+     for landings, a wheel through a puddle, a squeaking-tyre loop for the
+     tarmac squeal, an air horn for the finish, a till for purchases, a
+     click for menus, and rolling thunder. Each was cut to its event, peak
+     normalised to −3 dBFS and encoded to 64 kbps mono AAC. The start lights,
+     splits and the penalty are clean synthesised tones, as a stage's
+     timing clock and a buzzer are: 1 kHz sine beeps with a long one on go,
+     a 1.4 kHz double beep, two detuned saws through a low-pass. `SoundCues`
+     maps each cue to a recording or a beep and `CueSounds` plays them; the
+     voices that layer a recording into their own sound fall back to their
+     synthesis until it loads. The synthesised bird and animal calls (and
+     the PA babble) are dropped: they read as fake; the field recordings
+     carry birds, cowbells, gulls, sheep, crickets and owls, and only the
+     city's tram bell and the rain's thunder remain as calls. ZzFX had no
+     sounds left to make and is removed; this replaces 307.
+314. **2026-11-29 — A rough skid instead of a squeal; music off for now.**
+     The user heard the tarmac squeal as a flute. Both its versions were
+     tonal: a triangle wave with a narrow (Q 6) noise band, and the
+     squeaking-tyre recording, each pitched with the slide. `TyreVoice` now
+     makes a skid with no tone in it: pink noise in a wide body band
+     (650 Hz) and rasp band (2.1 kHz), soft-clipped, chopped by a
+     sawtooth "chatter" whose rate rises with the slide and jitters each
+     frame, over a low brown-noise judder. The mix's `squeal` became `skid`
+     and starts at a slightly smaller slip (0.2 rad), so locking the wheels
+     under hard braking (or the handbrake) on tarmac is heard; loose
+     surfaces keep their own textures. The squeal recording is dropped.
+     The user also asked for no music anywhere for now: `MUSIC_ENABLED`
+     (false) keeps `MusicPlayer` silent and hides the music controls in
+     Settings; the score, synths and saved music settings stay for when it
+     returns.
+315. **2026-11-29 — Ambience under the car.** At the user's request the
+     stage's ambience and crowds play at 0.4 of the driving volume (about
+     −8 dB, `AMBIENCE_TRIM` in `useAudioDirector`), so the engine, tyres,
+     brakes and impacts lead the mix; the driving slider still moves them
+     together.
+316. **2026-11-29 — An ambient volume of its own; no penalty sound.** At the
+     user's request Settings › Sound is general, ambient, driving and (hidden
+     while music is off) music volume, each with a toggle. Ambient takes the
+     ambience bus (field recordings, beds, calls, crowds) off the driving
+     slider, which now has the car alone. The ambient slider's full travel
+     is trimmed to 0.6 (`AMBIENCE_TRIM`) so the car still leads at any
+     setting; its default of 0.65 keeps the 315 balance (about 8 dB under
+     the car). Saves without an ambient level get the default. The penalty
+     buzzer is gone (a hit makes only its crash), and with it the beep's
+     buzzer wave: every beep is a sine.
+317. **2026-11-29 — The owner's music tracks in rotation; sound settings in
+     the save.** At the user's request the music returns, played from the
+     two tracks they supplied (`context/music/`, which is gitignored), in
+     place of the synthesised drum & bass (`MusicScore` and `MusicVoices`
+     are removed; 312's score is retired). Both were loudness-normalised to
+     −18 LUFS (they were mastered near −10) and encoded as 160 kbps stereo
+     AAC (`public/audio/music/`, 4.3 MB and 1.0 MB). `MusicPlayer` streams
+     them through one `<audio>` element into the music bus via a
+     `MediaElementAudioSourceNode` (no 200 s buffer to decode), starts when
+     the music level first rises above zero, pauses a moment after it
+     falls to zero or the tab is hidden, and on `ended` plays the next pick
+     of `MusicRotation`: shuffled rounds, each track once per round, never
+     the same track twice in a row. The menu/stage context only sets the
+     level now (music while driving can be disabled). The default music
+     level rose to 0.8 so the normalised tracks are heard over the menus.
+     The tracks' licence is to be confirmed by the owner (CREDITS.md).
+     The sound settings also travel with the Game ID: `SaveFile.audio` is an
+     optional field (no version bump: older saves load without it and keep
+     the device's settings; a malformed one is cleaned by
+     `parseAudioSettings`), `useAutosave` saves a moment after a settings
+     change, and Continue applies a save's settings to the device.
+
+318. **2026-11-29 — A tyre screech shaped on a real recording; pixel sliders.**
+     The rough skid of 314 read as scrub, not a screech. At the user's
+     request it was rebuilt against a reference recording of a screech on
+     pavement (`context/sounds/`, used only for analysis, not shipped): its
+     spectrogram shows a strong band near 1.5 kHz sliding to 1.2 kHz as the
+     car slows, a second near 3.2→2.4 kHz, a faint third near 5 kHz and a
+     little hiss above, each band a few hundred Hz wide and grainy. The
+     voice is now white noise through three band-passes (`SCREECH_BANDS`:
+     ×1, ×2.1, ×3.3; Q 7, 6, 5) at `screechHz(roll, skid)` (1.2 kHz plus
+     350 Hz with speed and 150 Hz with slide), retuned every frame with a
+     ±3 % random waver, a quiet high-passed hiss, a gentle saturator and a
+     ragged amplitude chatter, over the low judder. Band-passed noise keeps
+     it a band, never the clean tone that sounded like a flute. Checked
+     with an in-game recording of a locked-wheel stop on a circuit, whose
+     spectrogram now has the reference's bands. The Settings › Sound panel
+     also moved to pixel art: square ink-bordered range sliders filled to
+     the value (`--fill`), a pixel switch for music while driving on the
+     music row, bracketed hints, and General volume off disabling the
+     other channels' toggles.
+
+319. **2026-11-29 — Each loose surface slides with its own sound.** Locking
+     or sliding the tyres off tarmac used to only turn up the surface's
+     rolling texture, so a locked wheel in mud, snow or sand sounded like
+     driving over it. At the user's request `CarSoundMix` gained `slide`
+     (the same 0..1 as `skid`, but on loose surfaces) and `TyreVoice` a
+     second layer per surface from `SLIDE_SOUNDS`, built with the same
+     noise-and-grains filler (`fillTexture`, which now takes a seed and an
+     optional grain pitch range): gravel sprays dense stone clicks, snow
+     creaks with ringing chirps at 1.1–2.8 kHz as it packs, sand pours as
+     a fine bright hiss, mud squelches with wet low blobs at 140–600 Hz,
+     dunes and fech-fech hiss and whoosh softer, grass swishes. Tarmac and
+     the circuit keep the screech (318), and a ford its slosh. A unit test
+     checks the textures run from a dull squelch to a bright hiss by zero
+     crossings; in-game recordings of locked-wheel stops on an autumnal
+     (mud), alpine (snow) and desert (sand) stage show each one's own
+     band.

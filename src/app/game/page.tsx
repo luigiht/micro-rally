@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { GameRoot } from '@/components/game/GameRoot';
 import { en } from '@/i18n/messages/en';
 
-/** The game itself. The landing page at `/` links here; the installed app opens here. */
+/** The game itself, under the landing page's title. The landing page at `/` links here; the installed app opens here. */
 export const metadata: Metadata = {
-  title: { absolute: en.meta.title },
+  title: { absolute: en.landing.title },
   alternates: { canonical: '/game' },
 };
 

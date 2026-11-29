@@ -1,3 +1,4 @@
+import { parseAudioSettings, type AudioSettings } from '../audio/AudioSettings';
 import { sanitizeUpgrades, type UpgradeLevels } from '../economy/upgrades';
 import { isCatalogCar, RETIRED_CARS, type CatalogCarId } from '../economy/cars';
 import {
@@ -30,6 +31,8 @@ export interface SaveFile {
   carId: CatalogCarId;
   ownedCars: CatalogCarId[];
   upgrades: UpgradeLevels;
+  /** The player's sound settings, so they follow the Game ID; absent on saves made before. */
+  audio?: AudioSettings;
   /** ms since epoch; newest wins when local and online copies differ. */
   updatedAt: number;
 }
@@ -437,6 +440,7 @@ function parseCurrent(raw: Record<string, unknown>): SaveFile | null {
     carId,
     ownedCars: [...new Set(owned)],
     upgrades: sanitizeUpgrades((raw.upgrades ?? {}) as Record<string, unknown>),
+    ...(raw.audio !== undefined ? { audio: parseAudioSettings(raw.audio) } : {}),
     updatedAt: raw.updatedAt,
   };
 }

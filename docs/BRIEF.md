@@ -3,9 +3,10 @@
 This is the original design brief, kept as written. Project rules live in
 [../CLAUDE.md](../CLAUDE.md). The game has since grown past it in places
 (four cameras including a cinematic director, replays, towns, a nine-car
-dealership) and not yet reached it in others (sound, quality tiers, weather,
+dealership) and not yet reached it in others (quality tiers, weather,
 Coast and Desert, the service park); [GAMEPLAY.md](GAMEPLAY.md) describes
-what is built and [DECISIONS.md](DECISIONS.md) why it differs.
+what is built and [DECISIONS.md](DECISIONS.md) why it differs (CC0
+recordings are now allowed for ambience, decision 308).
 
 ## Concept
 
@@ -141,6 +142,7 @@ enforcement, prize formula.
 | C                   | Re-centre look (cockpit)                                      |
 | Mouse wheel / pinch | Zoom (isometric & chase)                                      |
 | ` (backtick)        | Debug overlay (fps, draw calls, physics state)                |
+| M                   | Sound on / off                                                |
 | Esc                 | Pause / close panel                                           |
 | Gamepad             | Left stick steer, RT/LT throttle/brake, A handbrake, Y camera |
 | Touch               | On-screen steer + pedals, camera button, large tap targets    |

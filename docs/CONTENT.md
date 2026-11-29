@@ -1008,6 +1008,6 @@ mark reads as packed snow rather than a blue line.
 
 ## Not yet built
 
-Sound and engine note, post-processing and quality tiers, weather effects
+Post-processing and quality tiers, weather effects
 and night, pace notes and live splits, gamepad
 input, and the Capacitor mobile shells. See [PLAN.md](PLAN.md).

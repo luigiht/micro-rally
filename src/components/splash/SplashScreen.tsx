@@ -12,6 +12,7 @@ import { canAnimateSplash } from '@/lib/gpu';
 import { readSessionParam } from '@/lib/multiplayer/SessionClient';
 import { readGameParam, writeGameParam } from '@/lib/save/gameUrl';
 import { useGameStore } from '@/state/gameStore';
+import { useSettingsStore } from '@/state/settingsStore';
 import { getSaveManager } from '@/state/saveStore';
 import { PixelIcon } from '@/components/hud/PixelIcon';
 import { InfoDialog } from './InfoDialog';
@@ -93,6 +94,8 @@ function SplashForm() {
     const store = useGameStore.getState();
     if (save) store.loadGame(save, typedName || undefined);
     else store.startGame(gameId, typedName);
+    // The game's sound settings come with it; a save from before they were kept leaves the device's.
+    if (save?.audio) useSettingsStore.setState({ audio: save.audio });
     getSaveManager().local.lastGameId = gameId;
     writeGameParam(gameId);
   };

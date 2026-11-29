@@ -5,7 +5,7 @@ Status legend: [x] done · [~] in progress · [ ] not started
 **Where things stand (3 November 2026).** Milestones 1–4 are done. Of 5–8,
 the Garage, car models, economy, saves and Game IDs, i18n, Settings (language
 and camera), the touch HUD, the Alpine, Coastal and Desert stage types, towns on every third stage,
-the cinematic camera, replays and Vercel deployment are in; sound,
+the cinematic camera, replays, Vercel deployment and sound are in;
 post-processing and quality tiers, weather and night, pace
 notes and live splits, and the service-park hub are not. Milestone 9
 (Capacitor) has not started. What the game does today is described in
@@ -84,6 +84,8 @@ are in [../CHANGELOG.md](../CHANGELOG.md).
 ## 7. i18n ES/IT, Settings, quality tiers, post-processing, audio — [ ]
 
 - [x] Settings panel scaffold with Language (EN/ES/IT); HUD toolbar with Restart / Settings / Game
+- [x] Audio: synthesised engines per car, tyres per surface, wind, impacts; stage ambience per type and weather; crowds; UI and stage cues (CC0 recordings, clean beeps); menu and stage music; Settings › Sound, M to mute, settings saved on the device
+- [x] CC0 ambience recordings per stage type, weather and dusk over the synthesised beds; the game's music tracks in shuffled rotation; general / ambient / driving / music volume with toggles
 - [x] Touch-first responsive HUD: safe-area frame, icon-only toolbar on narrow widths, on-screen steer/pedal pads merged with keyboard input
 
 ## 8. Regions, weather, night, polish, smoke tests, screenshot script — [ ]
