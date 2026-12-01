@@ -40,12 +40,14 @@ interface RunEdges {
  * the stage's ambience and crowds, and the stage cues (start lights,
  * checkpoints, penalties, the finish). Voices are built on the first frame
  * after audio has started and disposed with the world. Returns the per-frame
- * update, run from DriveRig's `useFrame` after the car is posed.
+ * update, run from DriveRig's `useFrame` after the car is posed; it hands
+ * back the frame's mix (made with or without sound, for the controller's
+ * vibration), or null on a frame with no time in it.
  */
 export function useCarAudio(
   world: DriveWorld,
   spec: CarSpec,
-): (s: DrivingSession, camera: Camera, dt: number) => void {
+): (s: DrivingSession, camera: Camera, dt: number) => Readonly<CarSoundMix> | null {
   const voices = useRef<Voices | null>(null);
   // The mixer and its scratch objects, reused every frame.
   const scratch = useRef<{
@@ -91,10 +93,7 @@ export function useCarAudio(
   };
 
   return (s, camera, dt) => {
-    voices.current ??= build();
-    const v = voices.current;
-    const hub = getHub();
-    if (!v || !hub || dt <= 0) return;
+    if (dt <= 0) return null;
     scratch.current ??= {
       tracker: new CarSoundTracker(ENGINE_PROFILES[spec.id], spec.redlineRpm),
       input: createCarSoundInput(),
@@ -153,6 +152,11 @@ export function useCarAudio(
     }
     tracker.update(input, dt, mix);
 
+    voices.current ??= build();
+    const v = voices.current;
+    const hub = getHub();
+    if (!v || !hub) return mix;
+
     // Where the camera hears it from.
     const cp = camera.position;
     const dx = pose.x - cp.x;
@@ -167,7 +171,7 @@ export function useCarAudio(
 
     // The stage cues: start lights, checkpoints, the finish, cheers (a hit makes only its crash).
     const run = s.run;
-    if (!run || s.replaying) return;
+    if (!run || s.replaying) return mix;
     const ed = edges.current;
     const crowds = world.crowds;
     if (v.crowd && crowds) v.crowd.setLoudness(crowdLoudness(crowds, run.along));
@@ -176,7 +180,7 @@ export function useCarAudio(
       if (count !== ed.count && count > 0) hub.cues.play('countdown');
       if (ed.count === -1) hub.music.duckFor(run.countdown + 1);
       ed.count = count;
-      return;
+      return mix;
     }
     if (ed.count > 0) {
       ed.count = 0;
@@ -195,5 +199,6 @@ export function useCarAudio(
       hub.music.duckFor(2);
       v.crowd?.cheer(1.5);
     }
+    return mix;
   };
 }

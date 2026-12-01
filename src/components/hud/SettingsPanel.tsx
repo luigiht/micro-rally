@@ -5,11 +5,12 @@ import { useMessages } from '@/i18n/useMessages';
 import { CAMERA_MODES, type CameraMode } from '@/lib/cameraMode';
 import { useSettingsStore } from '@/state/settingsStore';
 import { useUiStore } from '@/state/uiStore';
+import { ControllerSettings } from './ControllerSettings';
 import { ControlsTable } from './ControlsTable';
 import { HudDialog } from './HudDialog';
 import { SoundSettings } from './SoundSettings';
 
-/** The Settings panel: language, camera, sound and the controls reference. Graphics quality arrives in milestone 7. */
+/** The Settings panel: language, camera, sound, the controller and the controls reference. Graphics quality arrives in milestone 7. */
 export function SettingsPanel() {
   const m = useMessages();
   const locale = useSettingsStore((s) => s.locale);
@@ -56,6 +57,7 @@ export function SettingsPanel() {
       <p className="mt-2 text-xs text-ink/70 coarse:hidden">{m.settings.cameraHint}</p>
 
       <SoundSettings />
+      <ControllerSettings />
 
       <h3 className="mt-6 font-pixel text-xs">{m.settings.controls}</h3>
       <ControlsTable />

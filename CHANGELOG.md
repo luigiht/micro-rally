@@ -5,6 +5,25 @@ tags yet: `main` is deployed continuously, so entries are grouped by the day
 they landed. The numbered entries in [docs/DECISIONS.md](docs/DECISIONS.md)
 hold the reasoning behind each change; the numbers in brackets point there.
 
+## 2026-12-01
+
+### Added
+
+- **Controller support.** Plug in or pair a gamepad and press any button:
+  the triggers are analogue throttle and brake and the left stick steers
+  as far as you push it, finer near the centre (the D-pad steers too). A
+  is the handbrake, X the turbo, Y changes camera, Back / Select puts the
+  car back at the last checkpoint, D-pad up hides the HUD and Start pauses.
+  The menus work from the pad as well: D-pad or stick to move, A to
+  select, B to go back, left and right on a slider or a dropdown to change
+  it [320].
+- **Vibration.** The controller thumps on landings, jolts on hits, kicks
+  through a watersplash, ticks as the road changes surface and buzzes
+  lightly while the tyres slide or run on gravel, snow, mud and sand.
+  Settings › Controller has a Vibration switch and shows which controller
+  is connected; vibration stays off under reduced motion, in replays and
+  while the game is paused [320].
+
 ## 2026-11-29
 
 ### Added

@@ -165,6 +165,10 @@ export const en = {
         { keys: 'R', action: 'Return to the last checkpoint' },
         { keys: 'C', action: 'Change camera' },
         { keys: 'Esc', action: 'Close a panel or open the Game panel' },
+        {
+          keys: 'Controller',
+          action: 'Analogue steering and pedals, with vibration; see Settings',
+        },
       ],
       touch:
         'On touchscreens, steering pads, pedals, a back-to-checkpoint button and the Pause menu provide the same essentials.',
@@ -431,6 +435,13 @@ export const en = {
     channelOn: '{name} on',
     musicWhileDriving: 'Music while driving',
     whileDriving: 'While driving',
+    controller: 'Controller',
+    controllerNone: 'Press any button on a controller to connect it.',
+    controllerConnected: 'Connected: {name}',
+    vibration: 'Vibration',
+    vibrationHint: 'landings, hits, slides, loose surfaces',
+    vibrationReduced: 'Off while your device asks for reduced motion.',
+    vibrationUnsupported: 'This controller or browser can’t vibrate.',
     close: 'Close',
   },
   game: {
@@ -499,6 +510,17 @@ export const en = {
       keys: 'Settings › Camera',
       action: 'Switch camera (chase / interior / isometric / cinematic)',
     },
+  ],
+  controlsPad: [
+    { keys: 'RT / LT', action: 'Throttle / brake, hold brake to reverse' },
+    { keys: 'Left stick · D-pad ◀ ▶', action: 'Steer' },
+    { keys: 'A', action: 'Handbrake' },
+    { keys: 'X', action: 'Turbo (when fitted)' },
+    { keys: 'Back / Select', action: 'Back to the last checkpoint' },
+    { keys: 'Y', action: 'Switch camera' },
+    { keys: 'D-pad ▲', action: 'Hide or show the HUD' },
+    { keys: 'Start', action: 'Pause: close any panel, or open the Game panel' },
+    { keys: 'D-pad · A · B', action: 'In menus: move, select, go back' },
   ],
   debug: {
     title: 'Debug',

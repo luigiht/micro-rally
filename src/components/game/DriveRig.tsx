@@ -31,6 +31,7 @@ import { DrivingSession, type DriveWorld } from './DrivingSession';
 import { followSun, SceneLights } from './SceneLights';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 import { useCarAudio } from './useCarAudio';
+import { useGamepadRumble } from './useGamepadRumble';
 import { useTyreParticles } from './useTyreParticles';
 
 /** The active car with its purchased upgrades, as the store has it right now. */
@@ -122,6 +123,7 @@ export function DriveRig({ world, theme, onPose, effects, children }: DriveRigPr
 
   // Engine, tyres, ambience, crowds and the stage cues.
   const carAudio = useCarAudio(world, spec);
+  const padRumble = useGamepadRumble();
 
   // Dusk ink keeps unlit tyre marks from glowing against the snow.
   useEffect(() => {
@@ -174,7 +176,7 @@ export function DriveRig({ world, theme, onPose, effects, children }: DriveRigPr
     const clock = state.clock.elapsedTime;
     rain.current?.update(clock, state.camera.position);
     tyreParticles(s, pose, clock, dt);
-    carAudio(s, state.camera, dt);
+    padRumble(s, carAudio(s, state.camera, dt), dt, reduced.current);
     poseCallback.current?.(pose, s.clock, s);
     if (sun.current) followSun(sun.current, pose, state.camera);
   });

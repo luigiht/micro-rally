@@ -213,6 +213,7 @@ describe('AudioSettings', () => {
       locale: 'it',
       camera: 'iso',
       audio: { ...DEFAULT_AUDIO, music: 0, musicWhileDriving: false },
+      vibration: false,
     });
     expect(map.has(SETTINGS_KEY)).toBe(true);
     const back = readSettings(storage);
@@ -220,6 +221,7 @@ describe('AudioSettings', () => {
     expect(back.camera).toBe('iso');
     expect(back.audio.music).toBe(0);
     expect(back.audio.musicWhileDriving).toBe(false);
+    expect(back.vibration).toBe(false);
     const broken = {
       getItem: () => {
         throw new Error('blocked');

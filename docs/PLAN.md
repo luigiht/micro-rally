@@ -86,6 +86,7 @@ are in [../CHANGELOG.md](../CHANGELOG.md).
 - [x] Settings panel scaffold with Language (EN/ES/IT); HUD toolbar with Restart / Settings / Game
 - [x] Audio: synthesised engines per car, tyres per surface, wind, impacts; stage ambience per type and weather; crowds; UI and stage cues (CC0 recordings, clean beeps); menu and stage music; Settings › Sound, M to mute, settings saved on the device
 - [x] CC0 ambience recordings per stage type, weather and dusk over the synthesised beds; the game's music tracks in shuffled rotation; general / ambient / driving / music volume with toggles
+- [x] Controller support: analogue steering and pedals, menus from the pad, vibration with a Settings switch
 - [x] Touch-first responsive HUD: safe-area frame, icon-only toolbar on narrow widths, on-screen steer/pedal pads merged with keyboard input
 
 ## 8. Regions, weather, night, polish, smoke tests, screenshot script — [ ]

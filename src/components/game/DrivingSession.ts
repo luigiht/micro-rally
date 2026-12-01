@@ -40,6 +40,7 @@ import type { CameraMode, CameraRig, CameraRigFrame } from './cameras/CameraRig'
 import { createCameraRig } from './cameras/createCameraRig';
 import { KeyboardControls, type KeyAction } from './input/KeyboardControls';
 import { PinchZoom } from './input/PinchZoom';
+import { GAMEPAD_ACTIONS, GAMEPAD_CONTEXT, GAMEPAD_INPUT } from './input/gamepadInput';
 import { TOUCH_ACTIONS, TOUCH_INPUT } from './input/touchInput';
 
 const HUD_INTERVAL = 0.1;
@@ -81,6 +82,7 @@ export class DrivingSession {
   private readonly gateFractions: number[];
   private readonly keyboard: KeyboardControls;
   private readonly coast = createControlInput();
+  private readonly screenAndKeys = createControlInput();
   private readonly merged = createControlInput();
   private readonly pilotInput = createControlInput();
   private autopilot: Autopilot | null = null;
@@ -123,7 +125,11 @@ export class DrivingSession {
         ? this.rollOut(s, run, dt)
         : this.autopilot
           ? this.autopilot.drive(s, this.env, this.pilotInput)
-          : mergeControlInput(this.keyboard.input, TOUCH_INPUT, this.merged);
+          : mergeControlInput(
+              mergeControlInput(this.keyboard.input, TOUCH_INPUT, this.screenAndKeys),
+              GAMEPAD_INPUT,
+              this.merged,
+            );
     this.braking = input.brake;
     this.throttle = input.throttle;
     const px = s.x;
@@ -228,6 +234,7 @@ export class DrivingSession {
 
   attach(win: Window, canvas: HTMLElement): void {
     this.keyboard.attach(win);
+    GAMEPAD_CONTEXT.sessions++;
     this.canvas = canvas;
     canvas.addEventListener('wheel', this.handleWheel, { passive: false });
     this.pinch.attach(canvas);
@@ -235,6 +242,7 @@ export class DrivingSession {
 
   dispose(win: Window): void {
     this.keyboard.detach(win);
+    GAMEPAD_CONTEXT.sessions--;
     this.canvas?.removeEventListener('wheel', this.handleWheel);
     this.pinch.detach();
     this.canvas = null;
@@ -264,6 +272,11 @@ export class DrivingSession {
   /** The active view; DriveRig hides the car's cabin while it's the interior. */
   get cameraMode(): CameraMode {
     return this.rig.mode;
+  }
+
+  /** True while the autopilot drives (demos and recordings), not the player. */
+  get autopiloted(): boolean {
+    return this.autopilot !== null;
   }
 
   /** The hardest collision since the last call, m/s (0 for none); reading it clears it. */
@@ -308,6 +321,11 @@ export class DrivingSession {
       TOUCH_ACTIONS.reset = false;
       this.handleAction('reset');
     }
+    // A controller's Back, Y and D-pad up: the keyboard's R, C and H.
+    if (GAMEPAD_ACTIONS.reset) this.handleAction('reset');
+    if (GAMEPAD_ACTIONS.camera) this.handleAction('camera');
+    if (GAMEPAD_ACTIONS.hud) this.handleAction('hud');
+    GAMEPAD_ACTIONS.reset = GAMEPAD_ACTIONS.camera = GAMEPAD_ACTIONS.hud = false;
     this.syncCameraRig();
     this.syncReplay();
     // An open HUD panel pauses the sim (and a replay); the camera keeps rendering the frozen pose.

@@ -28,7 +28,10 @@ cover the pure-TS core and anything else that can run without a browser:
 - **Vehicle**: `vehicleSim` (top speed per car, 0–100, braking, grip
   ordering, off-road drag, reverse, handbrake, ramp airtime, turbo,
   determinism, every car composed under power), `controlInput`,
-  `fixedStepper`, `collisions`, `wheelContacts`, `skidMarks`.
+  `fixedStepper`, `collisions`, `wheelContacts`, `skidMarks`, `gamepad`
+  (dead zones and the steering curve, pedals, button presses firing once,
+  repeating menu directions, and the vibration for landings, hits, surface
+  changes and slides).
 - **Stages and towns**: `stage` (generation invariants, stage types, curvature),
   `paceNotes` (grades from radius and turn on built roads, named corners,
   long, links, the next call through and past a corner and round a lap,
@@ -163,6 +166,14 @@ pattern used throughout the project:
    (`[data-testid="game-canvas"] canvas`) and about 3.6 s of countdown.
 4. Hold `KeyW` for a second or two, press `KeyC` to change camera, `KeyH`
    to hide the HUD, and take `page.screenshot()`.
+
+To drive with a **controller** in a script, fake one before the page loads
+(`addInitScript`): replace `navigator.getGamepads` with a function returning
+one object with `mapping: 'standard'`, `connected: true`, four `axes`, 17
+`buttons` (`{ pressed, value }`) and a `vibrationActuator` whose
+`playEffect` records its calls, then dispatch `gamepadconnected` on the
+window. Setting `buttons[7].value = 1` holds the throttle; a button must go
+down after the first poll to count as a press.
 
 Useful stages (any game seed): index 2 is Greenvale on tarmac with a village
 (`?spawn=town` for its entry), index 3 Coastal, index 4 Arctic, index 5

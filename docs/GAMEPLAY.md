@@ -283,6 +283,38 @@ then a row of a flag and the checkpoints passed beside a dollar bill and the mon
 (the words stay for screen readers), then any penalties, then the pace note,
 left-aligned so it clears the countdown.
 
+A **controller** (any gamepad the browser reports with the standard layout;
+Xbox names below) works alongside the keyboard and the touch pads, merged
+the same way. Its triggers and stick are analogue: half a trigger is half
+throttle, and the stick steers in proportion, on a curve (power 1.6 past a
+12 % dead zone) that is finer near the centre.
+
+| Control                | Action                                               |
+| ---------------------- | ---------------------------------------------------- |
+| `RT` / `LT`            | Throttle / brake; hold brake to reverse              |
+| Left stick · D-pad ◀ ▶ | Steer (the D-pad at full lock)                       |
+| `A`                    | Handbrake                                            |
+| `X`                    | Turbo, once fitted                                   |
+| `Back` / `Select`      | Back to the last checkpoint                          |
+| `Y`                    | Switch camera                                        |
+| D-pad ▲                | Hide or show the HUD                                 |
+| `Start`                | What `Esc` does: close a panel, or open the Game one |
+| `LB` / `RB`            | Shift down / up (manual gearbox, a development flag) |
+
+With a panel or the result panel open, and on the start screen and in the
+lobby, the pad works the menus instead: D-pad or left stick moves the focus
+through the controls in order (held, it repeats), `A` presses the focused
+one, `B` goes back, and left/right on a slider or dropdown changes its
+value.
+
+**Vibration** comes from the same mix the car's sound is made of: a thump
+on a landing and a jolt on a hit, both scaled by how hard; a kick entering a
+watersplash; a short tick when the surface under the car changes at speed;
+and a light buzz while the tyres slide, lock or run on a loose surface. It
+is silent on smooth tarmac, while the game is paused, in a replay, after the
+finish, under reduced motion and while the player is on the keyboard or the
+touch pads.
+
 ## Garage
 
 Open from the HUD (or the pause menu). Changes apply at once, even
@@ -350,8 +382,10 @@ them off.
 
 ## Settings
 
-Language (English, Spanish, Italian), camera, sound and the full controls
-table for keyboard and touch. Graphics quality tiers and steering options
+Language (English, Spanish, Italian), camera, sound, the controller (which
+one is connected, and a Vibration switch) and the full controls table for
+keyboard and touch, with the controller's table above it while one is
+connected. Graphics quality tiers and steering options
 from the brief are not built yet. Settings are remembered on the device.
 
 ## Sound
@@ -391,7 +425,7 @@ in the game's save, so continuing a Game ID elsewhere brings them along.
 
 ## Accessibility
 
-Keyboard-only play, visible focus rings, labelled controls and dialogs,
+Keyboard-only play (and controller-only play, menus included), visible focus rings, labelled controls and dialogs,
 `prefers-reduced-motion` handling as above, and a colour-blind-safe HUD
 palette (ink on paper, with the rally orange for emphasis only).
 

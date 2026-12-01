@@ -173,6 +173,10 @@ export const it: Messages = {
         { keys: 'R', action: 'Torna all’ultimo checkpoint' },
         { keys: 'C', action: 'Cambia visuale' },
         { keys: 'Esc', action: 'Chiudi un pannello o apri il pannello Gioco' },
+        {
+          keys: 'Controller',
+          action: 'Sterzo e pedali analogici, con vibrazione; vedi Impostazioni',
+        },
       ],
       touch:
         'Sui touchscreen, i comandi di sterzo, i pedali, il pulsante per tornare al checkpoint e il menu Pausa offrono le funzioni essenziali.',
@@ -444,6 +448,13 @@ export const it: Messages = {
     channelOn: '{name} attivo',
     musicWhileDriving: 'Musica durante la guida',
     whileDriving: 'Durante la guida',
+    controller: 'Controller',
+    controllerNone: 'Premi un pulsante qualsiasi di un controller per collegarlo.',
+    controllerConnected: 'Collegato: {name}',
+    vibration: 'Vibrazione',
+    vibrationHint: 'atterraggi, urti, derapate, fondi sconnessi',
+    vibrationReduced: 'Disattivata finché il dispositivo chiede di ridurre il movimento.',
+    vibrationUnsupported: 'Questo controller o browser non può vibrare.',
     close: 'Chiudi',
   },
   game: {
@@ -518,6 +529,17 @@ export const it: Messages = {
       keys: 'Impostazioni › Telecamera',
       action: 'Cambia telecamera (inseguimento / interni / isometrica / cinematica)',
     },
+  ],
+  controlsPad: [
+    { keys: 'RT / LT', action: 'Acceleratore / freno, tieni il freno per la retro' },
+    { keys: 'Levetta sinistra · Croce ◀ ▶', action: 'Sterzo' },
+    { keys: 'A', action: 'Freno a mano' },
+    { keys: 'X', action: 'Turbo (se montato)' },
+    { keys: 'Back / Select', action: 'Torna all’ultimo controllo' },
+    { keys: 'Y', action: 'Cambia telecamera' },
+    { keys: 'Croce ▲', action: 'Nascondi o mostra l’interfaccia' },
+    { keys: 'Start', action: 'Pausa: chiudi qualsiasi pannello, o apri il pannello Gioco' },
+    { keys: 'Croce · A · B', action: 'Nei menu: spostati, scegli, torna indietro' },
   ],
   debug: {
     title: 'Debug',

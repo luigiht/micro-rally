@@ -7313,3 +7313,52 @@ bed)`. The road, its profile and every record stay as they were, so
      crossings; in-game recordings of locked-wheel stops on an autumnal
      (mud), alpine (snow) and desert (sand) stage show each one's own
      band.
+
+320. **2026-12-01 — Controller support and vibration.** The keyboard gives
+     the friction-ellipse sim only full lock and full throttle; a gamepad's
+     stick and triggers give it the range it was built for, and the desktop
+     apps get them for free. The pad is a third `ControlInput` source
+     beside the keyboard and the touch pads (`GAMEPAD_INPUT`, merged per
+     step), so the sim and its tests are untouched. Choices:
+     - **Standard mapping only.** `GamepadDevice` uses the first connected
+       pad whose `mapping` is `'standard'`; guessing an unknown layout
+       risks a trigger axis resting at −1 reading as a held pedal.
+     - **Shaping** (`game/input/GamepadMapping`, pure, unit-tested): stick
+       dead zone 12 %, rescaled, then power 1.6 so small corrections are
+       fine and full lock is still full stick; triggers linear past 4 %.
+       The sim's own steer-rate filter still applies on top. The D-pad
+       steers at full lock for pads without a good stick.
+     - **Polling** on the device's own `requestAnimationFrame`, started by
+       `gamepadconnected` and stopped when no pad is left, rather than in
+       `useFrame`: the pad must also work the start screen and the lobby,
+       where there is no canvas loop, and nothing runs per frame without a
+       pad.
+     - **Menus from the pad** (`gamepadMenu`): rather than a second
+       navigation model, the D-pad steps the document's focus order (inside
+       the topmost dialog when one is open), A clicks the focused control,
+       B and Start dispatch a synthetic Escape (so every existing Esc path
+       works), and left/right step a slider or a dropdown. The pad is "in a
+       menu" with no driving session attached, a panel open, or the result
+       panel up; otherwise its buttons are driving controls.
+     - **Vibration from the sound mix.** `RumbleTracker` reads the
+       `CarSoundMix` the audio already computes (landing, impact, splash,
+       scrub, skid, slide, wade, surface), so haptics and sound agree and
+       there is one set of event thresholds. `useCarAudio` now builds the
+       mix before it checks for an audio hub and returns it, so vibration
+       works with sound off or blocked. Effects are 120 ms `dual-rumble`
+       pulses re-sent every 50 ms and `reset()` to stop; browsers without
+       `vibrationActuator` just don't vibrate, and Settings says so.
+     - **When it is silent.** Smooth tarmac (a constant buzz tires the
+       hands), a paused game, a replay, after the finish, the autopilot,
+       and while the last real input was a key or a touch (a pad left on
+       the desk must not rattle). Under `prefers-reduced-motion` it is off
+       and the switch is disabled with a note, treating it like camera
+       shake (rule 5); this is the cautious reading, and could become a
+       user override later.
+     - The Vibration switch is saved with the device's settings, not the
+       Game ID: it belongs to the hardware in hand.
+       Checked in headless Chromium with a faked standard pad
+       (docs/TESTING.md): the start screen, a new game, 0 to 62 km/h on the
+       right trigger, a handbrake slide producing rumble, Y changing camera,
+       Start opening the Game panel (rumble reset), D-pad focus moves, B
+       closing it, and a slider and a dropdown changed from the D-pad.

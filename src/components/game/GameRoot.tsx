@@ -17,6 +17,7 @@ import { useAutopilotStore } from '@/state/autopilotStore';
 import { useGameStore } from '@/state/gameStore';
 import { useSessionStore } from '@/state/sessionStore';
 import { useUiStore } from '@/state/uiStore';
+import { useGamepad } from './input/useGamepad';
 import { useAutosave } from './useAutosave';
 import { useFocusRingGate } from './useFocusRingGate';
 import { useSessionLive } from './useSessionLive';
@@ -95,6 +96,7 @@ function AutopilotShell() {
 
 export function GameRoot() {
   useFocusRingGate();
+  useGamepad();
   useAudioDirector();
   const demo = useAutopilotStore((s) => s.running);
   const solo = useGameStore((s) => s.gameId !== null);

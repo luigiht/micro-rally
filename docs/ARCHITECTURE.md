@@ -292,6 +292,18 @@ flowchart LR
   back in place of the sim: the car follows the recording, input is ignored,
   the camera rigs keep working, and Esc, the HUD's button or the end of the
   recording leaves it with the result panel back on screen.
+- Input (`components/game/input/`): three sources each fill a
+  `ControlInput` and the session merges them every physics step
+  (`mergeControlInput`): `KeyboardControls`, the touch pads' `TOUCH_INPUT`
+  and the controller's `GAMEPAD_INPUT`. `GamepadDevice` polls the Gamepad
+  API on its own animation frame, only while a pad is connected, from
+  `useGamepad` in `GameRoot`. The mapping is pure TS
+  (`game/input/GamepadMapping`: dead zones, steering curve, `PadEdges` for
+  presses and repeating menu directions). Button presses become one-shot
+  `GAMEPAD_ACTIONS` the session consumes, or, in a menu, focus moves and
+  clicks (`gamepadMenu`). Vibration is `game/input/Rumble`'s
+  `RumbleTracker` over the frame's `CarSoundMix`, sent by
+  `useGamepadRumble` from `DriveRig`'s `useFrame`.
 - Camera rigs (`components/game/cameras/`): `ChaseCameraRig`,
   `FirstPersonCameraRig` (interior), `IsometricCameraRig` and
   `CinematicCameraRig`, built by `createCameraRig` and swapped by

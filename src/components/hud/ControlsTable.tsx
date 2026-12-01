@@ -1,6 +1,7 @@
 'use client';
 
 import { useMessages } from '@/i18n/useMessages';
+import { useGamepadStore } from '@/state/gamepadStore';
 
 interface ControlRow {
   keys: string;
@@ -27,11 +28,13 @@ function Rows({ rows, className }: { rows: readonly ControlRow[]; className: str
   );
 }
 
-/** Controls reference (shown in Settings): keyboard on desktop, the on-screen pads on touch devices. */
+/** Controls reference (shown in Settings): the controller first while one is connected, then keyboard on desktop or the on-screen pads on touch devices. */
 export function ControlsTable() {
   const m = useMessages();
+  const pad = useGamepadStore((s) => s.name !== null);
   return (
     <>
+      {pad && <Rows rows={m.controlsPad} className="mb-4" />}
       <Rows rows={m.controls} className="coarse:hidden" />
       <Rows rows={m.controlsTouch} className="hidden coarse:table" />
     </>

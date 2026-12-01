@@ -15,6 +15,8 @@ interface SettingsState {
   locale: Locale;
   camera: CameraMode;
   audio: AudioSettings;
+  /** Controller vibration on landings, hits and loose surfaces. */
+  vibration: boolean;
   setLocale: (locale: Locale) => void;
   setCamera: (camera: CameraMode) => void;
   /** C key: chase → interior → isometric → chase. */
@@ -25,12 +27,14 @@ interface SettingsState {
   setMusicWhileDriving: (on: boolean) => void;
   /** All sound on or off: the M key, and the general volume's toggle. */
   toggleMute: () => void;
+  setVibration: (on: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()((set) => ({
   locale: 'en',
   camera: DEFAULT_CAMERA,
   audio: DEFAULT_AUDIO,
+  vibration: true,
   setLocale: (locale) => set({ locale }),
   setCamera: (camera) => set({ camera }),
   cycleCamera: () => set((s) => ({ camera: nextCameraMode(s.camera) })),
@@ -43,9 +47,10 @@ export const useSettingsStore = create<SettingsState>()((set) => ({
   setMusicWhileDriving: (on) => set((s) => ({ audio: { ...s.audio, musicWhileDriving: on } })),
   toggleMute: () =>
     set((s) => ({ audio: { ...s.audio, on: { ...s.audio.on, master: !s.audio.on.master } } })),
+  setVibration: (vibration) => set({ vibration }),
 }));
 
-type Persisted = Pick<SettingsState, 'locale' | 'camera' | 'audio'>;
+type Persisted = Pick<SettingsState, 'locale' | 'camera' | 'audio' | 'vibration'>;
 
 /** The saved settings from `storage`, falling back field by field; any storage error gives the defaults. */
 export function readSettings(storage: Pick<Storage, 'getItem'>): Persisted {
@@ -61,6 +66,7 @@ export function readSettings(storage: Pick<Storage, 'getItem'>): Persisted {
     locale: LOCALES.includes(raw.locale as Locale) ? (raw.locale as Locale) : 'en',
     camera: isCameraMode(raw.camera) ? raw.camera : DEFAULT_CAMERA,
     audio: parseAudioSettings(raw.audio),
+    vibration: raw.vibration !== false,
   };
 }
 
@@ -68,7 +74,12 @@ export function writeSettings(storage: Pick<Storage, 'setItem'>, s: Persisted): 
   try {
     storage.setItem(
       SETTINGS_KEY,
-      JSON.stringify({ locale: s.locale, camera: s.camera, audio: s.audio }),
+      JSON.stringify({
+        locale: s.locale,
+        camera: s.camera,
+        audio: s.audio,
+        vibration: s.vibration,
+      }),
     );
   } catch {
     // Private mode or a full disk: the settings last this visit only.
@@ -86,7 +97,12 @@ export function persistSettings(storage: Storage): () => void {
   persisting = true;
   useSettingsStore.setState(readSettings(storage));
   const unsub = useSettingsStore.subscribe((s, prev) => {
-    if (s.locale !== prev.locale || s.camera !== prev.camera || s.audio !== prev.audio)
+    if (
+      s.locale !== prev.locale ||
+      s.camera !== prev.camera ||
+      s.audio !== prev.audio ||
+      s.vibration !== prev.vibration
+    )
       writeSettings(storage, s);
   });
   return () => {
