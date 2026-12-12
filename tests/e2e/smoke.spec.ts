@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { CANVAS, chooseSinglePlayer, startGame } from './helpers';
+import { CANVAS, chooseFreePlay, startGame } from './helpers';
 
 // The stage builds and counts down before the clock runs: ~5 s locally, over 10 s on CI's
 // software WebGL.
@@ -127,7 +127,7 @@ test('the Game ID help is a small dialog, and the footer links and language work
   page,
 }) => {
   await page.goto('/game');
-  await chooseSinglePlayer(page);
+  await chooseFreePlay(page);
   await page.getByRole('button', { name: 'About the Game ID' }).click();
   const dialog = page.getByRole('dialog', { name: 'Game ID' });
   await expect(dialog).toContainText('Leave it empty');
@@ -147,5 +147,5 @@ test('the Game ID help is a small dialog, and the footer links and language work
   await expect(page.getByRole('heading', { name: 'Privacidad', level: 1 })).toBeVisible();
   await page.getByRole('link', { name: 'Volver al juego' }).click();
   // Back on a fresh splash: the mode choice, still in Spanish.
-  await expect(page.getByRole('button', { name: 'Un jugador' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Juego libre' })).toBeVisible();
 });

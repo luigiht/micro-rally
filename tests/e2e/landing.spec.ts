@@ -5,7 +5,7 @@ test('the front page is the landing page, and Play opens the game', async ({ pag
   await expect(page.locator('.landing-page')).toBeVisible();
   await page.locator('.hero').getByRole('link', { name: 'Play', exact: true }).click();
   await expect(page).toHaveURL(/\/game$/);
-  await expect(page.getByRole('button', { name: 'Single player' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Free play' })).toBeVisible();
 });
 
 test('links from before the move still open the game', async ({ page }) => {
@@ -28,7 +28,7 @@ test('the installed app skips the landing page', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(page).toHaveURL(/\/game$/);
-  await expect(page.getByRole('button', { name: 'Single player' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Free play' })).toBeVisible();
   await context.close();
 });
 

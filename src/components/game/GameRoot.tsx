@@ -11,6 +11,7 @@ import { SpeedReadout } from '@/components/hud/SpeedReadout';
 import { StageHud } from '@/components/hud/StageHud';
 import { StageProgress } from '@/components/hud/StageProgress';
 import { TouchControls } from '@/components/hud/TouchControls';
+import { CareerHub } from '@/components/career/CareerHub';
 import { SessionLobby } from '@/components/multiplayer/SessionLobby';
 import { SplashScreen } from '@/components/splash/SplashScreen';
 import { useAutopilotStore } from '@/state/autopilotStore';
@@ -59,10 +60,11 @@ function DriveView({ session = false }: { session?: boolean }) {
   );
 }
 
-/** Single player: the active game; autosaves while mounted. */
+/** A game under a Game ID, free play or the Career (its hub between stages); autosaves while mounted. */
 function GameShell() {
   useAutosave();
-  return <DriveView />;
+  const hub = useGameStore((s) => s.mode === 'career' && s.careerView === 'hub');
+  return hub ? <CareerHub /> : <DriveView />;
 }
 
 /**

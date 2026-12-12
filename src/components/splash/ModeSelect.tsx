@@ -3,21 +3,27 @@
 import { useMessages } from '@/i18n/useMessages';
 import { PixelIcon, type PixelIconName } from '@/components/hud/PixelIcon';
 
-export type SplashMode = 'solo' | 'multi';
+export type SplashMode = 'solo' | 'career' | 'multi';
 
 /** Quiet text button for secondary navigation on the splash card; deliberately not a pixel button. */
 export const QUIET_LINK =
   'font-pixel text-[10px] text-ink/70 underline underline-offset-4 hover:text-rally focus-visible:text-rally';
 
-/** First splash step: single player (the career, as before) or a multiplayer session. */
+/** First splash step: free play, the Career (both under a Game ID) or a multiplayer session. */
 export function ModeSelect({ onPick }: { onPick: (mode: SplashMode) => void }) {
   const m = useMessages();
   const modes: { mode: SplashMode; icon: PixelIconName; label: string; hint: string }[] = [
     {
       mode: 'solo',
       icon: 'player',
-      label: m.splash.singlePlayer,
-      hint: m.splash.singlePlayerHint,
+      label: m.splash.freePlay,
+      hint: m.splash.freePlayHint,
+    },
+    {
+      mode: 'career',
+      icon: 'trophy',
+      label: m.splash.career,
+      hint: m.splash.careerHint,
     },
     {
       mode: 'multi',

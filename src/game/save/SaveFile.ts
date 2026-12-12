@@ -1,4 +1,6 @@
 import { parseAudioSettings, type AudioSettings } from '../audio/AudioSettings';
+import type { CareerProgress } from '../career/CareerProgress';
+import { parseCareer } from '../career/CareerSave';
 import { sanitizeUpgrades, type UpgradeLevels } from '../economy/upgrades';
 import { isCatalogCar, RETIRED_CARS, type CatalogCarId } from '../economy/cars';
 import {
@@ -16,7 +18,7 @@ export interface StageRecord {
   splits: number[];
 }
 
-export const SAVE_VERSION = 16;
+export const SAVE_VERSION = 17;
 export const DRIVER_NAME_MAX = 24;
 
 /** Everything needed to resume a game. Nothing personal beyond the driver name. */
@@ -33,6 +35,8 @@ export interface SaveFile {
   upgrades: UpgradeLevels;
   /** The player's sound settings, so they follow the Game ID; absent on saves made before. */
   audio?: AudioSettings;
+  /** Career progress and its own wallet (v17); absent until the player first opens Career. */
+  career?: CareerProgress;
   /** ms since epoch; newest wins when local and online copies differ. */
   updatedAt: number;
 }
@@ -408,6 +412,11 @@ function migrateV15(raw: Record<string, unknown>): Record<string, unknown> {
   return { ...raw, version: 16, records: kept };
 }
 
+/** v17 adds the Career, kept apart from free play; a v16 save simply has none yet. */
+function migrateV16(raw: Record<string, unknown>): Record<string, unknown> {
+  return { ...raw, version: 17 };
+}
+
 function parseCurrent(raw: Record<string, unknown>): SaveFile | null {
   if (typeof raw.gameId !== 'string' || !isValidGameId(raw.gameId)) return null;
   if (typeof raw.driverName !== 'string') return null;
@@ -425,6 +434,8 @@ function parseCurrent(raw: Record<string, unknown>): SaveFile | null {
       ? raw.carId
       : 'hatchback';
   // A car taken out of the game is dropped from the garage above and its price paid back, once.
+  const career = raw.career === undefined ? undefined : parseCareer(raw.career);
+  if (career === null) return null;
   const refund = [...new Set(raw.ownedCars)].reduce<number>(
     (sum, c) => sum + (typeof c === 'string' ? (RETIRED_CARS[c]?.refund ?? 0) : 0),
     0,
@@ -441,6 +452,7 @@ function parseCurrent(raw: Record<string, unknown>): SaveFile | null {
     ownedCars: [...new Set(owned)],
     upgrades: sanitizeUpgrades((raw.upgrades ?? {}) as Record<string, unknown>),
     ...(raw.audio !== undefined ? { audio: parseAudioSettings(raw.audio) } : {}),
+    ...(career ? { career } : {}),
     updatedAt: raw.updatedAt,
   };
 }
@@ -468,6 +480,7 @@ export function parseSaveFile(data: unknown): SaveFile | null {
   if (raw.version === 13) raw = migrateV13(raw);
   if (raw.version === 14) raw = migrateV14(raw);
   if (raw.version === 15) raw = migrateV15(raw);
+  if (raw.version === 16) raw = migrateV16(raw);
   if (raw.version === SAVE_VERSION) return parseCurrent(raw);
   return null;
 }

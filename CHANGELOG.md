@@ -5,6 +5,24 @@ tags yet: `main` is deployed continuously, so entries are grouped by the day
 they landed. The numbered entries in [docs/DECISIONS.md](docs/DECISIONS.md)
 hold the reasoning behind each change; the numbers in brackets point there.
 
+## 2026-12-12
+
+### Added
+
+- **Career mode.** A new mode on the start screen, beside Free play
+  (formerly Single player) and Multiplayer. Ten regional championships,
+  one per stage type, from Pinewood to the Desert, ten stages each: villages
+  on stages 3, 6 and 9 where the region builds them, a long stage at 6 and a
+  circuit finale with bonus points at 10. Every player drives the same
+  stages against a field of nine invented rivals per region, regulars and
+  local specialists. Stages score WRC points, the results show the stage
+  table and the championship with movement arrows, and a top-three finish
+  opens the next region (a win earns its trophy). The Career has its own
+  money, cars and upgrades; retrying a stage costs a small entry fee, and
+  only your best time counts [321].
+- **Game Modes on the landing page.** A new section (and nav link) presents
+  Free play, Career and Multiplayer, each with what sets it apart.
+
 ## 2026-12-01
 
 ### Added

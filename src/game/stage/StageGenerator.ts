@@ -177,6 +177,12 @@ export interface StageSlot {
   loop: number;
   town: boolean;
   dusk: boolean;
+  /**
+   * Scales the road's drawn length (Career's within-region ramp and its long
+   * stage); absent means 1 and leaves every draw as it always was. Ignored on
+   * a circuit, whose race is its laps.
+   */
+  lengthScale?: number;
 }
 
 /** The career calendar's slot: cities, circuits and the rally mix. */
@@ -355,6 +361,7 @@ function drawBrief(
   town: boolean,
   dusk: boolean,
   layout: CircuitLayout | null,
+  lengthScale: number | undefined,
 ): StageBrief {
   const def = STAGE_TYPES[stageType];
   // Keep the historical surface draw reserved so stage seeds retain their other draws.
@@ -369,9 +376,10 @@ function drawBrief(
       NAME_TAILS[Math.floor(tail * NAME_TAILS.length)]!;
   const jitter = rand();
   // A circuit's length is the race: every lap of the layout drawn after the brief.
+  const drawn = def.baseLength * (1 + 0.25 * loop) * (0.85 + jitter * 0.3);
   const length = layout
     ? Math.round(CIRCUIT_LAPS * layout.path.length)
-    : Math.round(def.baseLength * (1 + 0.25 * loop) * (0.85 + jitter * 0.3));
+    : Math.round(lengthScale === undefined ? drawn : drawn * lengthScale);
   const parTime = layout
     ? Math.round(length / (def.parSpeed * SURFACE_PAR[surface])) + STANDING_START_SECONDS
     : Math.round(drivingTime(def, seed, length)) + (town ? TOWN_PAR_SECONDS : 0);
@@ -415,6 +423,7 @@ export function stageBrief(
     town,
     dusk,
     circuitLayout(stageType, seed),
+    slot.lengthScale,
   );
 }
 
@@ -462,7 +471,17 @@ export function generateStage(
   const seed = hashSeed(gameSeed, def.seedKey, index);
   const withTown = slot.town;
   const layout = circuitLayout(stageType, seed);
-  const brief = drawBrief(mulberry32(seed), seed, index, stageType, loop, withTown, dusk, layout);
+  const brief = drawBrief(
+    mulberry32(seed),
+    seed,
+    index,
+    stageType,
+    loop,
+    withTown,
+    dusk,
+    layout,
+    slot.lengthScale,
+  );
   if (layout) return circuitStage(brief, layout);
   const { surface, length } = brief;
   const twist = def.twistiness * (1 + 0.15 * Math.min(loop, 4));

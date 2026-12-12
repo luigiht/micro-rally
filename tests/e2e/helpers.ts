@@ -3,11 +3,11 @@ import { expect, type Page } from '@playwright/test';
 export const CANVAS = '[data-testid="game-canvas"] canvas';
 
 /**
- * Pick Single player on the splash's mode choice. A URL naming a game
+ * Pick Free play on the splash's mode choice. A URL naming a game
  * (`?game=`) opens the form directly, so this only clicks when asked.
  */
-export async function chooseSinglePlayer(page: Page): Promise<void> {
-  const single = page.getByRole('button', { name: 'Single player' });
+export async function chooseFreePlay(page: Page): Promise<void> {
+  const single = page.getByRole('button', { name: 'Free play' });
   const name = page.getByLabel('Driver name');
   // Both only mount after hydration, so once either exists our clicks and typing stick.
   await expect(single.or(name)).toBeVisible();
@@ -22,7 +22,7 @@ export async function startGame(
   opts: { name?: string; gameId?: string } = {},
 ): Promise<void> {
   await page.goto(path);
-  await chooseSinglePlayer(page);
+  await chooseFreePlay(page);
   await page.getByLabel('Driver name').fill(opts.name ?? 'Tester');
   if (opts.gameId !== undefined)
     await page.getByLabel('Game ID', { exact: true }).fill(opts.gameId);

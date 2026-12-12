@@ -7362,3 +7362,74 @@ bed)`. The road, its profile and every record stay as they were, so
        right trigger, a handbrake slide producing rumble, Y changing camera,
        Start opening the Game panel (rumble reset), D-pad focus moves, B
        closing it, and a slider and a dropdown changed from the D-pad.
+321. **2026-12-12 — Career mode: shared championships against simulated rivals.**
+     A structured mode beside free play and multiplayer.
+     - **Regions are the ten rally stage types**, ten stages each, in
+       `CAREER_REGIONS` (Pinewood first, Desert last). The brief named six
+       older regions; the game has grown ten rally types, so each type is a
+       region (100 stages). Cities are not a region.
+     - **Shared stages.** Every Career stage is `generateStage(CAREER_SEED,
+region × 10 + stage, careerSlot(index))`: one constant seed, so every
+       player drives the same roads and rival times compare. `careerSlot`
+       puts villages on stages 3, 6 and 9 (only for the types that build
+       them: Pinewood, Autumnal, Greenvale, Alpine), the long road on 6, a
+       circuit on 10, and steps the difficulty loop every two regions. The
+       one generator change is an optional `StageSlot.lengthScale` (a
+       ramp of 0.85–1.15 within a region, ×1.4 on stage 6); absent, the draws are
+       bit-for-bit the same, and a test pins free play's briefs. A future
+       generator change re-lays Career roads too: its migration should drop
+       the affected `career.results` the way it drops `records`.
+     - **Rivals are simulated, never driven.** `rivals.ts` holds 36
+       invented drivers (6 regulars in every region, 3 specialists per
+       region) with skill, consistency, a tag and a car from the
+       dealership's nine non-special cars (the car is shown, not modelled).
+       `RivalPace.rivalRun` is seeded by (Career, stage, rival), so retries
+       never re-roll the field: time = par × `typePace[type]` × `refFactor`
+       × `regionPace[region]` × (1 − (skill − 50) × 0.005), spread by a
+       clamped Gaussian whose sigma falls with consistency, plus a 5–20 s
+       puncture or spin (6 % base, ×0.35 veterans, ×1.6 aggressive, ×1.5
+       rookies).
+     - **Calibration ("Career rival pace").** `typePace` is the median
+       time-over-par of the headless `Autopilot` driving the unupgraded
+       hatchback over the Career's ten stages of each type (from 0.84 on Coastal
+       to 1.03 on the circuits). That replaces a curvature term: the
+       measured runs already carry the real corners, climbs and surfaces.
+       `refFactor` 1.115 puts that "driven well" starter mid-field in the
+       first region (average place 5.8); 5 % quicker contends for the win
+       there; `regionPace` falls to 0.92, so the Desert needs about 15 %
+       more pace (upgrades and a better car). The autopilot is only a proxy
+       for a good human: the constants sit in `PACE_TUNING` for
+       play-testing. Two of the probe's runs (one Coastal, one Greenvale)
+       left the road and were ignored by taking medians.
+     - **Scoring.** WRC points 25-18-15-12-10-8-6-4-2-1 per stage, +5-4-3-2-1
+       on the finale. Standings count the stages the player has finished,
+       each with the player's best time; movement compares with the
+       standings before the latest stage. A top-three region opens the next,
+       a win adds a trophy; both are stored once earned and never revoked, so
+       re-tuning cannot lock a player out.
+     - **Economy.** The Career keeps its **own wallet** (money, cars,
+       upgrades; starting at $0 and the hatchback) so free-play earnings
+       can't buy Career wins. Every finish pays the normal prize into it. A
+       retry (any run of a stage that already has a result, restarts
+       included) pays `entryFee`, a tenth of the stage's prize at par
+       (about $120 on stage 1), but never more than the player has, so a
+       broke player is never stuck.
+     - **State.** `gameStore.mode` is 'career' while the Career is open: the
+       active `gameSeed`, `stageIndex` and wallet fields become the
+       Career's, and free play's wait in `freeStash`. Garage, HUD and
+       `DrivingSession` read the same fields as before, so they needed no
+       change. `snapshotSave` writes free play from the stash, so free play's
+       progress is never touched. Finishes go to `career.results`, not
+       `records`. Multiplayer and the autopilot demo force `mode: 'free'`.
+     - **Save v17.** An optional `career` section (wallet, results with
+       attempts, unlocked, trophies, lastStage), validated by
+       `CareerSave.parseCareer` on the client and in the API route; a
+       malformed one refuses the save. v16 saves only bump their version.
+       The bump makes a stale client refuse a v17 file instead of silently
+       dropping its `career` field and overwriting it.
+     - **No ghost car.** Rivals have no recorded runs, so there is nothing
+       for the replay system to play; left out by choice.
+     - **Menu.** "Single player" is now "Free play"; Career sits between it
+       and Multiplayer and uses the same name and Game ID form, landing on
+       the Career hub. Nationalities show as lettered badges, not emoji
+       flags (Windows renders those as letters anyway).

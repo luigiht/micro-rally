@@ -76,3 +76,12 @@ export const AIR_BONUS_PER_SECOND = 50;
 export function airBonus(airTime: number, loop: number): number {
   return Math.round(AIR_BONUS_PER_SECOND * Math.max(0, airTime) * (1 + 0.25 * loop));
 }
+
+/** A Career retry's entry fee: this share of what the stage pays at par. */
+export const ENTRY_FEE_SHARE = 0.1;
+
+/** The entry fee for driving a Career stage again: a tenth of its prize at par, to the nearest $10. */
+export function entryFee(p: Omit<PrizeInput, 'time' | 'lucky' | 'sponsorBonus'>): number {
+  const atPar = stagePrize({ ...p, time: p.parTime });
+  return Math.round((atPar * ENTRY_FEE_SHARE) / 10) * 10;
+}

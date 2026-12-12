@@ -27,7 +27,7 @@ const SURFACE_ICON: Readonly<Record<Surface, PixelIconName>> = {
 };
 
 /** Coastal stages show a sun and a palm, circuits a waving chequered flag, cities a skyline, the Arctic two spruces, the Alpine two snow-capped mountains, Lakeland pines over a lake, the Moorland a rain cloud over a hill, the Savanna an acacia on the plain, the Pinewood its tall pines, the Autumnal a tree shedding leaves and the Greenvale a hairpin road, rather than the surface glyph they would show. */
-function stageIcon(b: StageBrief): PixelIconName {
+export function stageIcon(b: StageBrief): PixelIconName {
   if (b.stageType === 'circuit') return 'circuit';
   if (b.stageType === 'urban') return 'urban';
   if (b.stageType === 'arctic') return 'arctic';

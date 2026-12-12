@@ -1631,3 +1631,78 @@
     transform: none;
   }
 }
+
+/* Game modes: a band of its own in a deeper cream between "how it plays"
+   and the stages, three lighter cards, each a mode's pitch and the facts that set it apart,
+   ticked off with the ticker's orange diamonds. */
+.landing-page .modes {
+  padding: 120px 0 130px;
+  background: var(--paper-deep);
+}
+.landing-page .mode-grid {
+  margin-top: 70px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.landing-page .mode-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 0 rgb(43 42 51 / 0.35);
+}
+.landing-page .mode-card h3 {
+  margin-top: 44px;
+  font-family: var(--landing-heading);
+  font-size: 24px;
+  letter-spacing: 0;
+  line-height: 0.7;
+  text-transform: uppercase;
+}
+.landing-page .mode-tag {
+  margin-top: 14px;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 16px;
+}
+.landing-page .mode-text {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 25.6px;
+}
+.landing-page .mode-facts {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 2px dashed rgb(43 42 51 / 0.25);
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.landing-page .mode-facts li {
+  position: relative;
+  padding-left: 22px;
+}
+.landing-page .mode-facts li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--orange);
+  font-size: 12px;
+}
+@media (max-width: 950px) {
+  .landing-page .mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .landing-page .modes {
+    padding-block: 90px;
+  }
+  .landing-page .mode-grid {
+    margin-top: 40px;
+  }
+}

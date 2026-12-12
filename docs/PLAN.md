@@ -104,3 +104,11 @@ are in [../CHANGELOG.md](../CHANGELOG.md).
 - [x] Town sections on every third stage: the route threads a level street grid with right-angle turns, blocked side streets closed by cones, direction boards, low-poly buildings, pavements and lamp posts; reworked as villages with unbroken facades and garden walls behind every pavement, kerb-return junctions traced exactly against the ribbon, flower boxes under the windows, and trees and bushes in the yards and walled corners
 
 ## 9. Capacitor iOS/Android, docs/ANDROID.md — [ ]
+
+## 10. Career mode — [x]
+
+- [x] Ten regions × ten shared stages (`CAREER_SEED`), villages, long stage, circuit finale
+- [x] 36 invented rivals with a seeded pace model, calibrated on the headless autopilot
+- [x] WRC points, finale bonus, stage table and standings with movement
+- [x] Own wallet, retry entry fee, top-three unlocks, trophies, save v17
+- [ ] Play-test the pace calibration with human runs

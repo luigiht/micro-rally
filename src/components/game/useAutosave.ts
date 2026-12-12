@@ -45,7 +45,11 @@ export function useAutosave(): void {
         s.gameSeed === prev.gameSeed &&
         s.money === prev.money &&
         s.stageIndex === prev.stageIndex &&
-        s.records === prev.records;
+        s.records === prev.records &&
+        s.carId === prev.carId &&
+        s.upgrades === prev.upgrades &&
+        s.mode === prev.mode &&
+        s.career === prev.career;
       if (same) return;
       last = snapshot();
       dirty = true;

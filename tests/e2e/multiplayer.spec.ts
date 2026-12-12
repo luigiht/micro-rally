@@ -185,7 +185,7 @@ test('two drivers share a session, and a stage opens only once both have run the
   await expect(bo.getByTestId('opponent-marker')).toHaveCount(0, STALE);
 
   await ada.getByRole('button', { name: 'Leave session' }).click();
-  await expect(ada.getByRole('button', { name: 'Single player' })).toBeVisible();
+  await expect(ada.getByRole('button', { name: 'Free play' })).toBeVisible();
 });
 
 test('the session API refuses unknown sessions and stray runs', async ({ request }) => {

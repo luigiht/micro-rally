@@ -146,6 +146,9 @@ export function driveSessionStage(): boolean {
     upgrades: {},
     money: 0,
     records: {},
+    mode: 'free',
+    career: null,
+    freeStash: null,
   }));
   const ui = useUiStore.getState();
   ui.closePanel();

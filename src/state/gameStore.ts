@@ -7,6 +7,7 @@ import {
   type UpgradeLevels,
 } from '@/game/economy/upgrades';
 import type { AudioSettings } from '@/game/audio/AudioSettings';
+import { recordFinish, type CareerProgress, type Wallet } from '@/game/career/CareerProgress';
 import { SAVE_VERSION, type SaveFile, type StageRecord } from '@/game/save/SaveFile';
 import type { StageTypeId } from '@/game/stage/regions';
 import { frontierStage } from '@/game/stage/StageHistory';
@@ -28,6 +29,18 @@ export interface StageResult {
   parTime: number;
   newRecord: boolean;
   previousBest: number | null;
+  /** Career only: the region this finish opened, and the region it won, the first time each happens. */
+  unlockedRegion?: number | null;
+  trophy?: number | null;
+}
+
+/** Which game the active fields belong to: free play's calendar, or the Career. */
+export type GameMode = 'free' | 'career';
+
+/** Free play's place and wallet, put aside while the Career has the active fields. */
+export interface FreeStash extends Wallet {
+  gameSeed: number;
+  stageIndex: number;
 }
 
 interface GameState {
@@ -45,6 +58,17 @@ interface GameState {
   upgrades: UpgradeLevels;
   /** A multiplayer session's stage types, which its stages cycle through; null for the career calendar. */
   stageTypes: StageTypeId[] | null;
+  /**
+   * 'career' while the Career is open: `gameSeed`, `stageIndex` and the
+   * wallet fields above are then the Career's, free play's wait in
+   * `freeStash`, and finishes go to `career` instead of `records`.
+   */
+  mode: GameMode;
+  /** The Career's progress, null until first opened; its `wallet` is stale while `mode` is 'career'. */
+  career: CareerProgress | null;
+  freeStash: FreeStash | null;
+  /** In the Career, the hub or a stage. */
+  careerView: 'hub' | 'drive';
   startGame: (gameId: string, driverName: string) => void;
   loadGame: (save: SaveFile, driverName?: string) => void;
   leaveGame: () => void;
@@ -76,6 +100,10 @@ const NO_GAME = {
   ownedCars: ['hatchback'] as CatalogCarId[],
   upgrades: {} as UpgradeLevels,
   stageTypes: null as StageTypeId[] | null,
+  mode: 'free' as GameMode,
+  career: null as CareerProgress | null,
+  freeStash: null as FreeStash | null,
+  careerView: 'hub' as 'hub' | 'drive',
 };
 
 /** Meta-game state; persisted through `snapshotSave` / `loadGame`. */
@@ -97,10 +125,29 @@ export const useGameStore = create<GameState>()((set, get) => ({
       upgrades: save.upgrades,
       stageTypes: null,
       attempt: 0,
+      mode: 'free',
+      career: save.career ?? null,
+      freeStash: null,
+      careerView: 'hub',
     }),
   leaveGame: () => set({ ...NO_GAME }),
   completeStage: (r) => {
-    const prev = get().records[r.stageIndex];
+    const s0 = get();
+    if (s0.mode === 'career' && s0.career) {
+      const out = recordFinish(s0.career, r.stageIndex, r.time, r.splits);
+      set((s) => ({
+        money: Math.max(0, s.money + r.prize + r.airBonus - r.repairCost),
+        career: out.progress,
+      }));
+      return {
+        ...r,
+        newRecord: out.newRecord,
+        previousBest: out.previousBest,
+        unlockedRegion: out.unlockedRegion,
+        trophy: out.trophy,
+      };
+    }
+    const prev = s0.records[r.stageIndex];
     const newRecord = !prev || r.time < prev.best;
     set((s) => ({
       money: Math.max(0, s.money + r.prize + r.airBonus - r.repairCost),
@@ -138,37 +185,57 @@ export const useGameStore = create<GameState>()((set, get) => ({
   },
 }));
 
-/** The persistable part of the state, or null when no game is active. */
+type SnapshotSource = Pick<
+  GameState,
+  | 'gameId'
+  | 'driverName'
+  | 'gameSeed'
+  | 'money'
+  | 'stageIndex'
+  | 'records'
+  | 'carId'
+  | 'ownedCars'
+  | 'upgrades'
+> &
+  Partial<Pick<GameState, 'mode' | 'career' | 'freeStash'>>;
+
+/** The active wallet fields. */
+export function activeWallet(
+  s: Pick<GameState, 'money' | 'carId' | 'ownedCars' | 'upgrades'>,
+): Wallet {
+  return { money: s.money, carId: s.carId, ownedCars: s.ownedCars, upgrades: s.upgrades };
+}
+
+/**
+ * The persistable part of the state, or null when no game is active. In the
+ * Career, free play's place and wallet come from the stash and the active
+ * wallet is the Career's.
+ */
 export function snapshotSave(
-  s: Pick<
-    GameState,
-    | 'gameId'
-    | 'driverName'
-    | 'gameSeed'
-    | 'money'
-    | 'stageIndex'
-    | 'records'
-    | 'carId'
-    | 'ownedCars'
-    | 'upgrades'
-  >,
+  s: SnapshotSource,
   now = Date.now(),
   /** The sound settings to keep with the game (Settings › Sound). */
   audio?: AudioSettings,
 ): SaveFile | null {
   if (!s.gameId) return null;
+  const inCareer = s.mode === 'career' && s.freeStash;
+  const free: FreeStash = inCareer
+    ? s.freeStash!
+    : { gameSeed: s.gameSeed, stageIndex: s.stageIndex, ...activeWallet(s) };
+  const career = s.career ? (inCareer ? { ...s.career, wallet: activeWallet(s) } : s.career) : null;
   return {
     version: SAVE_VERSION,
     gameId: s.gameId,
     driverName: s.driverName,
-    gameSeed: s.gameSeed,
-    money: s.money,
-    stageIndex: s.stageIndex,
+    gameSeed: free.gameSeed,
+    money: free.money,
+    stageIndex: free.stageIndex,
     records: s.records,
-    carId: s.carId,
-    ownedCars: s.ownedCars,
-    upgrades: s.upgrades,
+    carId: free.carId,
+    ownedCars: free.ownedCars,
+    upgrades: free.upgrades,
     ...(audio ? { audio } : {}),
+    ...(career ? { career } : {}),
     updatedAt: now,
   };
 }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { CANVAS, chooseSinglePlayer, randomGameId, startGame } from './helpers';
+import { CANVAS, chooseFreePlay, randomGameId, startGame } from './helpers';
 
 const ID_SHAPE = /^[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/;
 
@@ -27,7 +27,7 @@ test('a new game gets an ID, saves online, and a reload offers Continue', async 
     .click();
   await expect(page.locator(CANVAS)).toHaveCount(0);
   await expect(page).not.toHaveURL(/game=/);
-  await chooseSinglePlayer(page);
+  await chooseFreePlay(page);
   await expect(page.getByLabel('Game ID', { exact: true })).toHaveValue(shownId);
   await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
 });
@@ -71,7 +71,7 @@ test('the API rejects malformed saves and unknown IDs', async ({ request }) => {
 
 test('an unknown pasted ID is refused; clearing it starts a new game', async ({ page }) => {
   await page.goto('/game');
-  await chooseSinglePlayer(page);
+  await chooseFreePlay(page);
   await page.getByLabel('Driver name').fill('Ada');
   await page.getByLabel('Game ID', { exact: true }).fill(randomGameId());
   await page.getByRole('button', { name: 'Drive' }).click();

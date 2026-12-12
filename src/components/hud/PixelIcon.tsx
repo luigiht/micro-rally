@@ -11,7 +11,7 @@
  * a dollar bill, the compact HUD's labels on touch devices; `respawn` is an
  * undo arrow (head left, tail hooking back under), the touch toolbar's R;
  * `player` (16×16) is one driver, head and shoulders, and `players` (16×16)
- * two side by side, the splash's Single player and Multiplayer buttons;
+ * two side by side, the splash's Free play and Multiplayer buttons;
  * `lakeland` (16×16) is two pines on a mountain over a lake's ripples;
  * `moorland` (16×16) is a rain cloud, slanting rain, over a rolling hill;
  * `savanna` (16×16) is a flat-topped acacia on the plain under the sun;
@@ -54,9 +54,29 @@ export type PixelIconName =
   | 'checkpoint'
   | 'money'
   | 'player'
-  | 'players';
+  | 'players'
+  | 'trophy';
 
 const GLYPHS: Record<PixelIconName, readonly string[]> = {
+  // 16×16: a two-handled cup on a stem and plinth (the Career's region trophies).
+  trophy: [
+    '................',
+    '..############..',
+    '.##.########.##.',
+    '#...########...#',
+    '#...########...#',
+    '.#..########..#.',
+    '..#.########.#..',
+    '...##########...',
+    '.....######.....',
+    '......####......',
+    '.......##.......',
+    '.......##.......',
+    '.....######.....',
+    '....########....',
+    '....########....',
+    '................',
+  ],
   player: [
     '................',
     '................',

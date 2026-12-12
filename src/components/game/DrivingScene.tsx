@@ -7,6 +7,7 @@ import type { Group } from 'three';
 import type { CatalogCarId } from '@/game/economy/cars';
 import { crowdSpans } from '@/game/stage/CrowdSpans';
 import { STAGE_TYPES, stageScenery, type StageTypeId } from '@/game/stage/regions';
+import { careerSlot } from '@/game/career/CareerRegions';
 import { calendarSlot, cycleSlot, type StageSlot } from '@/game/stage/StageGenerator';
 import { createStageWorld } from '@/game/stage/StageWorld';
 import { TEST_TRACK, testTrackTerrain } from '@/game/stage/TestTrack';
@@ -172,14 +173,18 @@ export function DrivingScene() {
   const gameSeed = useGameStore((s) => s.gameSeed);
   const stageIndex = useGameStore((s) => s.stageIndex);
   const attempt = useGameStore((s) => s.attempt);
-  // A session cycles through its host's stage types; the career follows the calendar.
+  // A session cycles through its host's stage types; the Career keeps its own schedule; free
+  // play follows the calendar.
   const typesKey = useGameStore((s) => s.stageTypes?.join(',') ?? '');
+  const career = useGameStore((s) => s.mode === 'career');
   const slot = useMemo(
     () =>
-      typesKey
-        ? cycleSlot(typesKey.split(',') as StageTypeId[], stageIndex)
-        : calendarSlot(stageIndex),
-    [typesKey, stageIndex],
+      career
+        ? careerSlot(stageIndex)
+        : typesKey
+          ? cycleSlot(typesKey.split(',') as StageTypeId[], stageIndex)
+          : calendarSlot(stageIndex),
+    [career, typesKey, stageIndex],
   );
   const testTrack = useTestTrackFlag();
   // Two primitive reads: a selector building an object would re-render on every store change.
@@ -203,7 +208,7 @@ export function DrivingScene() {
   }
   return (
     <StageDrive
-      key={`${gameSeed}-${stageIndex}-${typesKey}-${attempt}`}
+      key={`${career ? 'career' : 'free'}-${gameSeed}-${stageIndex}-${typesKey}-${attempt}`}
       gameSeed={gameSeed}
       stageIndex={stageIndex}
       slot={slot}

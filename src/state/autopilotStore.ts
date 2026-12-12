@@ -59,6 +59,9 @@ export const useAutopilotStore = create<AutopilotState>()((set, get) => ({
       upgrades: {},
       money: 0,
       records: {},
+      mode: 'free',
+      career: null,
+      freeStash: null,
     }));
     set({ running: true });
   },

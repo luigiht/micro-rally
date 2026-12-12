@@ -11,6 +11,7 @@ import { useMessages } from '@/i18n/useMessages';
 import { canAnimateSplash } from '@/lib/gpu';
 import { readSessionParam } from '@/lib/multiplayer/SessionClient';
 import { readGameParam, writeGameParam } from '@/lib/save/gameUrl';
+import { enterCareer } from '@/state/careerActions';
 import { useGameStore } from '@/state/gameStore';
 import { useSettingsStore } from '@/state/settingsStore';
 import { getSaveManager } from '@/state/saveStore';
@@ -77,7 +78,8 @@ function useHydrated(): boolean {
   );
 }
 
-function SplashForm() {
+/** The name and Game ID form; `career` opens the Career's hub once the game is loaded. */
+function SplashForm({ career = false }: { career?: boolean }) {
   const m = useMessages();
   const [initial] = useState(readPrefill);
   const [name, setName] = useState(initial.name);
@@ -98,6 +100,7 @@ function SplashForm() {
     if (save?.audio) useSettingsStore.setState({ audio: save.audio });
     getSaveManager().local.lastGameId = gameId;
     writeGameParam(gameId);
+    if (career) enterCareer();
   };
 
   const submit = async (e: FormEvent) => {
@@ -202,7 +205,7 @@ function SplashForm() {
 }
 
 /**
- * A link to a game (`?game=`) opens the single-player form and a link to a
+ * A link to a game (`?game=`) opens the Free play form and a link to a
  * session (`?session=`) the multiplayer one, so bookmarks and shared links
  * skip the mode choice. Client-only.
  */
@@ -222,13 +225,13 @@ function SplashBody() {
     <>
       <div className="mt-6 flex items-baseline justify-between gap-4">
         <p className="font-pixel text-xs">
-          {mode === 'solo' ? m.splash.singlePlayer : m.splash.multiplayer}
+          {{ solo: m.splash.freePlay, career: m.splash.career, multi: m.splash.multiplayer }[mode]}
         </p>
         <button type="button" className={QUIET_LINK} onClick={() => setMode(null)}>
           {m.splash.changeMode}
         </button>
       </div>
-      {mode === 'solo' ? <SplashForm /> : <MultiplayerForm />}
+      {mode === 'multi' ? <MultiplayerForm /> : <SplashForm career={mode === 'career'} />}
     </>
   );
 }
@@ -282,7 +285,7 @@ export function SplashFrame({ children, after, width = 'max-w-md' }: SplashFrame
   );
 }
 
-/** Start screen over the attract-mode drive: pick a mode, then single player's name and optional Game ID, or a multiplayer session. */
+/** Start screen over the attract-mode drive: pick a mode, then Free play's or the Career's name and optional Game ID, or a multiplayer session. */
 export function SplashScreen() {
   const hydrated = useHydrated();
   return (

@@ -7,11 +7,11 @@ here as of 2 November 2026.
 
 ## Starting and continuing
 
-- The start screen first asks for a mode: **Single player** (everything
-  below) or **Multiplayer** (see [Multiplayer](#multiplayer)). A `?game=`
-  link opens Single player directly and a `?session=` link opens
-  Multiplayer's join form.
-- Single player asks for a driver name and, optionally, a Game ID. An
+- The start screen first asks for a mode: **Free play** (everything
+  below), **Career** (see [Career](#career)) or **Multiplayer** (see
+  [Multiplayer](#multiplayer)). A `?game=` link opens Free play directly
+  and a `?session=` link opens Multiplayer's join form.
+- Free play and Career ask for a driver name and, optionally, a Game ID. An
   empty ID starts a new game with a fresh random seed; a pasted ID loads
   that game. Returning players on the same device get a Continue button.
 - A Game ID is eight characters of Crockford base32 (no I, L, O or U). It is
@@ -23,6 +23,47 @@ here as of 2 November 2026.
   the save stays local and the Game panel says so; the next save retries.
 - **Exit game** in the Game panel returns to the start screen, saving
   first; the start screen offers Continue for the same game.
+
+## Career
+
+- **Ten regions, ten stages each**, one region per rally stage type, opened
+  in order: Pinewood, Autumnal, Lakeland, Moorland, Greenvale, Coastal,
+  Savanna, Alpine, Arctic, Desert (`CAREER_REGIONS`). Every player drives
+  the same hundred stages (one fixed seed), so times compare.
+- **A region's rhythm.** Stages 1–9 are the region's type, a little longer
+  each time (85 % to 115 % of the type's usual length); 3, 6 and 9 carry a
+  village where the type builds them (Pinewood, Autumnal, Greenvale,
+  Alpine); 6 is the long stage (×1.4); 10 is a three-lap circuit finale. The
+  difficulty loop (longer roads, tighter bends, more relief) steps up every
+  two regions.
+- **The field.** Nine rivals per region: six regulars who enter every
+  region, three specialists who race only at home (the Arctic's ice
+  expert among them). Each has a name, a nationality, one of the nine
+  rally-ladder cars, a skill, a consistency and a personality (aggressive,
+  steady, veteran, rookie). Their times are simulated from the stage, the
+  same on every retry, with the odd puncture or spin (+5–20 s; rarer for
+  veterans, commoner for aggressive drivers and rookies).
+- **Pace.** The starter hatchback, unupgraded and driven well, places
+  mid-field in Pinewood; about 5 % quicker contends for the win there. Each
+  region's field is faster than the last, so the Desert needs roughly 15 %
+  more pace: upgrades and a better car. All constants: `PACE_TUNING`.
+- **Points.** 25-18-15-12-10-8-6-4-2-1 per stage, plus 5-4-3-2-1 for the top
+  five of the finale. The result panel shows the stage table (position,
+  driver, car, time, gap, points) and the championship with arrows for
+  places gained or lost.
+- **Progress.** A stage opens once the one before it is finished. Any
+  finished stage can be driven again, and only the best time counts; a
+  retry (Drive again, Retry or Restart stage) costs an entry fee of a tenth
+  of the stage's prize at par (about $120 at first), never more than you
+  have. Finishing a region in the top three opens the next one; winning it
+  earns its trophy. Neither is ever taken away.
+- **Money.** The Career keeps its own wallet, cars and upgrades, starting at
+  $0 and the Rally Hatch; every finish pays the usual prize into it. Free
+  play's money and garage are untouched. Both live in the same Game ID.
+- **The hub** lists the regions (locked, finished with a place, or
+  champion), the picked region's stages with your best time and place,
+  and its championship; it opens the Garage and Settings. The Game panel
+  in a Career stage has Career hub in place of the stage list.
 
 ## Multiplayer
 

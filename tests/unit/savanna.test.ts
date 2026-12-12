@@ -100,7 +100,7 @@ describe('Savanna', () => {
     expect(fech.yaw).toBeLessThan((3 * Math.PI) / 180);
   });
 
-  it('moves v15 saves to v16, keeping records only where the stage and its town are unchanged', () => {
+  it('moves v15 saves on (through v16), keeping records only where the stage and its town are unchanged', () => {
     const rec = { best: 90, splits: [30, 60, 90] };
     // Stage 11 was a Pinewood on the nine-type mix and is the first Savanna now; 0 is still a
     // Pinewood; 8 is a city on every calendar.
@@ -119,8 +119,7 @@ describe('Savanna', () => {
       upgrades: {},
       updatedAt: 1,
     })!;
-    expect(SAVE_VERSION).toBe(16);
-    expect(save.version).toBe(16);
+    expect(save.version).toBe(SAVE_VERSION);
     expect(
       Object.keys(save.records)
         .map(Number)

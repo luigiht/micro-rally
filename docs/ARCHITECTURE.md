@@ -395,6 +395,26 @@ flowchart LR
   `UpdatePrompt` (root layout) checks on focus, on becoming visible and
   every 5 minutes, then offers Reload or Later.
 
+## Career
+
+- `src/game/career` is pure: `CareerRegions` (region order, `CAREER_SEED`,
+  `careerSlot` for the per-region rhythm, cached `careerBrief`), `rivals`
+  (the editable field), `RivalPace` (`PACE_TUNING`, seeded `rivalRun`),
+  `Championship` (points, `stageTable`, `standings` with movement,
+  `regionFinish`), `CareerProgress` (wallet, results, `recordFinish` with
+  unlocks and trophies, `stageOpen`, retry fees) and `CareerSave` (parsing
+  the save's `career` section).
+- Career stages reuse the stage pipeline unchanged: `DrivingScene` asks
+  `careerSlot` for the slot when `gameStore.mode` is 'career', and the seed
+  is `CAREER_SEED`.
+- `gameStore.mode` swaps the active seed, stage and wallet with
+  `freeStash` (`state/careerActions`: `enterCareer`, `leaveCareer`,
+  `driveCareerStage`, `backToHub`); `completeStage` records Career finishes
+  in `career.results`; `snapshotSave` writes free play from the stash.
+- UI: `components/career` (`CareerHub`, which `GameRoot` shows between
+  stages; `CareerResultPanel`, which `StageHud` shows on a Career finish;
+  the stage and standings tables).
+
 ## Multiplayer sessions
 
 ```mermaid

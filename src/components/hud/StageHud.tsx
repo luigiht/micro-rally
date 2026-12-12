@@ -6,6 +6,7 @@ import { useGameStore, type StageResult } from '@/state/gameStore';
 import { useSettingsStore } from '@/state/settingsStore';
 import { useStageHudStore } from '@/state/stageHudStore';
 import { useUiStore } from '@/state/uiStore';
+import { CareerResultPanel } from '@/components/career/CareerResultPanel';
 import { SessionResultPanel } from '@/components/multiplayer/SessionResultPanel';
 import { PaceNoteCallout } from './PaceNoteCallout';
 import { PixelIcon } from './PixelIcon';
@@ -29,6 +30,14 @@ function Countdown() {
       {label}
     </p>
   );
+}
+
+/** The result panel for the mode being played: a session's, the Career's or free play's. */
+function FinishPanel({ session, result }: { session: boolean; result: StageResult }) {
+  const career = useGameStore((s) => s.mode === 'career');
+  if (session) return <SessionResultPanel result={result} />;
+  if (career) return <CareerResultPanel result={result} />;
+  return <ResultPanel result={result} />;
 }
 
 function ResultPanel({ result }: { result: StageResult }) {
@@ -186,9 +195,7 @@ export function StageHud({ session = false }: StageHudProps) {
     return (
       <>
         <Countdown />
-        {result &&
-          !replay &&
-          (session ? <SessionResultPanel result={result} /> : <ResultPanel result={result} />)}
+        {result && !replay && <FinishPanel session={session} result={result} />}
       </>
     );
   return (
@@ -250,9 +257,7 @@ export function StageHud({ session = false }: StageHudProps) {
         {replay && <ReplayBar />}
       </div>
       <Countdown />
-      {result &&
-        !replay &&
-        (session ? <SessionResultPanel result={result} /> : <ResultPanel result={result} />)}
+      {result && !replay && <FinishPanel session={session} result={result} />}
     </>
   );
 }

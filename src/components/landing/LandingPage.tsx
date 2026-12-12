@@ -13,6 +13,7 @@ import { LandingGarage } from './LandingGarage';
 import { useHeadingReveal } from './useHeadingReveal';
 import {
   FEATURE_ICONS,
+  MODE_ICONS,
   LANDING_STAGES,
   landingAsset,
   PLAY_HREF,
@@ -124,6 +125,9 @@ export function LandingPage() {
             <a href="#gameplay" onClick={close}>
               {t.nav.gameplay}
             </a>
+            <a href="#modes" onClick={close}>
+              {t.nav.modes}
+            </a>
             <a href="#worlds" onClick={close}>
               {t.nav.world}
             </a>
@@ -204,6 +208,36 @@ export function LandingPage() {
                 <p>{step.text}</p>
               </article>
             ))}
+          </div>
+        </section>
+
+        {/* The three ways to play, each with what sets it apart, on a deeper cream band of its own. */}
+        <section id="modes" className="modes">
+          <div className="content-section">
+            <div className="section-heading">
+              <h2>
+                <span>{t.modes.top}</span>
+                <strong>{t.modes.bottom}</strong>
+              </h2>
+              <p>{t.modes.body}</p>
+            </div>
+            <div className="mode-grid">
+              {t.modes.cards.map((mode, i) => (
+                <article className="mode-card" key={mode.title}>
+                  <div className="step-icon">
+                    <Icon name={MODE_ICONS[i]!} w={28} h={28} />
+                  </div>
+                  <h3>{mode.title}</h3>
+                  <p className="mode-tag">{mode.tag}</p>
+                  <p className="mode-text">{mode.text}</p>
+                  <ul className="mode-facts">
+                    {mode.facts.map((fact) => (
+                      <li key={fact}>{fact}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

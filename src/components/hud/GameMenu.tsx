@@ -6,6 +6,7 @@ import { fill, formatTime } from '@/i18n/format';
 import { useMessages } from '@/i18n/useMessages';
 import { writeGameParam } from '@/lib/save/gameUrl';
 import { useAutopilotStore } from '@/state/autopilotStore';
+import { backToHub, driveCareerStage } from '@/state/careerActions';
 import { useGameStore } from '@/state/gameStore';
 import { useSaveStore } from '@/state/saveStore';
 import { useStageHudStore } from '@/state/stageHudStore';
@@ -33,7 +34,7 @@ function Rows({ rows }: { rows: [string, string][] }) {
  * Back to the start screen. Unmounting the game flushes the autosave with the
  * last snapshot, so nothing is lost; the splash still offers Continue.
  */
-function exitGame() {
+export function exitGame() {
   const ui = useUiStore.getState();
   ui.closePanel();
   ui.stopReplay();
@@ -46,7 +47,14 @@ function exitGame() {
 export function GamePanel() {
   const m = useMessages();
   const stage = useStageHudStore((s) => s.stage);
-  const best = useGameStore((s) => (stage ? s.records[stage.index]?.best : undefined));
+  const career = useGameStore((s) => s.mode === 'career');
+  const best = useGameStore((s) =>
+    stage
+      ? s.mode === 'career'
+        ? s.career?.results[stage.index]?.best
+        : s.records[stage.index]?.best
+      : undefined,
+  );
   const driverName = useGameStore((s) => s.driverName);
   const gameId = useGameStore((s) => s.gameId);
   const sync = useSaveStore((s) => s.status);
@@ -78,9 +86,11 @@ export function GamePanel() {
     }
   };
 
+  // A Career restart is a retry like any other: once the stage has a result, it pays the entry fee.
   const restartStage = () => {
     useUiStore.getState().closePanel();
-    useGameStore.getState().retry();
+    if (career && stage) driveCareerStage(stage.index);
+    else useGameStore.getState().retry();
   };
 
   const syncText = {
@@ -97,9 +107,16 @@ export function GamePanel() {
       closeLabel={m.game.close}
       onClose={() => useUiStore.getState().closePanel()}
       footer={
-        <button type="button" onClick={exitGame} className="pixel-btn-ghost w-full">
-          {m.game.exitGame}
-        </button>
+        <>
+          {career && (
+            <button type="button" onClick={backToHub} className="pixel-btn-ghost w-full">
+              {m.career.backToHub}
+            </button>
+          )}
+          <button type="button" onClick={exitGame} className="pixel-btn-ghost w-full">
+            {m.game.exitGame}
+          </button>
+        </>
       }
     >
       {stage && (
@@ -117,7 +134,7 @@ export function GamePanel() {
         </>
       )}
 
-      <StageList />
+      {!career && <StageList />}
 
       <h3 className="mt-5 font-pixel text-xs">{m.game.driverSection}</h3>
       <dl className="mt-2 grid grid-cols-[1fr_auto] gap-y-1 text-sm">

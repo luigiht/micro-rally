@@ -37,7 +37,13 @@ export interface StageWorld {
 let last: StageWorld | null = null;
 
 function sameSlot(a: StageSlot, b: StageSlot): boolean {
-  return a.stageType === b.stageType && a.loop === b.loop && a.town === b.town && a.dusk === b.dusk;
+  return (
+    a.stageType === b.stageType &&
+    a.loop === b.loop &&
+    a.town === b.town &&
+    a.dusk === b.dusk &&
+    a.lengthScale === b.lengthScale
+  );
 }
 
 /** The world at `index` in `slot` (the career calendar's unless a session gives its own). */

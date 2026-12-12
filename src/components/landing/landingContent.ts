@@ -32,6 +32,8 @@ export const CAMERA_VIEWS = ['chase', 'interior', 'isometric', 'cinematic'] as c
 
 /** Icons for the three "how it plays" steps and the three features, in message order. */
 export const STEP_ICONS = ['icon-step-stage.svg', 'icon-step-flow.svg', 'icon-step-garage.svg'];
+/** Icons for the game-mode cards (Free play, Career, Multiplayer), in message order. */
+export const MODE_ICONS = ['icon-step-stage.svg', 'icon-trophy.svg', 'icon-friend.svg'];
 export const FEATURE_ICONS = ['icon-procedural.svg', 'icon-friend.svg', 'icon-stages.svg'];
 
 /** Where Play goes: the game itself, on this site. */
