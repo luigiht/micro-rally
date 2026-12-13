@@ -552,6 +552,9 @@ const GLYPHS: Record<PixelIconName, readonly string[]> = {
   ],
 };
 
+/** Every glyph's name, in drawing order (the design system page lists them all). */
+export const PIXEL_ICON_NAMES = Object.keys(GLYPHS) as PixelIconName[];
+
 interface PixelIconProps {
   name: PixelIconName;
   className?: string;

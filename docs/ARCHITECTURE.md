@@ -386,6 +386,9 @@ flowchart LR
   numbered sections; `components/changelog/ChangelogPage` renders
   `changelog.releases`, the player-facing digest of major changes.
   `landingFonts.ts` defines the landing faces for these routes and `/`.
+- `/design-system` (`components/design-system`) is the unlisted reference
+  for every component of the game and the site, built from the real
+  components and classes; it is linked from nowhere and marked `noindex`.
 - `next.config.ts` redirects `/` with a game query (`game`, `session`,
   `autopilot`, `spawn`, `shot`, `track`) to `/game`, keeping the query, so
   links from before the move still work; `/landing` redirects to `/`.

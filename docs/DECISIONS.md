@@ -7463,3 +7463,23 @@ region × 10 + stage, careerSlot(index))`: one constant seed, so every
      nav, footer and way back to the game; their styles moved to
      `landing/sitePage.css`. A major change now means an entry in both
      places.
+
+324. **2026-12-13 — An unlisted design system page.** `/design-system`
+     documents every part of the game and the site, with Use / Avoid rules
+     beside each, modelled on the reference page of another of the user's
+     projects (Tabula). It is reachable by URL only: nothing links to it, it
+     is not in the sitemap, and its metadata asks search engines not to
+     index or follow it. Specimens are the real components and classes
+     wherever they don't need a running stage (`PixelIcon`, every glyph via
+     the new `PIXEL_ICON_NAMES`, `PaceNoteIcon`, `HudDialog`, `InfoDialog`,
+     `StageTypePicker`, `NationBadge`, `LandingControls`, the `pixel-*`
+     classes, `PAD_BUTTON`); the HUD, which reads the live stage stores, is
+     rebuilt from the same classes over a still of a stage, and `ModeSelect`
+     is copied rather than mounted because its `autoFocus` would scroll the
+     page. The page wears the site's nav, heading band and footer, but its
+     body uses the game's styles: each landing specimen sits in its own
+     `.landing-page` wrapper, because that scope's `button { font: inherit }`
+     would otherwise restyle the game's pixel buttons. As internal,
+     English-only documentation it is the one exception to the rule that
+     components hold no copy; it quotes the real dictionaries where it shows
+     player-facing text. Where it and older notes differ, the page applies.
