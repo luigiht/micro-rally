@@ -54,6 +54,8 @@ export const es: Messages = {
   footer: {
     copyright: '© {year} Micro Rally',
     privacy: 'Privacidad',
+    terms: 'Términos',
+    changelog: 'Novedades',
     createdBy: 'Creado por',
     language: 'Idioma',
   },
@@ -67,6 +69,8 @@ export const es: Messages = {
   },
   privacy: {
     title: 'Privacidad',
+    top: 'Política de',
+    bottom: 'privacidad',
     updated: 'Última actualización: 11 de noviembre de 2026',
     intro:
       'Micro Rally es un juego gratuito sin cuentas, sin anuncios y sin rastreo. Esta página explica lo poco que guarda.',
@@ -101,6 +105,273 @@ export const es: Messages = {
       },
     ],
     contact: 'Para preguntas sobre esta política, contacta con el autor en',
+    back: 'Volver al juego',
+  },
+  terms: {
+    title: 'Términos y condiciones',
+    top: 'Términos y',
+    bottom: 'condiciones',
+    updated: 'Última actualización: 13 de diciembre de 2026',
+    intro: 'Las reglas básicas para jugar a Micro Rally, breves y en palabras sencillas.',
+    sections: [
+      {
+        title: 'Aceptación de estos términos',
+        body: 'Al jugar a Micro Rally, en este sitio o en sus aplicaciones de escritorio, aceptas estos términos. Si no estás de acuerdo, por favor no juegues.',
+      },
+      {
+        title: 'El juego',
+        body: 'Micro Rally es gratuito, sin cuentas, compras ni anuncios. El dinero, los coches y las mejoras del juego son dinero de juego: no tienen valor real y no se pueden canjear, vender ni reembolsar.',
+      },
+      {
+        title: 'Partidas e ID de partida',
+        body: 'Las partidas se guardan en tu dispositivo y en el servidor del juego con tu ID de partida, sin garantías. Una partida puede perderse, reiniciarse o quedar obsoleta a medida que el juego cambia. Guardar tu ID de partida es cosa tuya: quien lo tenga puede cargar y jugar esa partida.',
+      },
+      {
+        title: 'Multijugador',
+        body: 'Cualquiera con un ID de sesión puede ver los nombres de esa sesión. Elige un nombre de piloto que no sea ofensivo ni de odio y que no sea la identidad de otra persona. Los nombres y sesiones que incumplan esto pueden eliminarse sin aviso.',
+      },
+      {
+        title: 'Juego limpio',
+        body: 'No ataques, sobrecargues, extraigas datos ni busques fallos en el juego o su servidor, no manipules las partidas o sesiones de otros jugadores y no uses el juego para infringir la ley. El acceso puede limitarse o bloquearse para proteger el juego y a sus jugadores.',
+      },
+      {
+        title: 'Comentarios',
+        body: 'Si envías comentarios o ideas, el autor puede usarlos para mejorar el juego sin deberte nada por ellos. Cómo se trata tu mensaje se explica en la página de privacidad.',
+      },
+      {
+        title: 'Propiedad',
+        body: 'El juego, su código, coches, tramos y gráficos son obra del autor, salvo los recursos de terceros usados bajo sus propias licencias y acreditados en el juego. Puedes compartir capturas y vídeos de tus tramos; jugar no te da ningún otro derecho sobre el juego.',
+      },
+      {
+        title: 'Sin garantía',
+        body: 'El juego se ofrece tal cual y según disponibilidad, sin garantías de ningún tipo. Puede cambiar, pausarse o dejar de estar disponible en cualquier momento, y puede tener errores.',
+      },
+      {
+        title: 'Responsabilidad',
+        body: 'En la medida en que la ley lo permita, el autor no responde de ninguna pérdida derivada de jugar o de no poder jugar, incluidas partidas o progreso perdidos. Nada de esto limita los derechos que la ley te otorga y que no pueden limitarse.',
+      },
+      {
+        title: 'Cambios en estos términos',
+        body: 'Estos términos pueden actualizarse a medida que cambie el juego. La fecha de arriba indica la versión vigente; seguir jugando tras una actualización supone aceptarla.',
+      },
+    ],
+    contact: 'Para preguntas sobre estos términos, contacta con el autor en',
+    back: 'Volver al juego',
+  },
+  legal: {
+    seeAlso: 'Consulta también:',
+  },
+  changelog: {
+    title: 'Novedades',
+    top: 'Las',
+    bottom: 'novedades',
+    updated: 'Desde el primer lanzamiento, 29 de octubre de 2026',
+    intro:
+      'Los grandes cambios de Micro Rally desde su lanzamiento: nuevos tipos de tramo, nuevos coches, nuevos modos y cambios en la forma de jugar. Los más recientes primero.',
+    releases: [
+      {
+        date: '2026-12-12',
+        title: 'Modo Carrera',
+        changes: [
+          'Una nueva Carrera: diez campeonatos regionales, uno por tipo de tramo, de diez tramos cada uno, contra nueve rivales inventados por región.',
+          'Los tramos dan puntos de campeonato y un puesto entre los tres primeros abre la región siguiente; ganar da su trofeo.',
+          'La Carrera tiene su propio dinero, coches y mejoras. Un jugador ahora se llama Juego libre.',
+        ],
+      },
+      {
+        date: '2026-12-01',
+        title: 'Mandos',
+        changes: [
+          'Juega con mando: acelerador, freno y dirección analógicos, y todos los menús funcionan desde el mando.',
+          'El mando vibra en aterrizajes, golpes, vadeos y superficies sueltas, con un interruptor en Ajustes.',
+        ],
+      },
+      {
+        date: '2026-11-29',
+        title: 'Sonido y música',
+        changes: [
+          'Cada coche tiene su propio motor, y se oyen los neumáticos, el viento, los aterrizajes y los choques.',
+          'Cada tipo de tramo tiene su ambiente con grabaciones reales, y el público aclama en los controles, los saltos y la meta.',
+          'Música propia del juego y volúmenes separados para ambiente, conducción y música.',
+        ],
+      },
+      {
+        date: '2026-11-23',
+        title: 'Apps de escritorio y atardeceres',
+        changes: [
+          'Micro Rally llega a macOS y Windows como app de escritorio.',
+          'Uno de cada dos tramos Costeros se corre al atardecer.',
+        ],
+      },
+      {
+        date: '2026-11-22',
+        title: 'Sabana y dos coches nuevos',
+        changes: [
+          'Sabana, un nuevo tipo de tramo: un rally safari en Kenia por murram rojo entre jirafas y cebras, con polvo, fech-fech blando y vadeos.',
+          'Dos coches nuevos: el cupé de rally Schwaben SC Rallye y el Woking V6 Turbo, un Fórmula 1 y el más rápido de la tienda.',
+          'Los taludes golpeados a toda velocidad ya no lanzan el coche fuera de la carretera, y tras la meta se detiene con suavidad.',
+        ],
+      },
+      {
+        date: '2026-11-19',
+        title: 'Lacustre y Páramo',
+        changes: [
+          'Lacustre, un nuevo tipo de tramo: carreteras de verano sueco alrededor de lagos, con un largo puente sobre uno.',
+          'Páramo, un nuevo tipo de tramo: un rally galés bajo la lluvia sobre grava mojada, con vadeos que frenan el coche.',
+          'En el Alpino ahora siempre nieva.',
+          'Cada circuito es un ocho que se cruza sobre un puente y por un túnel.',
+          'El agarre sube a lo largo del concesionario, y en móviles y tabletas se puede pellizcar para hacer zoom.',
+        ],
+      },
+      {
+        date: '2026-11-17',
+        title: 'El vuelo paga',
+        changes: [
+          'Cada segundo en el aire en un salto paga una prima y suma puntos en Multijugador.',
+          'Los resultados detallan la penalización de cada golpe.',
+        ],
+      },
+      {
+        date: '2026-11-15',
+        title: 'Dieppe Berlinette',
+        changes: [
+          'Un coche nuevo: el Dieppe Berlinette, un diminuto cupé de motor trasero de los 70 y el coche más ligero de la tienda.',
+          'El Riviera WRC se rehace como un cuadrado Grupo A de finales de los 80.',
+          'Los tramos Alpinos cruzan ríos helados por puentes de piedra, y los árboles y las sombras ya no aparecen de golpe.',
+        ],
+      },
+      {
+        date: '2026-11-14',
+        title: 'Valverde se va a Montecarlo',
+        changes: [
+          'Los tramos de Bosque pasan a ser Valverde: asfalto de montaña revirado con horquillas encadenadas entre densos bosques del sur.',
+          'Cada tramo de Valverde tiene de uno a cuatro saltos, cada uno con público.',
+        ],
+      },
+      {
+        date: '2026-11-12',
+        title: 'Ciudades reconstruidas',
+        changes: [
+          'Los tramos urbanos son ahora ciudades trazadas con cruces en ángulo recto, rotondas y una línea de tranvía que cruzar.',
+          'Edificios pegados unos a otros y tranvías que recorren las líneas.',
+        ],
+      },
+      {
+        date: '2026-11-11',
+        title: 'Multijugador',
+        changes: [
+          'Multijugador: crea una sesión de 3, 6 o 9 tramos, comparte su ID y compite con un amigo en los mismos tramos, con un marcador en vivo.',
+          'Ve el coche del otro piloto en la carretera cuando estáis en el mismo tramo.',
+          'Pinar se convierte en un denso bosque de pinos, y cada tramo empieza y acaba bajo un pórtico de rally.',
+        ],
+      },
+      {
+        date: '2026-11-10',
+        title: 'Nueve tipos de tramo',
+        changes: [
+          'Los tramos se dividen en nueve tipos fijos, cada uno con su propia superficie.',
+          'Otoñal sustituye a Mirewood como tramo de barro, con roderas profundas.',
+          'El público se alinea en los tramos tras montículos de protección.',
+        ],
+      },
+      {
+        date: '2026-11-09',
+        title: 'Nieve en el Ártico',
+        changes: [
+          'Todos los tramos Árticos se corren sobre nieve, y algunos al anochecer.',
+          'El público se reúne en el Alpino tras muros de nieve.',
+          'Envía comentarios desde el panel Juego.',
+        ],
+      },
+      {
+        date: '2026-11-08',
+        title: 'Notas del copiloto',
+        changes: [
+          'El copiloto canta la siguiente curva, graduada del 1 al 6 como un libro de rally real.',
+          'Un calendario fijo: cada noveno tramo es una ciudad y cada décimo un circuito.',
+          'Un botón de turbo en móviles y tabletas.',
+        ],
+      },
+      {
+        date: '2026-11-07',
+        title: 'Ártico',
+        changes: [
+          'Ártico, una nueva región: un rally invernal finlandés entre bancos de nieve y altos abetos, con cambios de rasante que hacen volar el coche.',
+          'El público se asoma a las carreteras.',
+        ],
+      },
+      {
+        date: '2026-11-05',
+        title: 'Ciudades y circuitos',
+        changes: [
+          'Tramos urbanos: una gran ciudad de la salida a la meta, con cruces, rotondas y vías de tranvía.',
+          'Carreras en circuito: cada décimo tramo son tres vueltas a un circuito cerrado con asfalto de carreras de más agarre.',
+        ],
+      },
+      {
+        date: '2026-11-04',
+        title: 'Mulsanne LM Prototype',
+        changes: [
+          'Un coche nuevo: el Mulsanne LM Prototype, un cupé de Le Mans de 1970.',
+          'Instala Micro Rally como app en móviles y tabletas.',
+        ],
+      },
+      {
+        date: '2026-11-03',
+        title: 'Costa y Desierto',
+        changes: [
+          'Costa, una nueva región: una cornisa sobre el mar con horquillas encadenadas y muros de piedra seca.',
+          'Desierto, una nueva región: pistas de arena compacta entre dunas, con oasis por el camino.',
+          'Un coche nuevo: el Toro Dakar Buggy.',
+          'Los tramos de bosque con barro se tiñen de colores otoñales.',
+        ],
+      },
+      {
+        date: '2026-11-02',
+        title: 'Cámaras y repeticiones',
+        changes: [
+          'Una cámara cinematográfica, con cámaras de TV junto a la pista, un helicóptero y un coche de seguimiento.',
+          'Mira la repetición de tu tramo tras la meta.',
+          'Premios mayores: una mejora cada pocos tramos y un coche nuevo cada varios.',
+        ],
+      },
+      {
+        date: '2026-11-01',
+        title: 'Pueblos',
+        changes: [
+          'Pueblos: cada tres tramos la ruta atraviesa las calles de un pueblo.',
+          'Cada coche tiene su propio habitáculo de rally, con relojes que funcionan y un volante que gira.',
+          'Un coche nuevo: el Sochaux T16. Elige cualquier tramo anterior en la lista de tramos.',
+        ],
+      },
+      {
+        date: '2026-10-31',
+        title: 'Alpino',
+        changes: [
+          'Alpino, una nueva región: carreteras de montaña nevadas con colinas más grandes y curvas más cerradas.',
+          'Coches nuevos: el Boreal Saloon, el Albion RS Hatch y el Sirocco Dakar Truck.',
+          'Controles horarios marcados con paneles, y casas en el paisaje.',
+        ],
+      },
+      {
+        date: '2026-10-30',
+        title: 'El garaje',
+        changes: [
+          'Un garaje con siete mejoras y un concesionario de coches.',
+          'Coches nuevos: el Riviera WRC y el Edelweiss S1.',
+          'Marcas de neumáticos en la carretera y un agarre revisado para todos los coches.',
+        ],
+      },
+      {
+        date: '2026-10-29',
+        title: 'Primer lanzamiento',
+        changes: [
+          'Micro Rally se estrena: tramos de rally procedurales por el bosque, controles, cronometraje, penalizaciones y premios.',
+          'Un compacto de rally con turbo, freno de mano y suspensión, y cámaras de persecución, interior e isométrica.',
+          'ID de partida y partidas en línea, para seguir desde cualquier dispositivo.',
+        ],
+      },
+    ],
     back: 'Volver al juego',
   },
   feedback: {

@@ -5,6 +5,22 @@ tags yet: `main` is deployed continuously, so entries are grouped by the day
 they landed. The numbered entries in [docs/DECISIONS.md](docs/DECISIONS.md)
 hold the reasoning behind each change; the numbers in brackets point there.
 
+## 2026-12-13
+
+### Added
+
+- **Terms and conditions** at `/terms`, in English, Spanish and Italian,
+  linked from the landing and start-screen footers beside Privacy [322].
+- **A changelog page** at `/changelog`, beside Terms in both footers: the
+  game's major changes since the first release, newest first, in English,
+  Spanish and Italian [323].
+
+### Changed
+
+- **The privacy page is a page of the site**, in the landing page's style
+  with its nav and footer, instead of a card over the game's dark backdrop
+  [322].
+
 ## 2026-12-12
 
 ### Added

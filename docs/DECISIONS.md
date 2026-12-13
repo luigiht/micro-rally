@@ -7433,3 +7433,33 @@ region × 10 + stage, careerSlot(index))`: one constant seed, so every
        and Multiplayer and uses the same name and Game ID form, landing on
        the Career hub. Nationalities show as lettered badges, not emoji
        flags (Windows renders those as letters anyway).
+
+322. **2026-12-13 — Privacy and Terms as landing-style pages.** `/privacy`
+     was a pixel-box card on the dark game backdrop, which read as a modal
+     rather than a page of the site. It and the new `/terms` now share
+     `LegalPage`: the landing's floating nav and dark footer (extracted from
+     `LandingPage` as `LandingNav` and `LandingFooter`, with a `base` prop so
+     their section links lead to `/#gameplay` etc. off the front page), a
+     two-line heading band, and numbered, ruled sections. Both documents have
+     the same message shape (`title`, `top`/`bottom` heading lines, `updated`,
+     `intro`, `sections`, `contact`, `back`) in en/es/it, so one component
+     renders either. The landing fonts moved to `landingFonts.ts` so every
+     route in that style loads them the same way; the legal styles live in
+     their own `legal.css` rather than growing `landing.css`. The terms are a
+     plain-language draft for a free, account-less game (play money, saves on
+     a best-effort basis, multiplayer names, fair play, no warranty); they
+     name no governing law and are not legal advice.
+
+323. **2026-12-13 — A player-facing changelog page.** `/changelog`, linked
+     from both footers beside Terms, lists the game's major changes (stage
+     types, cars, modes, gameplay) release by release since the first one
+     on 29 October 2026, newest first. It is a hand-curated digest, not a
+     render of `CHANGELOG.md`: that file is written for developers, holds
+     every fix and polish pass, and is English only, while the page is
+     translated (`changelog.releases` in en/es/it, ISO dates formatted per
+     locale, British order in English). Cars that came and went (the Satory
+     WRC) and the removed Nightcity mode are left out. The privacy and terms
+     layout became `SitePage`, so all three pages share the heading band,
+     nav, footer and way back to the game; their styles moved to
+     `landing/sitePage.css`. A major change now means an entry in both
+     places.

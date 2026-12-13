@@ -1,15 +1,17 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useRef } from 'react';
 import { fill } from '@/i18n/format';
 import { useMessages } from '@/i18n/useMessages';
-import { AUTHOR } from '@/lib/site';
 import { HeroVideo } from './HeroVideo';
+import { Icon } from './Icon';
 import { LandingCameras } from './LandingCameras';
 import { LandingControls } from './LandingControls';
 import { LandingFaq } from './LandingFaq';
+import { LandingFooter } from './LandingFooter';
 import { LandingGarage } from './LandingGarage';
+import { LandingNav } from './LandingNav';
 import { useHeadingReveal } from './useHeadingReveal';
 import {
   FEATURE_ICONS,
@@ -20,59 +22,6 @@ import {
   STEP_ICONS,
   twoDigits,
 } from './landingContent';
-
-/** Scrolled this far (px), the floating nav turns compact and wide. */
-const SCROLLED_AT = 24;
-
-/**
- * Whether the page is scrolled past `threshold`. A passive listener; state
- * only changes when the threshold is crossed, so it doesn't re-render on
- * every scroll event.
- */
-function useScrolled(threshold: number): boolean {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > threshold);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, [threshold]);
-  return scrolled;
-}
-
-/**
- * Closes the phone menu on Escape (focus returns to its toggle) or on a tap
- * anywhere outside the nav, as a disclosure menu should.
- */
-function useDismiss(
-  open: boolean,
-  close: () => void,
-  nav: RefObject<HTMLElement | null>,
-  toggle: RefObject<HTMLButtonElement | null>,
-) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      close();
-      toggle.current?.focus();
-    };
-    const onPointer = (e: PointerEvent) => {
-      if (!nav.current?.contains(e.target as Node)) close();
-    };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onPointer);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('pointerdown', onPointer);
-    };
-  }, [open, close, nav, toggle]);
-}
-
-/** An inline SVG icon from `public/landing`, decorative. */
-function Icon({ name, w, h }: { name: string; w: number; h: number }) {
-  return <Image src={landingAsset(name)} alt="" width={w} height={h} unoptimized />;
-}
 
 function PlayButton({ large = false }: { large?: boolean }) {
   const m = useMessages();
@@ -93,56 +42,13 @@ function PlayButton({ large = false }: { large?: boolean }) {
 export function LandingPage() {
   const m = useMessages();
   const t = m.landing;
-  const [menuOpen, setMenuOpen] = useState(false);
-  const close = () => setMenuOpen(false);
-  const scrolled = useScrolled(SCROLLED_AT);
-  const navRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  useDismiss(menuOpen, close, navRef, toggleRef);
   const pageRef = useRef<HTMLDivElement>(null);
   useHeadingReveal(pageRef);
 
   return (
     <div className="landing-page" ref={pageRef}>
       <main className="page-shell">
-        <nav ref={navRef} className={`nav ${scrolled ? 'scrolled' : ''}`} aria-label={t.nav.label}>
-          <a href="#top" className="nav-logo" aria-label={t.nav.home}>
-            <Icon name="logo-nav.svg" w={132} h={58} />
-          </a>
-          <button
-            ref={toggleRef}
-            type="button"
-            className="menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-expanded={menuOpen}
-            aria-label={t.nav.toggle}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-          <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-            <a href="#gameplay" onClick={close}>
-              {t.nav.gameplay}
-            </a>
-            <a href="#modes" onClick={close}>
-              {t.nav.modes}
-            </a>
-            <a href="#worlds" onClick={close}>
-              {t.nav.world}
-            </a>
-            <a href="#garage" onClick={close}>
-              {t.nav.garage}
-            </a>
-            <a href="#controls" onClick={close}>
-              {t.nav.controls}
-            </a>
-          </div>
-          <a className="pixel-btn nav-play" href={PLAY_HREF}>
-            {t.play}
-            <Icon name="icon-play.svg" w={16} h={16} />
-          </a>
-        </nav>
+        <LandingNav />
 
         <header id="top" className="hero">
           <div className="hero-backdrop" aria-hidden="true">
@@ -310,29 +216,7 @@ export function LandingPage() {
 
         <LandingFaq />
 
-        <footer>
-          <a href="#top" className="footer-logo" aria-label={t.nav.home}>
-            <Icon name="logo-footer.svg" w={120} h={53} />
-          </a>
-          <p>
-            {t.footer.by}{' '}
-            <a href={AUTHOR.url} target="_blank" rel="noreferrer">
-              {AUTHOR.name}
-            </a>
-            .
-            <span className="footer-legal">
-              {fill(m.footer.copyright, { year: new Date().getFullYear() })}
-              <span aria-hidden="true"> · </span>
-              <a href="/privacy">{m.footer.privacy}</a>
-            </span>
-          </p>
-          <div>
-            <a href="#gameplay">{t.nav.gameplay}</a>
-            <a href="#worlds">{t.footer.worlds}</a>
-            <a href="#controls">{t.nav.controls}</a>
-            <a href={PLAY_HREF}>{t.play}</a>
-          </div>
-        </footer>
+        <LandingFooter />
       </main>
     </div>
   );

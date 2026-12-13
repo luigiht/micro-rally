@@ -55,6 +55,8 @@ export const it: Messages = {
   footer: {
     copyright: '© {year} Micro Rally',
     privacy: 'Privacy',
+    terms: 'Termini',
+    changelog: 'Novità',
     createdBy: 'Creato da',
     language: 'Lingua',
   },
@@ -68,6 +70,8 @@ export const it: Messages = {
   },
   privacy: {
     title: 'Privacy',
+    top: 'Informativa',
+    bottom: 'sulla privacy',
     updated: 'Ultimo aggiornamento: 11 novembre 2026',
     intro:
       'Micro Rally è un gioco gratuito senza account, senza pubblicità e senza tracciamento. Questa pagina spiega il poco che salva.',
@@ -102,6 +106,273 @@ export const it: Messages = {
       },
     ],
     contact: 'Domande su questa informativa? Contatta l’autore su',
+    back: 'Torna al gioco',
+  },
+  terms: {
+    title: 'Termini e condizioni',
+    top: 'Termini e',
+    bottom: 'condizioni',
+    updated: 'Ultimo aggiornamento: 13 dicembre 2026',
+    intro: 'Le regole di base per giocare a Micro Rally, brevi e in parole semplici.',
+    sections: [
+      {
+        title: 'Accettazione dei termini',
+        body: 'Giocando a Micro Rally, su questo sito o nelle sue app desktop, accetti questi termini. Se non sei d’accordo, per favore non giocare.',
+      },
+      {
+        title: 'Il gioco',
+        body: 'Micro Rally è gratuito, senza account, acquisti né pubblicità. Il denaro, le auto e i potenziamenti del gioco sono denaro di gioco: non hanno valore reale e non si possono scambiare, vendere né rimborsare.',
+      },
+      {
+        title: 'Salvataggi e ID partita',
+        body: 'I salvataggi restano sul tuo dispositivo e sul server del gioco con il tuo ID partita, senza garanzie. Un salvataggio può andare perso, essere azzerato o diventare incompatibile man mano che il gioco cambia. Custodire il tuo ID partita spetta a te: chi lo possiede può caricare e giocare quella partita.',
+      },
+      {
+        title: 'Multigiocatore',
+        body: 'Chiunque abbia un ID sessione può vedere i nomi di quella sessione. Scegli un nome pilota che non sia offensivo né d’odio e che non sia l’identità di qualcun altro. Nomi e sessioni che violano questa regola possono essere rimossi senza preavviso.',
+      },
+      {
+        title: 'Gioco corretto',
+        body: 'Non attaccare, sovraccaricare, estrarre dati né cercare falle nel gioco o nel suo server, non manomettere salvataggi o sessioni di altri giocatori e non usare il gioco per violare la legge. L’accesso può essere limitato o bloccato per proteggere il gioco e i suoi giocatori.',
+      },
+      {
+        title: 'Feedback',
+        body: 'Se invii feedback o idee, l’autore può usarli per migliorare il gioco senza doverti nulla in cambio. Come viene trattato il tuo messaggio è spiegato nella pagina sulla privacy.',
+      },
+      {
+        title: 'Proprietà',
+        body: 'Il gioco, il suo codice, le auto, le prove e la grafica sono opera dell’autore, tranne le risorse di terzi usate secondo le loro licenze e citate nel gioco. Puoi condividere screenshot e video delle tue prove; giocare non ti dà altri diritti sul gioco.',
+      },
+      {
+        title: 'Nessuna garanzia',
+        body: 'Il gioco è fornito così com’è e come disponibile, senza garanzie di alcun tipo. Può cambiare, fermarsi o cessare in qualsiasi momento e può contenere errori.',
+      },
+      {
+        title: 'Responsabilità',
+        body: 'Nei limiti consentiti dalla legge, l’autore non risponde di alcuna perdita derivante dal giocare o dal non poter giocare, compresi salvataggi o progressi persi. Nulla di quanto scritto limita i diritti che la legge ti riconosce e che non possono essere limitati.',
+      },
+      {
+        title: 'Modifiche ai termini',
+        body: 'Questi termini possono essere aggiornati man mano che il gioco cambia. La data in alto indica la versione in vigore; continuare a giocare dopo un aggiornamento significa accettarla.',
+      },
+    ],
+    contact: 'Domande su questi termini? Contatta l’autore su',
+    back: 'Torna al gioco',
+  },
+  legal: {
+    seeAlso: 'Vedi anche:',
+  },
+  changelog: {
+    title: 'Novità',
+    top: 'Le',
+    bottom: 'novità',
+    updated: 'Dalla prima versione, 29 ottobre 2026',
+    intro:
+      'I grandi cambiamenti di Micro Rally dal suo debutto: nuovi tipi di prova, nuove auto, nuove modalità e cambiamenti al modo di giocare. Dai più recenti.',
+    releases: [
+      {
+        date: '2026-12-12',
+        title: 'Modalità Carriera',
+        changes: [
+          'Una nuova Carriera: dieci campionati regionali, uno per tipo di prova, di dieci prove ciascuno, contro nove rivali inventati per regione.',
+          'Le prove danno punti di campionato e un piazzamento tra i primi tre apre la regione successiva; una vittoria vale il trofeo.',
+          'La Carriera ha denaro, auto e potenziamenti propri. Giocatore singolo ora si chiama Gioco libero.',
+        ],
+      },
+      {
+        date: '2026-12-01',
+        title: 'Controller',
+        changes: [
+          'Gioca con un controller: acceleratore, freno e sterzo analogici, e tutti i menu funzionano dal controller.',
+          'Il controller vibra su atterraggi, urti, guadi e fondi sconnessi, con un interruttore nelle Impostazioni.',
+        ],
+      },
+      {
+        date: '2026-11-29',
+        title: 'Suoni e musica',
+        changes: [
+          'Ogni auto ha il suo motore, e si sentono gomme, vento, atterraggi e urti.',
+          'Ogni tipo di prova ha la sua atmosfera da registrazioni reali, con il pubblico che esulta a controlli, salti e arrivo.',
+          'La musica del gioco e volumi separati per ambiente, guida e musica.',
+        ],
+      },
+      {
+        date: '2026-11-23',
+        title: 'App desktop e tramonti',
+        changes: [
+          'Micro Rally arriva su macOS e Windows come app desktop.',
+          'Una prova Costiera su due ora si corre al tramonto.',
+        ],
+      },
+      {
+        date: '2026-11-22',
+        title: 'Savana e due nuove auto',
+        changes: [
+          'Savana, un nuovo tipo di prova: un safari rally in Kenya su murram rosso tra giraffe e zebre, con polvere, fech-fech soffice e guadi.',
+          'Due nuove auto: la coupé da rally Schwaben SC Rallye e la Woking V6 Turbo, una Formula 1 e l’auto più veloce del negozio.',
+          'Argini e dossi presi a tutta velocità non fanno più volare l’auto fuori strada, e dopo l’arrivo si ferma dolcemente.',
+        ],
+      },
+      {
+        date: '2026-11-19',
+        title: 'Lacustre e Brughiera',
+        changes: [
+          'Lacustre, un nuovo tipo di prova: strade dell’estate svedese attorno ai laghi, con un lungo ponte su uno di essi.',
+          'Brughiera, un nuovo tipo di prova: un rally gallese sotto la pioggia su ghiaia bagnata, con guadi che rallentano l’auto.',
+          'Sull’Alpino ora nevica sempre.',
+          'Ogni circuito è un otto che si incrocia su un ponte e in una galleria.',
+          'L’aderenza cresce lungo la concessionaria, e su telefoni e tablet si può zoomare con due dita.',
+        ],
+      },
+      {
+        date: '2026-11-17',
+        title: 'Il volo paga',
+        changes: [
+          'Ogni secondo in aria su un salto paga un premio e vale punti in Multigiocatore.',
+          'I risultati elencano la penalità di ogni urto.',
+        ],
+      },
+      {
+        date: '2026-11-15',
+        title: 'Dieppe Berlinette',
+        changes: [
+          'Una nuova auto: la Dieppe Berlinette, una minuscola coupé a motore posteriore degli anni ’70 e l’auto più leggera del negozio.',
+          'La Riviera WRC è rifatta come una squadrata Gruppo A di fine anni ’80.',
+          'Le prove Alpine attraversano fiumi ghiacciati su ponti di pietra, e alberi e ombre non compaiono più all’improvviso.',
+        ],
+      },
+      {
+        date: '2026-11-14',
+        title: 'Valverde va a Montecarlo',
+        changes: [
+          'Le prove nel Bosco diventano Valverde: asfalto di montagna tortuoso con tornanti a cascata tra fitti boschi mediterranei.',
+          'Ogni prova di Valverde ha da uno a quattro salti, ciascuno con il suo pubblico.',
+        ],
+      },
+      {
+        date: '2026-11-12',
+        title: 'Città ricostruite',
+        changes: [
+          'Le prove urbane sono ora città disegnate con incroci ad angolo retto, rotonde e una linea del tram da attraversare.',
+          'Palazzi uno accanto all’altro e tram che percorrono le linee.',
+        ],
+      },
+      {
+        date: '2026-11-11',
+        title: 'Multigiocatore',
+        changes: [
+          'Multigiocatore: crea una sessione di 3, 6 o 9 prove, condividine l’ID e sfida un amico sulle stesse prove, con una classifica dal vivo.',
+          'Vedi l’auto dell’altro pilota in strada quando siete sulla stessa prova.',
+          'La Pineta diventa un fitto bosco di pini, e ogni prova parte e finisce sotto un portale da rally.',
+        ],
+      },
+      {
+        date: '2026-11-10',
+        title: 'Nove tipi di prova',
+        changes: [
+          'Le prove sono di nove tipi fissi, ciascuno con il proprio fondo.',
+          'Autunnale sostituisce Mirewood come prova sul fango, con solchi profondi.',
+          'Il pubblico si raduna lungo le prove dietro cumuli di protezione.',
+        ],
+      },
+      {
+        date: '2026-11-09',
+        title: 'Neve sull’Artico',
+        changes: [
+          'Tutte le prove Artiche si corrono sulla neve, e alcune al crepuscolo.',
+          'Gli spettatori si radunano sull’Alpino dietro muri di neve.',
+          'Invia un feedback dal pannello Gioco.',
+        ],
+      },
+      {
+        date: '2026-11-08',
+        title: 'Note del navigatore',
+        changes: [
+          'Il navigatore chiama la curva successiva, graduata da 1 a 6 come un vero road book.',
+          'Un calendario fisso: ogni nona prova è una città e ogni decima un circuito.',
+          'Un pulsante turbo su telefoni e tablet.',
+        ],
+      },
+      {
+        date: '2026-11-07',
+        title: 'Artico',
+        changes: [
+          'Artico, una nuova regione: un rally invernale finlandese tra muri di neve e alti abeti, con dossi che fanno volare l’auto.',
+          'Gli spettatori si affacciano sulle strade.',
+        ],
+      },
+      {
+        date: '2026-11-05',
+        title: 'Città e circuiti',
+        changes: [
+          'Prove urbane: una grande città dalla partenza all’arrivo, con incroci, rotonde e binari del tram.',
+          'Gare in circuito: ogni decima prova sono tre giri di un circuito chiuso su asfalto da corsa più aderente.',
+        ],
+      },
+      {
+        date: '2026-11-04',
+        title: 'Mulsanne LM Prototype',
+        changes: [
+          'Una nuova auto: la Mulsanne LM Prototype, una coupé di Le Mans del 1970.',
+          'Installa Micro Rally come app su telefoni e tablet.',
+        ],
+      },
+      {
+        date: '2026-11-03',
+        title: 'Costa e Deserto',
+        changes: [
+          'Costa, una nuova regione: una litoranea sul mare con tornanti a cascata e muri a secco.',
+          'Deserto, una nuova regione: piste di sabbia battuta tra le dune, con oasi lungo il percorso.',
+          'Una nuova auto: il Toro Dakar Buggy.',
+          'Le prove nel bosco sul fango si tingono dei colori dell’autunno.',
+        ],
+      },
+      {
+        date: '2026-11-02',
+        title: 'Telecamere e replay',
+        changes: [
+          'Una telecamera cinematografica, con telecamere TV a bordo pista, un elicottero e un’auto di ripresa.',
+          'Guarda il replay della tua prova dopo l’arrivo.',
+          'Premi più ricchi: un potenziamento ogni poche prove e un’auto nuova ogni tanto.',
+        ],
+      },
+      {
+        date: '2026-11-01',
+        title: 'Villaggi',
+        changes: [
+          'Villaggi: ogni tre prove il percorso attraversa le vie di un paese.',
+          'Ogni auto ha il suo abitacolo da rally, con strumenti funzionanti e un volante che gira.',
+          'Una nuova auto: la Sochaux T16. Scegli qualsiasi prova precedente dall’elenco delle prove.',
+        ],
+      },
+      {
+        date: '2026-10-31',
+        title: 'Alpino',
+        changes: [
+          'Alpino, una nuova regione: strade di montagna innevate con colline più alte e curve più strette.',
+          'Nuove auto: la Boreal Saloon, la Albion RS Hatch e il Sirocco Dakar Truck.',
+          'Controlli orari segnati da cartelli e case nel paesaggio.',
+        ],
+      },
+      {
+        date: '2026-10-30',
+        title: 'Il garage',
+        changes: [
+          'Un garage con sette potenziamenti e una concessionaria di auto da comprare.',
+          'Nuove auto: la Riviera WRC e la Edelweiss S1.',
+          'Segni delle gomme sulla strada e un’aderenza rivista per tutte le auto.',
+        ],
+      },
+      {
+        date: '2026-10-29',
+        title: 'Prima versione',
+        changes: [
+          'Micro Rally debutta: prove di rally procedurali nel bosco, controlli, cronometraggio, penalità e premi.',
+          'Una piccola auto da rally con turbo, freno a mano e sospensioni, e telecamere inseguimento, interna e isometrica.',
+          'ID partita e salvataggi online, per riprendere da qualsiasi dispositivo.',
+        ],
+      },
+    ],
     back: 'Torna al gioco',
   },
   feedback: {

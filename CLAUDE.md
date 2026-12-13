@@ -8,7 +8,9 @@ status: [docs/PLAN.md](docs/PLAN.md). Code map:
 generators make: [docs/GAMEPLAY.md](docs/GAMEPLAY.md) and
 [docs/CONTENT.md](docs/CONTENT.md). Stage types to build next:
 [docs/UPCOMING_STAGES.md](docs/UPCOMING_STAGES.md). Tests and screenshot harness:
-[docs/TESTING.md](docs/TESTING.md). User-visible changes: [CHANGELOG.md](CHANGELOG.md).
+[docs/TESTING.md](docs/TESTING.md). User-visible changes: [CHANGELOG.md](CHANGELOG.md);
+major ones (new stage types, cars, modes, gameplay) also get a line in the
+players' `/changelog` page (`changelog.releases` in all three dictionaries).
 
 ## Project rules
 

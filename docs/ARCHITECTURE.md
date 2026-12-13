@@ -376,8 +376,16 @@ flowchart LR
 ## Routes
 
 - `/` is the landing page (`app/page.tsx`, `components/landing`); `/game`
-  is the game (`app/game/page.tsx`, `GameRoot`). About, Privacy and
-  Feedback link back to `/game`.
+  is the game (`app/game/page.tsx`, `GameRoot`). About and Feedback link
+  back to `/game`.
+- `/privacy`, `/terms` and `/changelog` are site pages in the landing's
+  style, built on `components/landing/SitePage` (with `sitePage.css`): the
+  landing's `LandingNav` and `LandingFooter`, whose links point back to the
+  front page's sections, around a two-line heading band and the page's body.
+  `components/legal/LegalPage` renders the `privacy` or `terms` messages as
+  numbered sections; `components/changelog/ChangelogPage` renders
+  `changelog.releases`, the player-facing digest of major changes.
+  `landingFonts.ts` defines the landing faces for these routes and `/`.
 - `next.config.ts` redirects `/` with a game query (`game`, `session`,
   `autopilot`, `spawn`, `shot`, `track`) to `/game`, keeping the query, so
   links from before the move still work; `/landing` redirects to `/`.

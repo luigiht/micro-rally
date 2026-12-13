@@ -9,7 +9,7 @@ import { useSettingsStore } from '@/state/settingsStore';
 
 const LINK = 'underline underline-offset-4 hover:text-rally focus-visible:text-rally';
 
-/** Copyright, privacy link, author credit and a compact language picker over the dark backdrop. */
+/** Copyright, privacy, terms and changelog links, author credit and a compact language picker over the dark backdrop. */
 export function SplashFooter() {
   const m = useMessages();
   const locale = useSettingsStore((s) => s.locale);
@@ -18,6 +18,12 @@ export function SplashFooter() {
       <span>{fill(m.footer.copyright, { year: new Date().getFullYear() })}</span>
       <Link href="/privacy" className={LINK}>
         {m.footer.privacy}
+      </Link>
+      <Link href="/terms" className={LINK}>
+        {m.footer.terms}
+      </Link>
+      <Link href="/changelog" className={LINK}>
+        {m.footer.changelog}
       </Link>
       <span>
         {m.footer.createdBy}{' '}

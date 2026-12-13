@@ -51,6 +51,8 @@ export const en = {
   footer: {
     copyright: '© {year} Micro Rally',
     privacy: 'Privacy',
+    terms: 'Terms',
+    changelog: 'Changelog',
     createdBy: 'Created by',
     language: 'Language',
   },
@@ -63,6 +65,8 @@ export const en = {
   },
   privacy: {
     title: 'Privacy',
+    top: 'Privacy',
+    bottom: 'Policy',
     updated: 'Last updated: 11 November 2026',
     intro:
       'Micro Rally is a free game with no accounts, no ads and no tracking. This page explains the little it does store.',
@@ -97,6 +101,273 @@ export const en = {
       },
     ],
     contact: 'Questions about this policy? Reach the author at',
+    back: 'Back to the game',
+  },
+  terms: {
+    title: 'Terms and conditions',
+    top: 'Terms and',
+    bottom: 'Conditions',
+    updated: 'Last updated: 13 December 2026',
+    intro: 'The ground rules for playing Micro Rally, kept short and in plain words.',
+    sections: [
+      {
+        title: 'Accepting these terms',
+        body: 'By playing Micro Rally, on this site or in its desktop apps, you agree to these terms. If you don’t agree, please don’t play.',
+      },
+      {
+        title: 'The game',
+        body: 'Micro Rally is free to play, with no accounts, purchases or ads. The money, cars and upgrades in the game are play money: they have no real-world value and can’t be exchanged, sold or refunded.',
+      },
+      {
+        title: 'Saves and Game IDs',
+        body: 'Saves are kept on your device and on the game server under your Game ID, on a best-effort basis. A save can be lost, reset or left behind as the game changes. Keeping your Game ID safe is up to you: anyone who has it can load and play that game.',
+      },
+      {
+        title: 'Multiplayer',
+        body: 'Anyone with a Session ID can see the names in that session. Pick a driver name that isn’t offensive or hateful and isn’t someone else’s identity. Names and sessions that break this may be removed without notice.',
+      },
+      {
+        title: 'Fair play',
+        body: 'Don’t attack, overload, scrape or probe the game or its server, don’t tamper with other players’ saves or sessions, and don’t use the game to break the law. Access may be limited or blocked to protect the game and its players.',
+      },
+      {
+        title: 'Feedback',
+        body: 'If you send feedback or ideas, the author may use them to improve the game without owing you anything for them. How your message is handled is described on the privacy page.',
+      },
+      {
+        title: 'Ownership',
+        body: 'The game, its code, cars, stages and art are the author’s work, apart from third-party assets used under their own licences and credited in the game. You’re welcome to share screenshots and videos of your runs; playing gives you no other rights to the game.',
+      },
+      {
+        title: 'No warranty',
+        body: 'The game is provided as it is and as available, without warranties of any kind. It may change, pause or stop at any time, and it may have bugs.',
+      },
+      {
+        title: 'Liability',
+        body: 'As far as the law allows, the author isn’t liable for any loss from playing or being unable to play, including lost saves or progress. Nothing here limits rights the law gives you that can’t be limited.',
+      },
+      {
+        title: 'Changes to these terms',
+        body: 'These terms may be updated as the game changes. The date at the top shows the current version; playing after an update means you accept it.',
+      },
+    ],
+    contact: 'Questions about these terms? Reach the author at',
+    back: 'Back to the game',
+  },
+  legal: {
+    seeAlso: 'See also:',
+  },
+  changelog: {
+    title: 'Changelog',
+    top: 'What’s',
+    bottom: 'New',
+    updated: 'Since the first release, 29 October 2026',
+    intro:
+      'The big changes to Micro Rally since it first went live: new stage types, new cars, new modes and changes to how it plays. Newest first.',
+    releases: [
+      {
+        date: '2026-12-12',
+        title: 'Career mode',
+        changes: [
+          'A new Career: ten regional championships, one per stage type, ten stages each, against nine invented rivals per region.',
+          'Stages score championship points, and a top-three finish opens the next region; a win earns its trophy.',
+          'The Career has its own money, cars and upgrades. Single player is now called Free play.',
+        ],
+      },
+      {
+        date: '2026-12-01',
+        title: 'Controllers',
+        changes: [
+          'Play with a gamepad: analogue throttle, brake and steering, and every menu works from the pad.',
+          'The controller vibrates on landings, hits, watersplashes and loose surfaces, with a switch in Settings.',
+        ],
+      },
+      {
+        date: '2026-11-29',
+        title: 'Sound and music',
+        changes: [
+          'Every car has its own engine note, and tyres, wind, landings and crashes are heard.',
+          'Each stage type has its own ambience from real field recordings, with crowds that cheer at checkpoints, jumps and the finish.',
+          'The game’s own music, and separate volume settings for ambience, driving and music.',
+        ],
+      },
+      {
+        date: '2026-11-23',
+        title: 'Desktop apps and sunsets',
+        changes: [
+          'Micro Rally comes to macOS and Windows as desktop apps.',
+          'Every other Coastal stage now runs at sunset.',
+        ],
+      },
+      {
+        date: '2026-11-22',
+        title: 'Savanna and two new cars',
+        changes: [
+          'Savanna, a new stage type: a Kenyan safari rally on red murram past giraffes and zebras, with dust, soft fech-fech and river crossings.',
+          'Two new cars: the Schwaben SC Rallye rally coupé and the Woking V6 Turbo, a Formula One car and the fastest in the shop.',
+          'Banks and knolls hit at speed no longer launch the car off the road, and it rolls to a gentle stop after the finish.',
+        ],
+      },
+      {
+        date: '2026-11-19',
+        title: 'Lakeland and Moorland',
+        changes: [
+          'Lakeland, a new stage type: Swedish summer roads round lakes, with a long bridge across one.',
+          'Moorland, a new stage type: a Welsh forest rally in the rain on wet gravel, with watersplashes that slow the car.',
+          'It always snows on the Alpine now.',
+          'Every circuit is a figure of eight, crossing itself over a bridge and through a tunnel.',
+          'Grip rises through the dealership, and phones and tablets can pinch to zoom.',
+        ],
+      },
+      {
+        date: '2026-11-17',
+        title: 'Air time pays',
+        changes: [
+          'Every second in the air over a jump pays a bonus, and scores points in Multiplayer.',
+          'The results list the penalties for every hit.',
+        ],
+      },
+      {
+        date: '2026-11-15',
+        title: 'Dieppe Berlinette',
+        changes: [
+          'A new car: the Dieppe Berlinette, a tiny rear-engined 1970s coupé and the lightest car in the shop.',
+          'The Riviera WRC is rebuilt as a boxy late-1980s Group A car.',
+          'Alpine stages cross frozen rivers on stone bridges, and trees and shadows no longer pop in.',
+        ],
+      },
+      {
+        date: '2026-11-14',
+        title: 'Greenvale goes to Monte Carlo',
+        changes: [
+          'Forest stages become Greenvale: twisting mountain tarmac with hairpin stacks, through dense southern woods.',
+          'Every Greenvale stage has one to four jumps, each with a crowd.',
+        ],
+      },
+      {
+        date: '2026-11-12',
+        title: 'Cities rebuilt',
+        changes: [
+          'City stages are now mapped towns with square junctions, roundabouts and a tram line to cross.',
+          'Buildings stand wall to wall, with trams that run the lines.',
+        ],
+      },
+      {
+        date: '2026-11-11',
+        title: 'Multiplayer',
+        changes: [
+          'Multiplayer: create a session of 3, 6 or 9 stages, share its ID and race a friend on the same stages, scored on a live scoreboard.',
+          'See the other driver’s car on the road when you are both on the same stage.',
+          'Pinewood becomes a dense pine wood, and every stage starts and ends under a rally gantry.',
+        ],
+      },
+      {
+        date: '2026-11-10',
+        title: 'Nine stage types',
+        changes: [
+          'Stages come in nine fixed types, each with its own road surface.',
+          'Autumnal replaces Mirewood as the muddy stage type, with deep tyre ruts.',
+          'Crowds line the stages behind protective mounds.',
+        ],
+      },
+      {
+        date: '2026-11-09',
+        title: 'Snow on the Arctic',
+        changes: [
+          'Every Arctic stage runs on snow, and some run at dusk.',
+          'Spectators gather on the Alpine behind snow berms.',
+          'Send feedback from the Game panel.',
+        ],
+      },
+      {
+        date: '2026-11-08',
+        title: 'Pace notes',
+        changes: [
+          'A co-driver’s call for the next corner, graded 1 to 6 like a real rally book.',
+          'A fixed schedule: every ninth stage is a city and every tenth a circuit.',
+          'A turbo button on phones and tablets.',
+        ],
+      },
+      {
+        date: '2026-11-07',
+        title: 'Arctic',
+        changes: [
+          'Arctic, a new region: a Finnish winter rally between snow banks and tall spruces, with crests that launch the car.',
+          'Spectators line the roads.',
+        ],
+      },
+      {
+        date: '2026-11-05',
+        title: 'Cities and circuits',
+        changes: [
+          'Urban stages: a big city from start to finish, with junctions, roundabouts and tram lines.',
+          'Circuit races: every tenth stage is three laps of a closed circuit on extra-grippy race asphalt.',
+        ],
+      },
+      {
+        date: '2026-11-04',
+        title: 'Mulsanne LM Prototype',
+        changes: [
+          'A new car: the Mulsanne LM Prototype, a 1970 Le Mans coupé.',
+          'Install Micro Rally on phones and tablets as an app.',
+        ],
+      },
+      {
+        date: '2026-11-03',
+        title: 'Coast and Desert',
+        changes: [
+          'Coast, a new region: a corniche above the sea with hairpin stacks and dry-stone walls.',
+          'Desert, a new region: packed-sand pistes through dunes, with oases along the way.',
+          'A new car: the Toro Dakar Buggy.',
+          'Muddy forest stages turn autumn colours.',
+        ],
+      },
+      {
+        date: '2026-11-02',
+        title: 'Cameras and replays',
+        changes: [
+          'A cinematic camera, with trackside TV cameras, a helicopter and a chase car.',
+          'Watch a replay of your run after the finish.',
+          'Bigger prizes: an upgrade every few stages and a new car every handful.',
+        ],
+      },
+      {
+        date: '2026-11-01',
+        title: 'Villages',
+        changes: [
+          'Villages: the route threads a town’s streets on every third stage.',
+          'Every car has its own rally cockpit, with working dials and a turning wheel.',
+          'A new car: the Sochaux T16. Pick any earlier stage from the stage list.',
+        ],
+      },
+      {
+        date: '2026-10-31',
+        title: 'Alpine',
+        changes: [
+          'Alpine, a new region: snowy mountain roads with bigger hills and sharper bends.',
+          'New cars: the Boreal Saloon, the Albion RS Hatch and the Sirocco Dakar Truck.',
+          'Checkpoints marked by time-control boards, and houses in the landscape.',
+        ],
+      },
+      {
+        date: '2026-10-30',
+        title: 'The garage',
+        changes: [
+          'A garage with seven upgrades, and a dealership of cars to buy.',
+          'New cars: the Riviera WRC and the Edelweiss S1.',
+          'Tyre marks on the road, and reworked grip for every car.',
+        ],
+      },
+      {
+        date: '2026-10-29',
+        title: 'First release',
+        changes: [
+          'Micro Rally goes live: seeded procedural rally stages through the forest, checkpoints, timing, penalties and prize money.',
+          'A rally hatchback with turbo, handbrake and suspension, and chase, interior and isometric cameras.',
+          'Game IDs and online saves, to carry on from any device.',
+        ],
+      },
+    ],
     back: 'Back to the game',
   },
   feedback: {

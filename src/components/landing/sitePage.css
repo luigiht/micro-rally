@@ -1,0 +1,213 @@
+/*
+ * The site's text pages (/privacy, /terms, /changelog) in the landing's
+ * style, all built on SitePage. Loaded after landing.css and scoped under
+ * .landing-page like it; only what the landing has no rule for lives here.
+ */
+
+/* The heading band: clear of the floating nav, the two-line heading on the
+   left and the date and intro on the right, as the landing's sections. */
+.landing-page .site-hero {
+  padding: 230px 0 72px;
+  background: var(--paper-deep);
+}
+.landing-page .site-hero h1 {
+  font-family: var(--landing-heading);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 0.7;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.landing-page .site-hero h1 span,
+.landing-page .site-hero h1 strong {
+  display: block;
+}
+.landing-page .site-hero h1 strong {
+  margin-top: 0.3em;
+  color: var(--orange);
+  font-weight: 400;
+}
+.landing-page .site-hero p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 28.9px;
+}
+.landing-page .site-hero .site-kicker {
+  margin-bottom: 12px;
+  color: var(--orange);
+  font-family: var(--landing-pixelfont);
+  -webkit-font-smoothing: none;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* The sections: numbered rows ruled like the FAQs, number and title on the
+   left, the text on the right at a readable measure. */
+.landing-page .site-body {
+  padding: 40px 0 110px;
+}
+.landing-page .legal-section {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 8px 32px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.landing-page .legal-section > span {
+  color: var(--orange);
+  font-family: var(--landing-pixelfont);
+  -webkit-font-smoothing: none;
+  font-size: 14px;
+  line-height: 28px;
+}
+.landing-page .legal-section h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.landing-page .legal-section p {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 28.9px;
+}
+
+/* The page's closing lines and the way back to the game. */
+.landing-page .site-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 56px;
+  margin-left: calc(56px + 32px);
+  font-size: 17px;
+  line-height: 28.9px;
+}
+.landing-page .site-end p a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.landing-page .site-end p a:hover,
+.landing-page .site-end p a:focus-visible {
+  color: var(--orange);
+}
+.landing-page .site-end .play-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  text-decoration: none;
+}
+
+/* On pages without the numbered column, the closing lines start flush. */
+.landing-page .site-end.flush {
+  margin-left: 0;
+}
+
+/* Changelog: one ruled row per release, its date and headline on the left
+   and the changes as a square-bulleted list on the right. */
+.landing-page .release {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 12px 32px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+.landing-page .release time {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--orange);
+  font-family: var(--landing-pixelfont);
+  -webkit-font-smoothing: none;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.landing-page .release h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.landing-page .release ul {
+  display: grid;
+  gap: 10px;
+  max-width: 680px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.landing-page .release li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 28.9px;
+}
+.landing-page .release li::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+}
+
+@media (max-width: 950px) {
+  .landing-page .site-hero {
+    padding: 150px 0 56px;
+  }
+  .landing-page .legal-section {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .landing-page .legal-section p {
+    grid-column: 2;
+  }
+  .landing-page .site-end {
+    margin-left: calc(44px + 32px);
+  }
+}
+@media (max-width: 620px) {
+  .landing-page .site-hero {
+    padding: 128px 0 44px;
+  }
+  .landing-page .site-hero h1 {
+    font-size: 43px;
+  }
+  .landing-page .site-body {
+    padding: 16px 0 80px;
+  }
+  .landing-page .legal-section {
+    grid-template-columns: 1fr;
+    padding: 28px 0;
+  }
+  .landing-page .release {
+    grid-template-columns: 1fr;
+    padding: 30px 0;
+  }
+  .landing-page .release li {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .landing-page .release li::before {
+    top: 9px;
+  }
+  .landing-page .legal-section p {
+    grid-column: 1;
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .landing-page .site-end {
+    margin-left: 0;
+    font-size: 16px;
+  }
+  .landing-page .site-end p a {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+}
