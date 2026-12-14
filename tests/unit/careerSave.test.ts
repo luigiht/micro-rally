@@ -38,10 +38,29 @@ afterEach(() => useGameStore.getState().leaveGame());
 describe('Career save', () => {
   it('moves v16 saves to the current version with no Career yet', () => {
     const save = parseSaveFile(v16)!;
-    expect(SAVE_VERSION).toBe(17);
-    expect(save.version).toBe(17);
+    expect(SAVE_VERSION).toBe(18);
+    expect(save.version).toBe(18);
     expect(save.career).toBeUndefined();
     expect(save.money).toBe(5000);
+  });
+
+  it('clears v17 Career results set on the old circuit finales, keeping unlocks and trophies', () => {
+    const run = { best: 90, splits: [90], attempts: 1 };
+    const save = parseSaveFile({
+      ...v16,
+      version: 17,
+      career: {
+        wallet: { money: 10, carId: 'hatchback', ownedCars: ['hatchback'] },
+        results: { 0: run, 8: run, 9: run, 19: run },
+        unlocked: 1,
+        trophies: [0],
+        lastStage: 9,
+      },
+    })!;
+    expect(save.version).toBe(18);
+    expect(Object.keys(save.career!.results)).toEqual(['0', '8']);
+    expect(save.career!.unlocked).toBe(1);
+    expect(save.career!.trophies).toEqual([0]);
   });
 
   it('refuses a malformed Career section', () => {

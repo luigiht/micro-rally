@@ -5,6 +5,23 @@ tags yet: `main` is deployed continuously, so entries are grouped by the day
 they landed. The numbered entries in [docs/DECISIONS.md](docs/DECISIONS.md)
 hold the reasoning behind each change; the numbers in brackets point there.
 
+## 2026-12-14
+
+### Changed
+
+- **No circuits in the Career**: each region's tenth stage, still the
+  finale with bonus points, is now the region's own stage type at stage 9's
+  length. Circuits stay in free play and multiplayer. Saves move to v18,
+  which clears Career times set on the old circuit finales [325].
+
+### Fixed
+
+- **Dialogs sit above everything**: the Game ID help on the start screen,
+  the Career hub's Garage and Settings, and the stage result panels now
+  cover the start-screen footer and the HUD controls (`z-index: 9999`).
+- **The start-screen footer no longer runs over the card**: it sits below
+  the card and scrolls with it, so the Career hub's buttons stay clear.
+
 ## 2026-12-13
 
 ### Added

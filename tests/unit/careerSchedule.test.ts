@@ -10,7 +10,7 @@ import {
   STAGES_PER_REGION,
 } from '@/game/career/CareerRegions';
 import { RALLY_CYCLE, STAGE_TYPES } from '@/game/stage/regions';
-import { stageBrief } from '@/game/stage/StageGenerator';
+import { generateStage, stageBrief } from '@/game/stage/StageGenerator';
 
 describe('Career schedule', () => {
   it('has one region per rally stage type, ten stages each', () => {
@@ -20,25 +20,36 @@ describe('Career schedule', () => {
     expect(CAREER_REGIONS.at(-1)).toBe('desert');
   });
 
-  it('runs the region type, villages on 3, 6 and 9 where it builds them, the long road on 6, a circuit on 10', () => {
+  it('runs the region type on every stage, never a circuit: villages on 3, 6 and 9 where it builds them, the long road on 6', () => {
     CAREER_REGIONS.forEach((type, region) => {
       for (let stage = 0; stage < STAGES_PER_REGION; stage++) {
         const slot = careerSlot(careerIndex(region, stage));
-        if (stage === 9) {
-          expect(slot.stageType).toBe('circuit');
-          expect(isFinale(careerIndex(region, stage))).toBe(true);
-          continue;
-        }
         expect(slot.stageType).toBe(type);
         expect(slot.town).toBe(STAGE_TYPES[type].towns && [2, 5, 8].includes(stage));
+        expect(isFinale(careerIndex(region, stage))).toBe(stage === 9);
       }
       const scales = Array.from(
-        { length: 9 },
+        { length: STAGES_PER_REGION },
         (_, s) => careerSlot(careerIndex(region, s)).lengthScale!,
       );
       expect(Math.max(...scales)).toBe(scales[5]);
       expect(scales[8]).toBeGreaterThan(scales[0]!);
+      expect(scales[9]).toBe(scales[8]);
     });
+  });
+
+  it('names every stage of a region differently, on the hub and on the road alike', () => {
+    CAREER_REGIONS.forEach((_, region) => {
+      const names = Array.from(
+        { length: STAGES_PER_REGION },
+        (_, s) => careerBrief(careerIndex(region, s)).name,
+      );
+      expect(new Set(names).size).toBe(STAGES_PER_REGION);
+    });
+    const finale = careerIndex(0, 9);
+    expect(generateStage(CAREER_SEED, finale, careerSlot(finale)).name).toBe(
+      careerBrief(finale).name,
+    );
   });
 
   it('steps the difficulty loop up with the region', () => {

@@ -37,7 +37,7 @@ function drive(progress: CareerProgress, region: number, time: (i: number) => nu
 }
 
 describe('Career championship', () => {
-  it('scores WRC points, with a bonus on the circuit finale', () => {
+  it('scores WRC points, with a bonus on the region finale', () => {
     expect(STAGE_POINTS).toEqual([25, 18, 15, 12, 10, 8, 6, 4, 2, 1]);
     expect(pointsFor(careerIndex(0, 0), 1)).toBe(25);
     expect(pointsFor(careerIndex(0, 0), 10)).toBe(1);

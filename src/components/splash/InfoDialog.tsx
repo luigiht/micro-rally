@@ -28,7 +28,7 @@ export function InfoDialog({ id, title, closeLabel, onClose, children }: InfoDia
   };
 
   return (
-    <div className="pixel-scrim absolute inset-0 z-10 grid place-items-center p-4">
+    <div className="pixel-scrim fixed inset-0 z-[9999] grid place-items-center p-4">
       <section
         role="dialog"
         aria-modal="true"

@@ -68,7 +68,7 @@ function ResultPanel({ result }: { result: StageResult }) {
   if (result.repairCost > 0)
     rows.push([m.stage.repairs, `−${formatMoney(result.repairCost, locale)}`]);
   return (
-    <div className="pixel-scrim pointer-events-auto absolute inset-0 grid place-items-center p-4 md:p-6">
+    <div className="pixel-scrim pointer-events-auto absolute inset-0 z-[9999] grid place-items-center p-4 md:p-6">
       <section
         role="dialog"
         aria-labelledby="result-title"

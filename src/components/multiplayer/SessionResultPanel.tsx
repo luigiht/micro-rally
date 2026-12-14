@@ -73,7 +73,7 @@ export function SessionResultPanel({ result }: { result: StageResult }) {
   }[upload];
 
   return (
-    <div className="pixel-scrim pointer-events-auto absolute inset-0 grid place-items-center p-4 short:p-2 md:p-6">
+    <div className="pixel-scrim pointer-events-auto absolute inset-0 z-[9999] grid place-items-center p-4 short:p-2 md:p-6">
       {/* Phones in landscape: tighter spacing, and the card scrolls rather than overflow. */}
       <section
         role="dialog"

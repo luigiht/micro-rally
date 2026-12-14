@@ -31,7 +31,7 @@ export function HudDialog({
   // Focus Close as the panel opens without scrolling to it: it sits at the end of the scrolling content.
   useEffect(() => closeRef.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="pixel-scrim pointer-events-auto absolute inset-0 flex items-center justify-center p-4 short:p-2 md:p-8">
+    <div className="pixel-scrim pointer-events-auto absolute inset-0 z-[9999] flex items-center justify-center p-4 short:p-2 md:p-8">
       {/* min-w-0 stops wide children (the 3D preview canvas) from pushing the panel past the screen. */}
       <section
         role="dialog"

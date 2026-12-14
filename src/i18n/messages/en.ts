@@ -166,6 +166,13 @@ export const en = {
       'The big changes to Micro Rally since it first went live: new stage types, new cars, new modes and changes to how it plays. Newest first.',
     releases: [
       {
+        date: '2026-12-14',
+        title: 'Career finales on the region’s roads',
+        changes: [
+          'Each Career region now ends on its own stage type instead of a circuit. Circuits stay in Free play and Multiplayer; times set on the old circuit finales are cleared.',
+        ],
+      },
+      {
         date: '2026-12-12',
         title: 'Career mode',
         changes: [
@@ -879,7 +886,7 @@ export const en = {
           tag: 'Ten championships to win',
           text: 'The same hundred stages for every player: ten regions, from Pinewood to the Desert, each a championship against nine rival drivers, from all-rounders to local specialists.',
           facts: [
-            'WRC-style points on every stage, a bonus on the circuit finale',
+            'WRC-style points on every stage, a bonus on each region’s finale',
             'Finish a region in the top 3 to unlock the next; win it for a trophy',
             'Its own money, cars and upgrades, starting from the Rally Hatch',
             'Retry any stage for a small entry fee; only your best time counts',
@@ -1146,7 +1153,7 @@ export const en = {
     regionFinal: 'Finished P{n}',
     stages: 'Stages',
     stageN: 'Stage {n}',
-    finale: 'Circuit finale · bonus points',
+    finale: 'Finale · bonus points',
     village: 'Village',
     longStage: 'Long stage',
     notDriven: 'Not driven yet',

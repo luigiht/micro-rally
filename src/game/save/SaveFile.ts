@@ -1,5 +1,6 @@
 import { parseAudioSettings, type AudioSettings } from '../audio/AudioSettings';
 import type { CareerProgress } from '../career/CareerProgress';
+import { isFinale } from '../career/CareerRegions';
 import { parseCareer } from '../career/CareerSave';
 import { sanitizeUpgrades, type UpgradeLevels } from '../economy/upgrades';
 import { isCatalogCar, RETIRED_CARS, type CatalogCarId } from '../economy/cars';
@@ -18,7 +19,7 @@ export interface StageRecord {
   splits: number[];
 }
 
-export const SAVE_VERSION = 17;
+export const SAVE_VERSION = 18;
 export const DRIVER_NAME_MAX = 24;
 
 /** Everything needed to resume a game. Nothing personal beyond the driver name. */
@@ -417,6 +418,19 @@ function migrateV16(raw: Record<string, unknown>): Record<string, unknown> {
   return { ...raw, version: 17 };
 }
 
+/**
+ * v18 drops the circuit from the Career: every region's finale (stage 10)
+ * is the region's own road now, so a Career result on a finale was set on a
+ * circuit and is cleared. Unlocked regions and trophies stay won.
+ */
+function migrateV17(raw: Record<string, unknown>): Record<string, unknown> {
+  if (!isRecord(raw.career) || !isRecord(raw.career.results)) return { ...raw, version: 18 };
+  const results = Object.fromEntries(
+    Object.entries(raw.career.results).filter(([key]) => !isFinale(Number(key))),
+  );
+  return { ...raw, version: 18, career: { ...raw.career, results } };
+}
+
 function parseCurrent(raw: Record<string, unknown>): SaveFile | null {
   if (typeof raw.gameId !== 'string' || !isValidGameId(raw.gameId)) return null;
   if (typeof raw.driverName !== 'string') return null;
@@ -481,6 +495,7 @@ export function parseSaveFile(data: unknown): SaveFile | null {
   if (raw.version === 14) raw = migrateV14(raw);
   if (raw.version === 15) raw = migrateV15(raw);
   if (raw.version === 16) raw = migrateV16(raw);
+  if (raw.version === 17) raw = migrateV17(raw);
   if (raw.version === SAVE_VERSION) return parseCurrent(raw);
   return null;
 }

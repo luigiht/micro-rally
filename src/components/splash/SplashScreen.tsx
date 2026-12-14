@@ -260,8 +260,9 @@ export function SplashFrame({ children, after, width = 'max-w-md' }: SplashFrame
       {backdrop === 'live' && <SplashScene />}
       {/* Darken the drive so the card reads; the scene stays visible around it. */}
       <div className="absolute inset-0 bg-ink/45" aria-hidden="true" />
-      <div className="absolute inset-0 overflow-y-auto">
-        <div className="flex min-h-full flex-col items-center justify-center px-4 pt-4 pb-20">
+      {/* The footer scrolls under the card rather than floating over it, so a tall card never runs beneath it. */}
+      <div className="absolute inset-0 flex flex-col overflow-y-auto">
+        <div className="flex flex-1 flex-col items-center justify-center px-4 pt-4 pb-6">
           <section
             aria-labelledby="splash-title"
             className={`pixel-box w-full ${width} p-6 md:p-8`}
@@ -279,8 +280,8 @@ export function SplashFrame({ children, after, width = 'max-w-md' }: SplashFrame
           </section>
           {after}
         </div>
+        <SplashFooter />
       </div>
-      <SplashFooter />
     </div>
   );
 }

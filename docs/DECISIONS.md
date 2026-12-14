@@ -7483,3 +7483,17 @@ region × 10 + stage, careerSlot(index))`: one constant seed, so every
      English-only documentation it is the one exception to the rule that
      components hold no copy; it quotes the real dictionaries where it shows
      player-facing text. Where it and older notes differ, the page applies.
+
+325. **2026-12-14 — No circuits in the Career.** Circuits belong to free
+     play and multiplayer only. Each region's tenth stage, still the finale
+     with its 5-4-3-2-1 bonus, is now the region's own stage type at stage
+     9's length (`careerSlot` clamps the length ramp), with no village. Save
+     v18 clears Career results recorded on the old circuit finales, since
+     they were set on another road; unlocked regions and trophies stay won.
+     Career place names are now unique within a region: `careerSlot` gives a
+     stage whose drawn name is taken earlier in its region a fresh one
+     (`rallyNameAt`, through the new `StageSlot.name`), which the hub and the
+     road both show; no draw changes, so the roads are the same.
+     The splash footer also moved into the splash's scroll flow, below the
+     card, so a tall card (the Career hub) no longer runs under it, and every
+     modal scrim sits at `z-[9999]`.

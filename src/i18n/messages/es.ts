@@ -170,6 +170,13 @@ export const es: Messages = {
       'Los grandes cambios de Micro Rally desde su lanzamiento: nuevos tipos de tramo, nuevos coches, nuevos modos y cambios en la forma de jugar. Los más recientes primero.',
     releases: [
       {
+        date: '2026-12-14',
+        title: 'Finales de Carrera en las carreteras de la región',
+        changes: [
+          'Cada región de la Carrera termina ahora en su propio tipo de tramo en vez de en un circuito. Los circuitos siguen en Juego libre y Multijugador; se borran los tiempos de las antiguas finales en circuito.',
+        ],
+      },
+      {
         date: '2026-12-12',
         title: 'Modo Carrera',
         changes: [
@@ -894,7 +901,7 @@ export const es: Messages = {
           tag: 'Diez campeonatos por ganar',
           text: 'Los mismos cien tramos para todos: diez regiones, del Pinar al Desierto, cada una un campeonato contra nueve pilotos rivales, desde pilotos polivalentes hasta especialistas locales.',
           facts: [
-            'Puntos al estilo WRC en cada tramo, con extra en la final en circuito',
+            'Puntos al estilo WRC en cada tramo, con extra en la final de cada región',
             'Acaba una región entre los 3 primeros para abrir la siguiente; gánala y llévate un trofeo',
             'Su propio dinero, coches y mejoras, empezando con el Rally Hatch',
             'Repite cualquier tramo por una pequeña inscripción; solo cuenta tu mejor tiempo',
@@ -1162,7 +1169,7 @@ export const es: Messages = {
     regionFinal: 'Terminaste P{n}',
     stages: 'Tramos',
     stageN: 'Tramo {n}',
-    finale: 'Final en circuito · puntos extra',
+    finale: 'Final · puntos extra',
     village: 'Pueblo',
     longStage: 'Tramo largo',
     notDriven: 'Aún sin correr',

@@ -30,10 +30,12 @@ here as of 2 November 2026.
   in order: Pinewood, Autumnal, Lakeland, Moorland, Greenvale, Coastal,
   Savanna, Alpine, Arctic, Desert (`CAREER_REGIONS`). Every player drives
   the same hundred stages (one fixed seed), so times compare.
-- **A region's rhythm.** Stages 1–9 are the region's type, a little longer
-  each time (85 % to 115 % of the type's usual length); 3, 6 and 9 carry a
-  village where the type builds them (Pinewood, Autumnal, Greenvale,
-  Alpine); 6 is the long stage (×1.4); 10 is a three-lap circuit finale. The
+- **A region's rhythm.** All ten stages are the region's type; the Career
+  has no circuits (those are free play's and multiplayer's). Stages 1–9 get
+  a little longer each time (85 % to 115 % of the type's usual length) and
+  the finale, 10, matches 9; 3, 6 and 9 carry a village where the type
+  builds them (Pinewood, Autumnal, Greenvale, Alpine); 6 is the long stage
+  (×1.4). The
   difficulty loop (longer roads, tighter bends, more relief) steps up every
   two regions.
 - **The field.** Nine rivals per region: six regulars who enter every

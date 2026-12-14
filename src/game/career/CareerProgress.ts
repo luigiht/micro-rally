@@ -70,7 +70,6 @@ export function retryFee(index: number, hasRun: boolean): number {
     surface: b.surface,
     parTime: b.parTime,
     loop: b.loop,
-    circuit: b.stageType === 'circuit',
   });
 }
 

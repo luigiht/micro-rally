@@ -4,7 +4,7 @@ import { regionField } from './rivals';
 
 /** Points per stage by finishing position, WRC style. */
 export const STAGE_POINTS: readonly number[] = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
-/** Extra points for the top five of a region's circuit finale. */
+/** Extra points for the top five of a region's finale. */
 export const FINALE_BONUS: readonly number[] = [5, 4, 3, 2, 1];
 /** The player's entrant id in every table. */
 export const PLAYER_ID = 'player';
@@ -66,7 +66,7 @@ export function stageTable(index: number, playerTime: number | null): StageRow[]
   }));
 }
 
-/** The region's own stage type (a finale is a circuit, but its field is the region's). */
+/** The region's own stage type, which sets the rivals' field. */
 function regionTypeOf(index: number) {
   return regionType(Math.floor(index / STAGES_PER_REGION));
 }

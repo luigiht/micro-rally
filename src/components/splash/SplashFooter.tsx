@@ -14,7 +14,7 @@ export function SplashFooter() {
   const m = useMessages();
   const locale = useSettingsStore((s) => s.locale);
   return (
-    <footer className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-xs text-paper">
+    <footer className="relative flex shrink-0 flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-xs text-paper">
       <span>{fill(m.footer.copyright, { year: new Date().getFullYear() })}</span>
       <Link href="/privacy" className={LINK}>
         {m.footer.privacy}

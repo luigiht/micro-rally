@@ -183,6 +183,15 @@ export interface StageSlot {
    * a circuit, whose race is its laps.
    */
   lengthScale?: number;
+  /** Replaces the drawn place name (the Career keeps names unique within a region); no draw changes. */
+  name?: string;
+}
+
+/** The `k`-th rally place name of every head-and-tail pairing, wrapping round. */
+export function rallyNameAt(k: number): string {
+  const count = NAME_HEADS.length * NAME_TAILS.length;
+  const n = ((Math.floor(k) % count) + count) % count;
+  return NAME_HEADS[Math.floor(n / NAME_TAILS.length)]! + NAME_TAILS[n % NAME_TAILS.length]!;
 }
 
 /** The career calendar's slot: cities, circuits and the rally mix. */
@@ -414,7 +423,7 @@ export function stageBrief(
 ): StageBrief {
   const { stageType, loop, town, dusk } = slot;
   const seed = hashSeed(gameSeed, STAGE_TYPES[stageType].seedKey, index);
-  return drawBrief(
+  const brief = drawBrief(
     mulberry32(seed),
     seed,
     index,
@@ -425,6 +434,7 @@ export function stageBrief(
     circuitLayout(stageType, seed),
     slot.lengthScale,
   );
+  return slot.name === undefined ? brief : { ...brief, name: slot.name };
 }
 
 /** The stage's RNG stream positioned after the brief's five draws, where the walk starts. */
@@ -471,7 +481,7 @@ export function generateStage(
   const seed = hashSeed(gameSeed, def.seedKey, index);
   const withTown = slot.town;
   const layout = circuitLayout(stageType, seed);
-  const brief = drawBrief(
+  const drawn = drawBrief(
     mulberry32(seed),
     seed,
     index,
@@ -482,6 +492,7 @@ export function generateStage(
     layout,
     slot.lengthScale,
   );
+  const brief = slot.name === undefined ? drawn : { ...drawn, name: slot.name };
   if (layout) return circuitStage(brief, layout);
   const { surface, length } = brief;
   const twist = def.twistiness * (1 + 0.15 * Math.min(loop, 4));

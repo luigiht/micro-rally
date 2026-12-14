@@ -171,6 +171,13 @@ export const it: Messages = {
       'I grandi cambiamenti di Micro Rally dal suo debutto: nuovi tipi di prova, nuove auto, nuove modalità e cambiamenti al modo di giocare. Dai più recenti.',
     releases: [
       {
+        date: '2026-12-14',
+        title: 'Finali di Carriera sulle strade della regione',
+        changes: [
+          'Ogni regione della Carriera ora si chiude sul proprio tipo di prova invece che in circuito. I circuiti restano in Gioco libero e Multigiocatore; i tempi delle vecchie finali in circuito vengono azzerati.',
+        ],
+      },
+      {
         date: '2026-12-12',
         title: 'Modalità Carriera',
         changes: [
@@ -898,7 +905,7 @@ export const it: Messages = {
           tag: 'Dieci campionati da vincere',
           text: 'Le stesse cento prove per tutti: dieci regioni, dalla Pineta al Deserto, ognuna un campionato contro nove piloti rivali, dai tuttofare agli specialisti locali.',
           facts: [
-            'Punti in stile WRC su ogni prova, bonus nella finale in circuito',
+            'Punti in stile WRC su ogni prova, bonus nella finale di ogni regione',
             'Chiudi una regione tra i primi 3 per sbloccare la successiva; vincila per un trofeo',
             'Soldi, auto e potenziamenti propri, partendo dalla Rally Hatch',
             'Ripeti qualsiasi prova con una piccola iscrizione; conta solo il tempo migliore',
@@ -1166,7 +1173,7 @@ export const it: Messages = {
     regionFinal: 'Chiusa P{n}',
     stages: 'Prove',
     stageN: 'Prova {n}',
-    finale: 'Finale in circuito · punti bonus',
+    finale: 'Finale · punti bonus',
     village: 'Paese',
     longStage: 'Prova lunga',
     notDriven: 'Non ancora corsa',

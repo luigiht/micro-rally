@@ -107,7 +107,7 @@ are in [../CHANGELOG.md](../CHANGELOG.md).
 
 ## 10. Career mode — [x]
 
-- [x] Ten regions × ten shared stages (`CAREER_SEED`), villages, long stage, circuit finale
+- [x] Ten regions × ten shared stages (`CAREER_SEED`), villages, long stage, region finale (no circuits)
 - [x] 36 invented rivals with a seeded pace model, calibrated on the headless autopilot
 - [x] WRC points, finale bonus, stage table and standings with movement
 - [x] Own wallet, retry entry fee, top-three unlocks, trophies, save v17

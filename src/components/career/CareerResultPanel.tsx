@@ -43,7 +43,7 @@ export function CareerResultPanel({ result }: { result: StageResult }) {
   const regionName = (r: number) => m.stageTypes[CAREER_REGIONS[r]!];
 
   return (
-    <div className="pixel-scrim pointer-events-auto absolute inset-0 grid place-items-center p-4 md:p-6">
+    <div className="pixel-scrim pointer-events-auto absolute inset-0 z-[9999] grid place-items-center p-4 md:p-6">
       <section
         role="dialog"
         aria-labelledby="result-title"
