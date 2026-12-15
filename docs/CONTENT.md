@@ -67,7 +67,8 @@ carries a town between 30 % and 55 % of the way along.
   rule with 80 m of run-in and run-out. Longer stages get longer towns.
 - **Streets and junctions.** Every corner is a junction with blocked side
   streets (32 m stubs, cut down to clear each other, never below 20 m) closed
-  by rows of cones, with direction boards before the cones. Kerb returns are
+  by rows of cones, with chevron boards before the cones (solid: they stop
+  a car like a wall; the cones do not). Kerb returns are
   traced exactly against the ribbon, 3 m pavements stand 10 cm above the deck
   behind vertical kerb faces (concrete to the tyres: tarmac grip and black
   marks), and white edge lines run 2 cm over the tarmac.
@@ -778,8 +779,7 @@ circuit round a few of its blocks (`city/TramLoop.ts`).
   bollard on the pavement opposite each lamp; nothing but a lamp or
   bollard stands within 2 m of a door, and nothing in a junction's mouth,
   beside another street or inside a ring's hand-off; benches and bins face
-  the road. Every junction gets a traffic light on each corner, and manhole covers dot the carriageway every
-  40 m. Those street trees and the medians' shrubs and grass are the city's only
+  the road. Every junction gets a traffic light on each corner. Those street trees and the medians' shrubs and grass are the city's only
   greenery: no hedges, corner gardens, roof gardens or wild trees. The
   surfaces stay flat-shaded but not flat (`render/road/SurfaceDetail.ts`):
   each lane's two wheel paths are worn a shade darker than the asphalt

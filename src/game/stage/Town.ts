@@ -150,6 +150,9 @@ export interface Barrier {
 
 /** A barrier collides as a box this thick. */
 export const BARRIER_HALF = 0.3;
+/** A turn's chevron sign collides as a box this wide across its street and this deep (halves): the 1.6 m board on its posts. */
+export const SIGN_HALF_WIDTH = 0.8;
+export const SIGN_HALF_DEPTH = 0.15;
 
 /** A tree or bush planted inside the village. */
 export interface Planting {
@@ -201,7 +204,10 @@ export function onTownStreet(town: TownDef, x: number, z: number): boolean {
   return false;
 }
 
-/** Oriented-box colliders for every building and garden wall in the town; cones only mark a closed street. */
+/**
+ * Oriented-box colliders for every building, garden wall, crowd barrier and
+ * chevron sign in the town; cones only mark a closed street.
+ */
 export function townObstacles(town: TownDef): BoxObstacle[] {
   const out: BoxObstacle[] = [];
   for (const b of town.buildings) out.push({ x: b.x, z: b.z, hx: b.hx, hz: b.hz, yaw: b.yaw });
@@ -219,6 +225,9 @@ export function townObstacles(town: TownDef): BoxObstacle[] {
   // A barrier runs across its street: its length along the street's left.
   for (const b of town.barriers ?? [])
     out.push({ x: b.x, z: b.z, hx: BARRIER_HALF, hz: b.halfLength, yaw: b.yaw + Math.PI / 2 });
+  // A sign's board runs across its street (the prop's local x, the box's left axis at the same yaw).
+  for (const a of town.arrows)
+    out.push({ x: a.x, z: a.z, hx: SIGN_HALF_WIDTH, hz: SIGN_HALF_DEPTH, yaw: a.yaw });
   return out;
 }
 

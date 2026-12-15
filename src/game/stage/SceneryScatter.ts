@@ -56,7 +56,6 @@ export type PropKind =
   | 'hydrant'
   | 'bollard'
   | 'treePit'
-  | 'manhole'
   | 'spruce'
   | 'spectator'
   | 'leaves'
@@ -241,7 +240,6 @@ const COLLIDER_RADIUS: Readonly<Record<PropKind, number>> = {
   hydrant: 0.15,
   bollard: 0.12,
   treePit: 0,
-  manhole: 0,
   spruce: 0.5,
   spectator: 0,
   leaves: 0,

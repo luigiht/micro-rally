@@ -33,7 +33,6 @@ const KINDS: PropKind[] = [
   'hydrant',
   'bollard',
   'treePit',
-  'manhole',
   'spruce',
   'spectator',
 ];

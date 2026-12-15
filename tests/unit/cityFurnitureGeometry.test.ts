@@ -5,7 +5,6 @@ import {
   binGeometry,
   bollardGeometry,
   hydrantGeometry,
-  manholeGeometry,
   trafficLensGlowGeometry,
   trafficLightGeometry,
   treePitGeometry,
@@ -97,7 +96,6 @@ describe('CityFurnitureGeometry', () => {
     hydrant: hydrantGeometry(),
     bollard: bollardGeometry(),
     treePit: treePitGeometry(),
-    manhole: manholeGeometry(),
   };
 
   it('builds non-indexed, vertex-coloured box kits with matching attribute counts, every face outward', () => {
@@ -125,7 +123,6 @@ describe('CityFurnitureGeometry', () => {
     expect(bench.w).toBeCloseTo(1.8, 1);
     expect(bench.h).toBeLessThanOrEqual(0.9 + TOLERANCE);
     expect(extents(kits.treePit).h).toBeLessThanOrEqual(0.12 + TOLERANCE);
-    expect(extents(kits.manhole).max.y).toBeLessThanOrEqual(0.03 + 1e-6);
     expect(extents(kits.bollard).h).toBeCloseTo(0.9, 1);
     for (const geo of Object.values(kits)) geo.dispose();
   });

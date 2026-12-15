@@ -33,7 +33,6 @@ import {
   binGeometry,
   bollardGeometry,
   hydrantGeometry,
-  manholeGeometry,
   trafficLightGeometry,
   treePitGeometry,
 } from '../CityFurnitureGeometry';
@@ -190,7 +189,6 @@ export const FURNITURE_KINDS = [
   'hydrant',
   'bollard',
   'treePit',
-  'manhole',
 ] as const satisfies readonly PropKind[];
 
 export function furnitureGeometry(kind: (typeof FURNITURE_KINDS)[number]): BufferGeometry {
@@ -201,7 +199,6 @@ export function furnitureGeometry(kind: (typeof FURNITURE_KINDS)[number]): Buffe
     hydrant: hydrantGeometry,
     bollard: bollardGeometry,
     treePit: treePitGeometry,
-    manhole: manholeGeometry,
   }[kind]();
 }
 
@@ -231,6 +228,19 @@ const CITY_STYLES: readonly BuildingStyle[] = ['block', 'tenement', 'arcade'];
 
 /** Per-cluster tints over the leaves' own colours, one per `LEAF_VARIANTS`. */
 const LEAF_TINTS = ['#ffffff', '#f3e1c6', '#ffe6cf', '#e2d2bf'].map((c) => new Color(c));
+
+/**
+ * The cones' material: pulled toward the camera a step further than the
+ * road markings (factor -3), so a line passing under a cone's 2 cm-higher
+ * base plate never shows through it at grazing angles.
+ */
+function coneMaterial(): MeshStandardMaterial {
+  const m = mat('#ffffff', true);
+  m.polygonOffset = true;
+  m.polygonOffsetFactor = -4;
+  m.polygonOffsetUnits = -4;
+  return m;
+}
 
 function mat(color: string, vertexColors = false): MeshStandardMaterial {
   return new MeshStandardMaterial({ color, flatShading: true, roughness: 0.9, vertexColors });
@@ -488,7 +498,7 @@ export function rallyKits(
     ).map(([kind, geometry]): KindKit => ({
       sources: [kind],
       geometry,
-      material: mat('#ffffff', true),
+      material: kind === 'cone' ? coneMaterial() : mat('#ffffff', true),
       tint: null,
       castShadow: shadows,
       vertexColors: true,

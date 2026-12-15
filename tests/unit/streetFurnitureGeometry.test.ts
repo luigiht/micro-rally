@@ -85,22 +85,30 @@ function outwardFraction(geo: BufferGeometry): number {
   return outward / (pos.count / 3);
 }
 
-/** Mean x of the arrow vertices: dark, in front of the posts (z < 0.01), between the border strips. */
-function arrowMeanX(geo: BufferGeometry): number {
+/**
+ * Which way the chevrons point: mean x of the white vertices at the board's
+ * vertical centre y = 1.25 (the chevron tips) minus the mean x of all white vertices.
+ */
+function chevronLead(geo: BufferGeometry): number {
   const pos = geo.getAttribute('position') as Attribute;
   const col = geo.getAttribute('color') as Attribute;
-  const dark = new Color('#2b2a33');
-  let sum = 0;
+  const white = new Color('#f4f1e8');
+  let all = 0;
   let n = 0;
+  let tips = 0;
+  let m = 0;
   for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    if (pos.getZ(i) < 0.01 && y > 0.78 && y < 1.42 && colorMatches(col, i, dark)) {
-      sum += pos.getX(i);
-      n++;
+    if (!colorMatches(col, i, white)) continue;
+    all += pos.getX(i);
+    n++;
+    if (Math.abs(pos.getY(i) - 1.25) < 1e-3) {
+      tips += pos.getX(i);
+      m++;
     }
   }
-  expect(n).toBe(3 * BOX_VERTICES);
-  return sum / n;
+  expect(n).toBeGreaterThan(0);
+  expect(m).toBeGreaterThan(0);
+  return tips / m - all / n;
 }
 
 function sortedX(geo: BufferGeometry, sign: 1 | -1): number[] {
@@ -131,8 +139,43 @@ describe('StreetFurnitureGeometry', () => {
 
   it('winds every face counter-clockwise from outside its own part', () => {
     for (const [name, geo] of Object.entries(kits)) {
+      if (name === 'cone') continue;
       expect(outwardFraction(geo), name).toBeGreaterThanOrEqual(0.95);
     }
+  });
+
+  it('builds the cone from one base box and convex faceted frustums, every face wound outward', () => {
+    const geo = kits.cone;
+    const pos = geo.getAttribute('position') as Attribute;
+    const nor = geo.getAttribute('normal') as Attribute;
+    const a = new Vector3();
+    const b = new Vector3();
+    const c = new Vector3();
+    const n = new Vector3();
+    const stored = new Vector3();
+    let outward = 0;
+    // The base plate is a box (36 vertices); everything after it turns about the cone's axis.
+    const tris = (pos.count - BOX_VERTICES) / 3;
+    const sideNormals = new Set<string>();
+    for (let t = BOX_VERTICES; t < pos.count; t += 3) {
+      a.fromBufferAttribute(pos, t);
+      b.fromBufferAttribute(pos, t + 1);
+      c.fromBufferAttribute(pos, t + 2);
+      n.subVectors(b, a).cross(c.clone().sub(a)).normalize();
+      stored.fromBufferAttribute(nor, t);
+      expect(n.dot(stored)).toBeGreaterThan(0.99);
+      const mx = (a.x + b.x + c.x) / 3;
+      const mz = (a.z + b.z + c.z) / 3;
+      // Caps face straight up or down; sides face away from the axis.
+      if (Math.abs(n.y) > 0.99 || n.x * mx + n.z * mz > 0) outward++;
+      if (Math.abs(n.y) < 0.99) {
+        const h = Math.hypot(n.x, n.z);
+        sideNormals.add(`${(n.x / h).toFixed(2)},${(n.z / h).toFixed(2)}`);
+      }
+    }
+    expect(outward).toBe(tris);
+    // Ten flat facets round the axis, shared by the body, sleeves and collar: no star points.
+    expect(sideNormals.size).toBe(10);
   });
 
   it('keeps the palette fixed: no pure-white vertex for an instance tint to recolour', () => {
@@ -141,11 +184,11 @@ describe('StreetFurnitureGeometry', () => {
     }
   });
 
-  it('stands the cone 0.57 m tall on a 0.42 m base plate, orange with a white band', () => {
+  it('stands the cone 0.66 m tall on a 0.48 m base plate, orange with a white band', () => {
     const e = extents(kits.cone);
-    expect(Math.abs(e.w - 0.42)).toBeLessThan(TOLERANCE);
-    expect(Math.abs(e.h - 0.57)).toBeLessThan(TOLERANCE);
-    expect(Math.abs(e.d - 0.42)).toBeLessThan(TOLERANCE);
+    expect(Math.abs(e.w - 0.48)).toBeLessThan(TOLERANCE);
+    expect(Math.abs(e.h - 0.66)).toBeLessThan(TOLERANCE);
+    expect(Math.abs(e.d - 0.48)).toBeLessThan(TOLERANCE);
     expect(Math.abs(e.min.y)).toBeLessThan(1e-6);
     expect(Math.abs(e.min.x + e.max.x)).toBeLessThan(1e-6);
     expect(Math.abs(e.min.z + e.max.z)).toBeLessThan(1e-6);
@@ -154,11 +197,11 @@ describe('StreetFurnitureGeometry', () => {
     expect(hasColor(kits.cone, '#2b2a33')).toBe(true);
   });
 
-  it('stands the arrow board 1.4 m wide and 1.5 m tall with the board 0.7 m up', () => {
+  it('stands the chevron board 1.6 m wide and 1.6 m tall with a 0.7 m board 0.9 m up', () => {
     for (const geo of [kits.left, kits.right]) {
       const e = extents(geo);
-      expect(Math.abs(e.w - 1.4)).toBeLessThan(TOLERANCE);
-      expect(Math.abs(e.h - 1.5)).toBeLessThan(TOLERANCE);
+      expect(Math.abs(e.w - 1.6)).toBeLessThan(TOLERANCE);
+      expect(Math.abs(e.h - 1.6)).toBeLessThan(TOLERANCE);
       expect(Math.abs(e.min.y)).toBeLessThan(1e-6);
       // The posts start at z = 0.02, so the face is everything in front of z = 0.01.
       const pos = geo.getAttribute('position') as Attribute;
@@ -169,19 +212,20 @@ describe('StreetFurnitureGeometry', () => {
         lo = Math.min(lo, pos.getY(i));
         hi = Math.max(hi, pos.getY(i));
       }
-      expect(Math.abs(lo - 0.7)).toBeLessThan(TOLERANCE);
-      expect(Math.abs(hi - lo - 0.8)).toBeLessThan(TOLERANCE);
+      expect(Math.abs(lo - 0.9)).toBeLessThan(TOLERANCE);
+      expect(Math.abs(hi - lo - 0.7)).toBeLessThan(TOLERANCE);
       expect(hasColor(geo, '#f2c14e')).toBe(true);
+      expect(hasColor(geo, '#9a9ea4')).toBe(true);
     }
   });
 
-  it('points the arrow to +x for a left turn and mirrors it exactly for a right turn', () => {
+  it('points the chevrons to +x for a left turn and mirrors it exactly for a right turn', () => {
     const lp = kits.left.getAttribute('position') as Attribute;
     const rp = kits.right.getAttribute('position') as Attribute;
     expect(rp.count).toBe(lp.count);
     expect(Array.from(rp.array)).not.toEqual(Array.from(lp.array));
-    expect(arrowMeanX(kits.left)).toBeGreaterThan(0.1);
-    expect(arrowMeanX(kits.right)).toBeLessThan(-0.1);
+    expect(chevronLead(kits.left)).toBeGreaterThan(0.05);
+    expect(chevronLead(kits.right)).toBeLessThan(-0.05);
     const lx = sortedX(kits.left, 1);
     const rx = sortedX(kits.right, -1);
     for (let i = 0; i < lx.length; i++) {

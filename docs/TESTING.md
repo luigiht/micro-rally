@@ -58,7 +58,7 @@ cover the pure-TS core and anything else that can run without a browser:
   carriageway clear of pavements, medians, trams and rings; parking
   stretches on three-lane straights off the junctions with two lanes
   between and cars in the bays), `streetFurniture` (every piece on a
-  pavement off the doors and buildings, manholes on the carriageway, every
+  pavement off the doors and buildings, every
   kind present), `tramService` (the timetable's headway, direction and
   fades, the tram body's size and lights).
   `fixtures/openRoad.json` pins four open-road stages (Pinewood gravel at

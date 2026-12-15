@@ -3,8 +3,7 @@ import { box, merge } from './HouseGeometry';
 
 /**
  * A city's pavement furniture: traffic lights, benches, litter bins,
- * hydrants, bollards, the kerbed pit a street tree stands in, and manhole
- * covers on the carriageway. Every kit is one non-indexed, vertex-coloured
+ * hydrants, bollards and the kerbed pit a street tree stands in. Every kit is one non-indexed, vertex-coloured
  * geometry merged from boxes (flat shaded, nothing finer than ~4 cm so it
  * reads from 40 m), built for an instanced `KindKit` with
  * `vertexColors: true`. No part is pure white, so an instance tint leaves
@@ -99,9 +98,4 @@ export function treePitGeometry(): BufferGeometry {
     box(0.2, 0.11, 1.2, 0.7, 0.055, 0, KERB),
     box(1.22, 0.08, 1.22, 0, 0.04, 0, SOIL),
   ]);
-}
-
-/** Manhole cover: a 0.7 m dark plate 3 cm proud of the deck, with a rim. Bounding box: x ±0.38, y [0, 0.03], z ±0.38. */
-export function manholeGeometry(): BufferGeometry {
-  return merge([box(0.76, 0.02, 0.76, 0, 0.01, 0, DARK), box(0.6, 0.03, 0.6, 0, 0.015, 0, IRON)]);
 }

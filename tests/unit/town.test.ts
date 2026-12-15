@@ -497,4 +497,30 @@ describe('town generator', () => {
       expect(problems, `${world.gameSeed}/${stage.index}`).toEqual([]);
     }
   }, 30_000);
+
+  it('makes every chevron sign a collider across its street, thin along it', () => {
+    const stage = generateStage(989380427, 2);
+    const town = stage.town!;
+    expect(town.arrows.length).toBeGreaterThan(0);
+    const boxes = townObstacles(town);
+    const inside = (x: number, z: number) =>
+      boxes.some((o) => {
+        const dx = x - o.x;
+        const dz = z - o.z;
+        const c = Math.cos(o.yaw);
+        const s = Math.sin(o.yaw);
+        return Math.abs(dx * c - dz * s) <= o.hx && Math.abs(dx * s + dz * c) <= o.hz;
+      });
+    for (const a of town.arrows) {
+      // The board spans the prop's local x, (cos, -sin) of its yaw; the street runs on along (sin, cos).
+      const ax = Math.cos(a.yaw);
+      const az = -Math.sin(a.yaw);
+      expect(inside(a.x + 0.7 * ax, a.z + 0.7 * az)).toBe(true);
+      expect(inside(a.x - 0.7 * ax, a.z - 0.7 * az)).toBe(true);
+      const ahead = boxes.filter(
+        (o) => o.x === a.x && o.z === a.z && Math.abs(o.hz) < 0.5 && Math.abs(o.hx - 0.8) < 1e-9,
+      );
+      expect(ahead.length).toBe(1);
+    }
+  });
 });

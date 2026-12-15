@@ -7497,3 +7497,38 @@ region × 10 + stage, careerSlot(index))`: one constant seed, so every
      The splash footer also moved into the splash's scroll flow, below the
      card, so a tall card (the Career hub) no longer runs under it, and every
      modal scrim sits at `z-[9999]`.
+
+326. **2026-12-15 — Junction signs are chevron boards.** The direction board
+     at each village and city turn (`arrowBoardGeometry`) now follows the
+     roadside sharp-bend sign: a wide 1.6 × 0.7 m yellow board (bottom edge
+     0.9 m up, top 1.6 m) whose 7 cm rim frames a black panel with two
+     thick white chevrons spanning the panel's full height, on galvanised
+     grey posts (`#9a9ea4`) instead of dark ones. Each chevron arm is a box
+     sheared in x by y (determinant 1, so winding and normals stay right):
+     the upper and lower arms share their tip edge exactly and end in
+     horizontal cuts, giving a sharp point and inner notch with no overlap
+     to z-fight, where two rotated bars left a notched joint. Placement is
+     unchanged, so `Town.arrows` and the kits are untouched; it is still one
+     vertex-coloured box merge for the instanced kit.
+
+327. **2026-12-15 — Chevron signs collide; cones gain a taper.** Each turn's
+     chevron board is now a box collider in `townObstacles`, like the crowd
+     barriers and walls: 1.6 m across its street (`SIGN_HALF_WIDTH`, the
+     prop's local x, which is the box's left axis at the same yaw) and
+     0.3 m deep (`SIGN_HALF_DEPTH`). A car driven at a sign at 12 m/s stops
+     there; the cones still only mark a closed street. The cone kit keeps
+     grows to 0.48 × 0.66 m: a ten-sided body tapering from a 32 cm base to
+     a 7 cm top on a 6 cm dark plate with a round collar, with a wide low
+     and a narrow high white sleeve 9 mm proud of the body on the same
+     facets. The faceted parts are `CylinderGeometry` frustums made
+     non-indexed with flat normals; two square frustums turned 45° were
+     tried first and read as an eight-pointed star, not a cone. Road lines
+     sit 2 cm up with a -3 polygon offset, which at grazing angles let them
+     draw over the old 4 cm plate; the cone kit now has its own material
+     with a -4 offset (and the taller plate), so a line under a cone stays
+     hidden.
+
+328. **2026-12-15 — No manhole covers in the city.** The dark squares every
+     40 m down the city carriageway read as debris or a stray box on the
+     road, not as street detail, so the `manhole` prop, its placement in
+     `StreetFurniture`, its geometry and its kit are gone.

@@ -21,7 +21,7 @@ const PAVEMENT_KINDS = [
 
 // Generating a city takes about a second, so tests that build several get time for it.
 describe('streetFurniture', { timeout: 30_000 }, () => {
-  it('stands every piece on a pavement, off the doors and buildings, and every manhole on the carriageway', () => {
+  it('stands every piece on a pavement, off the doors and buildings', () => {
     for (const seed of SEEDS) {
       const stage = generateStage(seed, URBAN_INDEX);
       const field = new TerrainField(stage);
@@ -59,15 +59,9 @@ describe('streetFurniture', { timeout: 30_000 }, () => {
                   `${seed} ${p.kind} by a door at ${p.x.toFixed(1)},${p.z.toFixed(1)}`,
                 );
         }
-        if (p.kind === 'manhole') {
-          expect(field.surfaceAt(p.x, p.z)).toBe('tarmac');
-          expect(Math.abs(field.heightAt(p.x, p.z) - field.deckAt(p.x, p.z))).toBeLessThan(1e-3);
-          expect(stage.path.nearest(p.x, p.z, 20, hit)).toBe(true);
-          expect(hit.distance).toBeLessThan(halfWidthAt(stage, hit.along) - 1);
-        }
       }
       expect(misplaced).toEqual([]);
-      for (const kind of [...PAVEMENT_KINDS, 'manhole'])
+      for (const kind of PAVEMENT_KINDS)
         expect(counts[kind] ?? 0, `${seed} ${kind}`).toBeGreaterThan(0);
       // Lamps keep their rhythm: roughly one per 30 m of route, give or take the junctions.
       expect(counts.lamp!).toBeGreaterThan(stage.length / 90);

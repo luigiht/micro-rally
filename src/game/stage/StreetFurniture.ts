@@ -1,8 +1,7 @@
 import { hashSeed, mulberry32 } from '../rng';
-import { onMedian } from './Median';
-import { createRoadHit, type RoadSample } from './RoadPath';
+import { createRoadHit } from './RoadPath';
 import { halfWidthAt, type RoadWidthSource } from './RoadWidth';
-import { handoffRadius, onRoundabout } from './Roundabout';
+import { handoffRadius } from './Roundabout';
 import type { Prop } from './SceneryScatter';
 import { SpatialHash } from './SpatialHash';
 import {
@@ -17,7 +16,6 @@ import {
   type TownDef,
 } from './Town';
 import { junctionReach, offsetCorner, stubCut } from './TownJunctions';
-import { junctionKerbs } from './TownKerbs';
 
 /**
  * A city's street furniture, as props. Every street, route and side street
@@ -26,8 +24,8 @@ import { junctionKerbs } from './TownKerbs';
  * (about `TREE_SPACING` apart, the same spots on both sides), and between
  * them a lamp every other gap alternating sides, with a bench, a bin, a
  * hydrant or a bollard on the pavement opposite each lamp; bushes down the
- * boulevards' green dividers; traffic lights at every junction's corners;
- * manhole covers down the carriageway. Pure data worked out from the town
+ * boulevards' green dividers; traffic lights at every junction's corners.
+ * Pure data worked out from the town
  * and the route, like `Crossings`.
  */
 /** Street trees line every pavement about this often, a lamp every other gap between them. */
@@ -119,11 +117,6 @@ const ROUTE_END = 8;
 /** Traffic lights stand this far outside each arm's carriageway at the corner between two arms, and none this near a rail (a tram loop's curve can cut a corner). */
 const LIGHT_ACROSS = 2.4;
 const LIGHT_TRAM_CLEAR = 1.5;
-/** Manholes down the route: this often, this far off the axis, kept this far from junction paving and trams. */
-const MANHOLE_SPACING = 40;
-const MANHOLE_LATERAL = 1.2;
-const MANHOLE_JUNCTION_CLEAR = 6;
-const MANHOLE_TRAM_CLEAR = 3;
 
 type FurnitureKind = 'lamp' | 'treePit' | 'bench' | 'bin' | 'hydrant' | 'bollard';
 
@@ -333,36 +326,6 @@ export function streetFurniture(
         ),
       );
     }
-  }
-  // Manhole covers down the route, off the axis, clear of junction paving, kerb ramps, medians and tram beds.
-  const zones: [number, number][] = [];
-  for (const j of town.junctions) {
-    const kerbs = junctionKerbs(j, stage, stage.halfWidth);
-    const all = [...kerbs.openings.left, ...kerbs.openings.right];
-    if (all.length)
-      zones.push([Math.min(...all.map((o) => o.from)), Math.max(...all.map((o) => o.to))]);
-  }
-  const sample: RoadSample = { x: 0, z: 0, heading: 0 };
-  const trams = town.trams ?? [];
-  let lat = 1;
-  for (let d = town.from + MANHOLE_SPACING / 2; d < town.to; d += MANHOLE_SPACING, lat = -lat) {
-    if (
-      zones.some((z) => z && d > z[0] - MANHOLE_JUNCTION_CLEAR && d < z[1] + MANHOLE_JUNCTION_CLEAR)
-    )
-      continue;
-    if (onRoundabout(rings, d, 2 * stage.halfWidth)) continue;
-    stage.path.sample(d, sample);
-    const e = MANHOLE_LATERAL * lat;
-    const x = sample.x + Math.cos(sample.heading) * e;
-    const z = sample.z - Math.sin(sample.heading) * e;
-    if (Math.abs(e) > halfWidthAt(stage, d) - 1) continue;
-    if (onMedian(town.medians ?? [], x, z)) continue;
-    if (trams.some((t) => segmentDistance(t.x0, t.z0, t.x1, t.z1, x, z) < MANHOLE_TRAM_CLEAR))
-      continue;
-    // A cover lies flat on the carriageway: none where a kerb's ramp (a junction corner) lifts it.
-    const deck = ground.deckAt(x, z);
-    if (ground.heightAt(x, z) - deck > 1e-4) continue;
-    out.push(prop('manhole', x, deck, z, sample.heading));
   }
   return out;
 }

@@ -5,6 +5,24 @@ tags yet: `main` is deployed continuously, so entries are grouped by the day
 they landed. The numbered entries in [docs/DECISIONS.md](docs/DECISIONS.md)
 hold the reasoning behind each change; the numbers in brackets point there.
 
+## 2026-12-15
+
+### Changed
+
+- **Chevron signs at town turns**: the direction boards at village and city
+  junctions are now black boards with two white chevrons in a yellow frame,
+  on grey steel posts, like real sharp-bend signs [326].
+- **Signs are solid**: driving into a junction's chevron sign now stops the
+  car, as walls and crowd barriers do [327].
+- **Rounder, bigger cones**: traffic cones are a little larger, ten-sided
+  and taper evenly to a point, sit on
+  a raised base and carry a wide and a narrow white reflective band. Road
+  lines no longer show through their base [327].
+
+### Removed
+
+- **Manhole covers**: the dark squares down the city streets are gone [328].
+
 ## 2026-12-14
 
 ### Changed
